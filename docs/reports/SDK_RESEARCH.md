@@ -34,11 +34,11 @@ permalink: /docs/sdk-research
 
 ## 4. FDC3 Interoperability (CON-1181)
 
-- **Standard**: FDC3 v2.x for financial desktop interoperability.
-- **Native Resolver**: Register `com.conxius.wallet.FDC3_INTENT` in AndroidManifest.
-- **Key Method**: `fdc3.raiseIntentForContext(context, [targetApp])` for ergonomic intent resolution.
-- **Context Type**: `fdc3.instrument` for mapping Bitcoin layer assets.
-- **Bridge**: Implementation requires `Fdc3Plugin.kt` to bridge TypeScript `fdc3.raiseIntent` calls to Android Intent filters.
+- **Standard**: FDC3 2.x/3.0 for financial desktop interoperability.
+- **What the wallet actually has**: a signature-protected Android bridge (`Fdc3Plugin.kt`) that carries standard `ViewInstrument`, `ViewQuote`, and `StartPayment` envelopes to a co-operating app. The old `com.finos.fdc3.intent.*` filters were not FDC3 and have been removed.
+- **What it does not have**: a Desktop Agent, App Directory registration, or a `fdc3.payment` workflow. Those belong in the Conxian Connector on the platform side.
+- **Key method for a real Desktop Agent**: `fdc3.raiseIntentForContext(context, [targetApp])` via `@finos/fdc3`.
+- **Context types**: standard `fdc3.instrument`, `fdc3.instrumentList`, and `fdc3.payment`; Conxian extensions must use `conxian.*`.
 
 ## 5. Sovereign AI Security (CONX-SEC)
 

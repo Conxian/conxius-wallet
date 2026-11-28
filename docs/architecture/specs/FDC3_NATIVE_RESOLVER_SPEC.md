@@ -1,40 +1,56 @@
 # Technical Specification: FDC3 Native Android Resolver (CON-1181)
 
-**Version:** 1.0
-**Status:** DRAFT
+**Version:** 2.0
+**Status:** IMPLEMENTED BRIDGE — NOT A DESKTOP AGENT
 **Owner:** Sovereign Engineering
 
+> **Correction (2026-11-28).** Earlier versions of this spec registered
+> `com.finos.fdc3.intent.*` Android actions and vendor MIME types as "FDC3".
+> Those are not FDC3 and have been removed. FDC3 is a Desktop Agent API, not an
+> Android intent convention. The wallet now exposes a signature-protected
+> Android bridge that carries a standard intent name and context in a versioned
+> JSON envelope. Real Desktop Agent and App Directory support belongs in the
+> Conxian Connector on the platform side.
+
 ## 1. Overview
-FDC3 (Financial Desktop Connectivity and Collaboration) allows financial apps to interoperate. This spec defines a native Android bridge to support FDC3 intents like `ViewAsset` and `InitiateSettlement`.
+FDC3 (Financial Desktop Connectivity and Collaboration) allows financial apps to interoperate. This spec defines the wallet-side transport for an intent that has already been resolved by a Desktop Agent or by the Conxian Connector.
 
 ## 2. Intent Registration
 
 ### 2.1 AndroidManifest.xml
-Conxius Wallet will register to handle FDC3 intents via custom actions and data types.
+The wallet does not register fake FDC3 intent filters. It declares a
+signature-protected permission for bridge broadcasts:
 
 ```xml
-<intent-filter>
-    <action android:name="com.finos.fdc3.intent.VIEW_INSTRUMENT" />
-    <category android:name="android.intent.category.DEFAULT" />
-    <data android:mimeType="application/vnd.fdc3.instrument+json" />
-</intent-filter>
+<permission
+    android:name="com.conxius.wallet.permission.FDC3_CONTEXT"
+    android:protectionLevel="signature" />
 ```
+
+`Fdc3Plugin.kt` sends an explicit `com.conxius.wallet.fdc3.RAISE_INTENT`
+action to a co-operating receiver. The old public `com.finos.fdc3.intent.*`
+filters were removed because they let arbitrary third-party intents launch the
+wallet.
 
 ## 3. Bridge Implementation (Fdc3Plugin.kt)
 
 ### 3.1 Plugin Methods
-- `raiseIntent(intent: String, context: JSObject)`: Maps a TS call to `Context.startActivity(Intent)`.
-- `addContextListener(type: String)`: Registers a broadcast receiver for incoming FDC3 contexts.
+- `raiseIntent(envelope)`: Sends `{ "schema": "conxian.fdc3.bridge.v1", "intent": "ViewInstrument", "context": { ... } }` to a co-operating Android app.
+- `broadcast(envelope)`: Sends the same versioned envelope to apps holding `com.conxius.wallet.permission.FDC3_CONTEXT`.
 
 ### 3.2 Data Mapping
-FDC3 context types (JSON) are mapped to Android `Bundle` extras:
-- `fdc3.instrument` -> `Bundle.putString("ticker", ticker)`, `Bundle.putString("isin", isin)`.
+The context is transported as JSON inside one `conxian.fdc3.envelope` extra.
+It is not flattened into Android `Bundle` extras, because flattening loses
+nested identifiers and standard fields.
 
 ## 4. UI/UX Flow
-1. User clicks "View in Conxius" in a corporate treasury app (Gateway).
-2. Gateway calls `fdc3.raiseIntent("ViewInstrument", { type: "fdc3.instrument", id: { ticker: "BTC" } })`.
-3. Android system displays the "Open with" picker.
-4. Conxius Wallet opens directly to the Bitcoin asset page.
+1. A Desktop Agent or the Conxian Connector resolves a standard intent.
+2. It calls `fdc3Service.raiseIntent("ViewInstrument", { type: "fdc3.instrument", id: { ticker: "BTC" } })`.
+3. The wallet bridge sends an explicit, JSON-enveloped intent to a co-operating receiver.
+4. The receiver decides whether to open the wallet; the wallet does not advertise itself as a global FDC3 handler.
 
 ## 5. Security
-- **Origin Validation**: Only "Trusted Origins" (configured in `ai-security.ts`) can raise high-privilege intents like `InitiateSettlement`.
+- **Signature-protected broadcast**: only apps signed with the same key can receive bridge broadcasts.
+- **Standard intent allowlist**: only `ViewInstrument`, `ViewQuote`, `StartPayment`, `ViewOrders`, `ViewHoldings`, `ViewAnalysis`, `ViewContact`, and `ViewProfile` are accepted.
+- **Namespaced contexts**: only `fdc3.*` and `conxian.*` context types are accepted.
+- **No arbitrary intent launch**: the old public intent filters were removed.
