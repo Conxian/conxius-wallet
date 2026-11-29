@@ -65,7 +65,7 @@ To eliminate manual setup drift, the platform recommends deploying `@conxian/cli
 | :--- | :---: | :---: | :---: | :---: | :--- |
 | **Ark (V-UTXO)** | 5/5 | 5/5 | 5/5 | **15/15** | Native BouncyCastle Blake2s PRF implemented & verified. |
 | **Liquid Sidechain** | 4/5 | 5/5 | 5/5 | **14/15** | Native signing/blinding fail-closed guards & confidential address validation. |
-| **FDC3 Interoperability** | 5/5 | 4/5 | 4/5 | **13/15** | Desktop/Web TS bridge + Android Native Intent Resolver (`VIEW_INSTRUMENT`). |
+| **FDC3 Interoperability** | 5/5 | 3/5 | 2/5 | **9/15** | Signature-protected Android bridge using standard `ViewInstrument`/`StartPayment` envelopes. Not a Desktop Agent; no AppD or `fdc3.payment` in the wallet. Platform connector owns those. |
 | **Silent Payments** | 4/5 | 4/5 | 5/5 | **13/15** | BIP-352 TS service + Rust/JNI mobile scanning engine (PR #390). |
 | **BitVM2** | 3/5 | 3/5 | 5/5 | **11/15** | 364-tap verification floor (1 Validating, 363 Hashing); TS envelope verifier in quarantine mode. |
 | **RGB / CSV** | 3/5 | 3/5 | 5/5 | **11/15** | Client-Side Validation TS ALU simulation; native Rust `rgb-lib` bridge planned. |

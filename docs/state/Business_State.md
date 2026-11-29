@@ -36,4 +36,4 @@ and the [Technical Debt Register](../operations/TECHNICAL_DEBT_REGISTER.md).
 ## 🤝 Partnerships
 - **Custody**: Non-custodial preference; integration with Safe for institutional limits.
 - **Liquidity**: 1inch/LI.FI for cross-chain swaps.
-- **Compliance**: Local-first FDC3-compatible institutional workflows.
+- **Compliance**: A signature-protected Android FDC3 bridge; full FDC3 Desktop Agent/AppD and `fdc3.payment` interoperability is a platform connector responsibility.
