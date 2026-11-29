@@ -15,6 +15,7 @@ fun String.toBuildConfigStringLiteral(): String =
 android {
     namespace = "com.conxius.wallet"
     compileSdk = 37
+    compileSdkMinor = 2
 
     // The directory is generated only by the explicit native build task. An empty directory keeps
     // normal Gradle configuration/builds independent of Rust, cargo-ndk, and the Android NDK.

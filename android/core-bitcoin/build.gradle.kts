@@ -5,6 +5,7 @@ plugins {
 android {
     namespace = "com.conxius.wallet.bitcoin"
     compileSdk = 37
+    compileSdkMinor = 2
 
     buildFeatures {
         buildConfig = true
