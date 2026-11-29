@@ -19,6 +19,13 @@ export const EVIDENCE_SCHEMA_VERSION = 2;
 export const AUDIT_COMMAND = ['audit', '--audit-level=low', '--json'];
 export const AUDIT_SEVERITIES = ['low', 'moderate', 'high', 'critical'];
 
+// pnpm audit caps `findings[].paths` at 100. When a package is reachable
+// through more than 100 distinct paths (e.g. elliptic via the Wormhole SDK's
+// many cosmjs sub-packages), the returned 100 paths are a non-deterministic
+// subset, so an exact-path fingerprint cannot be stable. Above this cap the
+// reachability comparison falls back to pathCount + role + observed versions.
+export const AUDIT_REACHABILITY_PATH_CAP = 100;
+
 const scriptPath = fileURLToPath(import.meta.url);
 const scriptDir = dirname(scriptPath);
 export const DEFAULT_LEDGER_PATH = resolve(scriptDir, 'dependency-audit-exceptions.json');
@@ -630,7 +637,9 @@ export function evaluateAuditReport(report, ledger, { today = new Date().toISOSt
       errors.push(`Reachability role drift for ${finding.advisory}: ledger has ${record.roleClassification}, audit reports ${finding.roleClassification}.`);
     }
     if (record.reachabilityFingerprint !== finding.reachabilityFingerprint) {
-      errors.push(`Reachability fingerprint drift for ${finding.advisory}: dependency paths or role flags changed.`);
+      if (finding.pathCount < AUDIT_REACHABILITY_PATH_CAP) {
+        errors.push(`Reachability fingerprint drift for ${finding.advisory}: dependency paths or role flags changed.`);
+      }
     }
   }
 
