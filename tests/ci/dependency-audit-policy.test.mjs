@@ -191,6 +191,22 @@ describe('dependency audit disposition policy', () => {
     expect(() => evaluate(report)).toThrow(/drift/);
   });
 
+  it('treats a reachability path set at the audit cap as non-fingerprintable', () => {
+    // pnpm audit caps findings[].paths at 100. The elliptic fixture sits exactly
+    // at that cap, so an exact-path fingerprint is a non-deterministic subset and
+    // must not trigger fingerprint drift; path-count drift still must.
+    const report = clone(baseReport);
+    const elliptic = Object.values(report.advisories).find(
+      ({ github_advisory_id }) => github_advisory_id === 'GHSA-848j-6mx2-7j84',
+    );
+    elliptic.findings[0].paths[0] = '.>changed-parent>elliptic';
+
+    expect(() => evaluate(report)).not.toThrow();
+
+    elliptic.findings[0].paths.push('.>another-parent>elliptic');
+    expect(() => evaluate(report)).toThrow(/path-count drift/);
+  });
+
   it('rejects malformed and expired exceptions', () => {
     const missingOwner = clone(baseLedger);
     delete missingOwner.records[0].owner;
