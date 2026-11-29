@@ -1,37 +1,94 @@
 import { registerPlugin } from '@capacitor/core';
 
+/**
+ * Standard FDC3 intents that the Android bridge is allowed to carry.
+ *
+ * The bridge is not a Desktop Agent. It moves an already-resolved intent and
+ * context to a co-operating Android app. A real FDC3 Desktop Agent API
+ * (`@finos/fdc3`) belongs in the Conxian Connector, not in a mobile WebView.
+ */
+export const STANDARD_FDC3_INTENTS = [
+  'ViewInstrument',
+  'ViewQuote',
+  'StartPayment',
+  'ViewOrders',
+  'ViewHoldings',
+  'ViewAnalysis',
+  'ViewContact',
+  'ViewProfile',
+] as const;
+
+export type StandardFdc3Intent = (typeof STANDARD_FDC3_INTENTS)[number];
+
 export interface FDC3Context {
   type: string;
   name?: string;
-  id?: { [key: string]: string };
+  id?: Record<string, string>;
+  [key: string]: unknown;
 }
 
-export interface Fdc3Plugin {
-  raiseIntent(options: { intent: string, context: FDC3Context }): Promise<void>;
+export interface Fdc3BridgeEnvelope {
+  schema: 'conxian.fdc3.bridge.v1';
+  intent?: StandardFdc3Intent;
+  context: FDC3Context;
+}
+
+interface NativeFdc3Bridge {
+  raiseIntent(options: Fdc3BridgeEnvelope): Promise<void>;
   broadcast(options: { context: FDC3Context }): Promise<void>;
 }
 
-const Fdc3 = registerPlugin<Fdc3Plugin>('Fdc3');
+const Fdc3 = registerPlugin<NativeFdc3Bridge>('Fdc3');
 
-/**
- * FDC3 Service
- * Bridges financial intents between corporate treasury apps and the wallet.
- * Aligned with v1.9.5 Native Resolver (CON-1181).
- */
+export class Fdc3BridgeError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'Fdc3BridgeError';
+  }
+}
+
+export function isStandardFdc3Intent(intent: string): intent is StandardFdc3Intent {
+  return (STANDARD_FDC3_INTENTS as readonly string[]).includes(intent);
+}
+
+export function assertStandardFdc3Context(context: FDC3Context): void {
+  if (!context || typeof context.type !== 'string') {
+    throw new Fdc3BridgeError('FDC3 context.type is required');
+  }
+  if (!context.type.startsWith('fdc3.') && !context.type.startsWith('conxian.')) {
+    throw new Fdc3BridgeError(`unsupported FDC3 context type: ${context.type}`);
+  }
+  if (context.id) {
+    for (const [key, value] of Object.entries(context.id)) {
+      if (!key.trim() || typeof value !== 'string' || !value.trim()) {
+        throw new Fdc3BridgeError('FDC3 context.id must contain non-empty string values');
+      }
+    }
+  }
+}
+
 export const fdc3Service = {
   /**
-   * Raises an FDC3 intent to be handled by a native Android application.
+   * Raise a standard intent through the native Android bridge.
    */
-  raiseIntent: async (intent: string, context: FDC3Context): Promise<void> => {
-    console.log(`[FDC3] Raising intent: ${intent}`, context);
-    return Fdc3.raiseIntent({ intent, context });
+  raiseIntent: async (intent: StandardFdc3Intent, context: FDC3Context): Promise<void> => {
+    if (!isStandardFdc3Intent(intent)) {
+      throw new Fdc3BridgeError(`unsupported FDC3 intent: ${intent}`);
+    }
+    assertStandardFdc3Context(context);
+    return Fdc3.raiseIntent({
+      schema: 'conxian.fdc3.bridge.v1',
+      intent,
+      context,
+    });
   },
 
   /**
-   * Broadcasts context to other FDC3-aware applications.
+   * Broadcast a standard context to an app that holds the signature-protected
+   * `com.conxius.wallet.permission.FDC3_CONTEXT` permission.
    */
   broadcast: async (context: FDC3Context): Promise<void> => {
-    console.log('[FDC3] Broadcasting context', context);
+    assertStandardFdc3Context(context);
     return Fdc3.broadcast({ context });
-  }
+  },
 };

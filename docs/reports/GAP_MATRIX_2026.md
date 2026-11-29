@@ -10,7 +10,7 @@
 | :--- | :---: | :---: | :---: | :---: | :--- |
 | **Ark (V-UTXO)** | 5/5 | 5/5 | 5/5 | **15/15** | PRF (Blake2s) in Kotlin via BouncyCastle. Native deterministic derivation verified. |
 | **Liquid (Sidechain)** | 4/5 | 5/5 | 5/5 | **14/15** | Elements-based. Native signing/blinding fail-closed guards & confidential address validation. |
-| **FDC3 (Standard)** | 5/5 | 4/5 | 4/5 | **13/15** | Mature standard. Android Intent mapping & TS bridge implemented. |
+| **FDC3 (Standard)** | 5/5 | 3/5 | 2/5 | **9/15** | Standard is mature. Wallet ships a signature-protected Android bridge only; it is not a Desktop Agent and does not implement AppD or `fdc3.payment`. Standard `StartPayment`/`fdc3.payment` work lives in the platform connector. |
 | **Silent Payments** | 4/5 | 4/5 | 5/5 | **13/15** | BIP-352 implemented in TS. Native Rust/JNI scanning merged (PR #390). |
 | **BitVM2 (Research)** | 3/5 | 3/5 | 5/5 | **11/15** | Canonical envelope and typed quarantine boundary only. No reviewed verifier or native BN254 worker. |
 | **RGB Protocol** | 3/5 | 3/5 | 5/5 | **11/15** | ALU simulation in TS. Native manager is a stub. |

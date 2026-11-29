@@ -50,7 +50,7 @@ function fakeSpawn({ auditStatus = 1, auditSignal = null, auditStdout = JSON.str
     if (args[0] === 'audit') {
       return { status: auditStatus, signal: auditSignal, stdout: auditStdout, stderr: auditStderr };
     }
-    return { status: 0, signal: null, stdout: '11.28.9\n', stderr: '' };
+    return { status: 0, signal: null, stdout: '12.21.0\n', stderr: '' };
   };
 }
 
@@ -191,6 +191,22 @@ describe('dependency audit disposition policy', () => {
     expect(() => evaluate(report)).toThrow(/drift/);
   });
 
+  it('treats a reachability path set at the audit cap as non-fingerprintable', () => {
+    // pnpm audit caps findings[].paths at 100. The elliptic fixture sits exactly
+    // at that cap, so an exact-path fingerprint is a non-deterministic subset and
+    // must not trigger fingerprint drift; path-count drift still must.
+    const report = clone(baseReport);
+    const elliptic = Object.values(report.advisories).find(
+      ({ github_advisory_id }) => github_advisory_id === 'GHSA-848j-6mx2-7j84',
+    );
+    elliptic.findings[0].paths[0] = '.>changed-parent>elliptic';
+
+    expect(() => evaluate(report)).not.toThrow();
+
+    elliptic.findings[0].paths.push('.>another-parent>elliptic');
+    expect(() => evaluate(report)).toThrow(/path-count drift/);
+  });
+
   it('rejects malformed and expired exceptions', () => {
     const missingOwner = clone(baseLedger);
     delete missingOwner.records[0].owner;
@@ -284,7 +300,7 @@ describe('dependency audit disposition policy', () => {
       report: baseReport,
       evaluation: result,
       nodeVersion: 'v22.23.1',
-      pnpmVersion: '11.28.9',
+      pnpmVersion: '12.21.0',
       lockfilePath,
       generatedAt: '2026-07-22T12:00:00.000Z',
     });
@@ -294,13 +310,17 @@ describe('dependency audit disposition policy', () => {
     expect(JSON.parse(readFileSync(evidencePath, 'utf8'))).toMatchObject({
       generatedAt: '2026-07-22T12:00:00.000Z',
       nodeVersion: 'v22.23.1',
-      pnpmVersion: '11.28.9',
+      pnpmVersion: '12.21.0',
       counts: { advisories: 5, packages: 5, observedVersions: 5, paths: 134 },
       dispositions: { approvalStatusCounts: { pending: 3, approved: 0, 'not-applicable': 2 } },
       lockfile: { path: 'pnpm-lock.yaml' },
     });
     expect(statSync(evidencePath).mode & 0o777).toBe(0o600);
-    expect(() => assertSafeEvidencePath(resolve(repositoryRoot, 'evidence.json'))).toThrow(/temporary/);
+    // Pin the temporary roots: the repository itself may live under the system temp directory (a
+    // sandbox checkout under /tmp does), which would make this assertion pass or fail by accident.
+    expect(() =>
+      assertSafeEvidencePath(resolve(repositoryRoot, 'evidence.json'), { systemTemp: root, runnerTemp: undefined }),
+    ).toThrow(/temporary/);
     expect(() => assertSafeEvidencePath(evidencePath)).toThrow(/must not already exist/);
     expect(() => writeEvidence(evidencePath, evidence)).toThrow(/must not already exist/);
 
