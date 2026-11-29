@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- FDC3 bridge envelopes are signature-protected; they are not a FDC3 Desktop Agent. -->
+    <permission
+        android:name="com.conxius.wallet.permission.FDC3_CONTEXT"
+        android:protectionLevel="signature" />
+
     <application
         android:name=".ConxiusApplication"
         android:hardwareAccelerated="true"
@@ -34,18 +39,10 @@
                 <data android:scheme="@string/custom_url_scheme" />
             </intent-filter>
 
-            <!-- FDC3 Intent Handlers -->
-            <intent-filter>
-                <action android:name="com.finos.fdc3.intent.VIEW_INSTRUMENT" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <data android:mimeType="application/vnd.fdc3.instrument+json" />
-            </intent-filter>
-
-            <intent-filter>
-                <action android:name="com.finos.fdc3.intent.INITIATE_SETTLEMENT" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <data android:mimeType="application/vnd.fdc3.settlement+json" />
-            </intent-filter>
+            <!-- The former com.finos.fdc3.intent.* filters were not FDC3 and
+                 launched the wallet for arbitrary third-party intents. They are
+                 replaced by the explicit, signature-protected bridge action in
+                 Fdc3Plugin.kt. -->
 
         </activity>
 

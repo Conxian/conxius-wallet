@@ -134,7 +134,7 @@ approver, and approval date. This state does not mark CON-1525 complete.
 - **L2s**: sBTC (Clarity 4), Liquid, RBTC, BOB, B2, etc.
 - **Asset Protocols**: Ordinals, Runes, RGB, Taproot Assets.
 - **Bridge/Messaging**: Trust-tier policy enforcement via `services/trust-policy.ts` (T1-T4).
-- **FDC3**: Native resolver with intent handlers (`services/fdc3.ts` → `Fdc3Plugin.kt`).
+- **FDC3**: Signature-protected Android bridge (`services/fdc3.ts` → `Fdc3Plugin.kt`) using standard intent names. Not a Desktop Agent; AppD and `fdc3.payment` live in the platform connector.
 - **BitVM2**: Research/scaffolding only; verification and dispute signing are quarantined pending a reviewed native backend.
 - **Value operations**: Reviewed Ark, RGB, StateChain, Maven, Taproot Assets,
   Monetization, Wormhole/NTT, Lightning/backend, swap, DLC, PayJoin/CoinJoin,
