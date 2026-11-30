@@ -70,7 +70,7 @@ const GovernancePortal: React.FC = () => {
   const [isDelegating, setIsDelegating] = useState(false);
   const [delegatedTo, setDelegatedTo] = useState<string | null>(null);
   const [delegationInput, setDelegationInput] = useState('');
-  const [receivedDelegations, setReceivedDelegations] = useState<Delegation[]>(isSimulation ? MOCK_RECEIVED_DELEGATIONS : []);
+  const [receivedDelegations] = useState<Delegation[]>(isSimulation ? MOCK_RECEIVED_DELEGATIONS : []);
   const [showDelegationModal, setShowDelegationModal] = useState(false);
   const [opsMode, setOpsMode] = useState<'view' | 'setup'>( 'view' ); // Toggle for Ops Setup
   const [selectedPersona, setSelectedPersona] = useState<OpsPersona | null>(null);
