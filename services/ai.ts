@@ -1,12 +1,12 @@
 import { GoogleGenAI } from "@google/genai";
-import { Asset, AppState } from "../types";
+import { AppState } from "../types";
 import { fetchWithRetry, sanitizeError } from "./network";
 import { secureAuditPrompt, rehydrateResponse } from "./ai-security";
 import { enforcePhase6Guard } from "./security-constants";
 
 /**
  * Unified AI Service (Sovereign v1.1)
- * Supports BYOS (Bring Your Own Service) and local simulation.
+ * Supports BYOS (Bring Your Own Service); no local heuristic fallback.
  */
 
 let _aiConfig: AppState["aiConfig"];
@@ -24,7 +24,7 @@ export const callAi = async (
   } = {},
 ): Promise<string> => {
   if (!_aiConfig || (!_aiConfig.apiKey && _aiConfig.provider !== "Custom")) {
-    return "AI Service not configured. Using local simulation heuristics.";
+    return "AI unavailable: no qualified provider is configured.";
   }
 
   const { sanitized, isBlocked, reason, redactionMap } = secureAuditPrompt(prompt);

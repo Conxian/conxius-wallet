@@ -79,6 +79,8 @@ jobs:
           run_install: false
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+      - name: Check test integrity
+        run: node scripts/ci/check_test_integrity.mjs
       - name: Run Vitest
         run: pnpm exec vitest run
         env:

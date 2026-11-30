@@ -1,6 +1,6 @@
 import { AppState } from "../types";
 import { Network } from '../types';
-import { fetchWithRetry, sanitizeError } from './network';
+import { fetchWithRetry, sanitizeError, PRODUCTION_GATEWAY_URL } from './network';
 import { generateRandomString } from './random';
 import { calculateEffectiveFeeRate } from './monetization';
 import { digestCanonicalPayload, type CanonicalObject } from './value-operation-gate';
@@ -106,7 +106,7 @@ export const fetch1inchQuote = async (
     state: AppState
 ): Promise<SwapQuote> => {
     try {
-        const gateway = (import.meta as any).env?.VITE_GATEWAY_URL || 'https://gateway.conxianlabs.com';
+        const gateway = (import.meta as any).env?.VITE_GATEWAY_URL || PRODUCTION_GATEWAY_URL;
         const url = `${gateway}/1inch/v6.0/${chainId}/swap?src=${fromToken}&dst=${toToken}&amount=${amount}&from=${fromAddress}&slippage=1&disableEstimate=true&includeTokensInfo=true&includeProtocols=true&includeGas=true`;
         const response = await fetchWithRetry(url, { headers: { 'accept': 'application/json' } });
         const data = await response.json();

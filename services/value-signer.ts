@@ -285,7 +285,7 @@ export async function signAuthorizedValueOperationNative(
     const nativeRequest = Object.freeze({
         vault: request.vault,
         path,
-        hashes: hashes.map(({ hash }) => hash.toString('hex')),
+        hashes: hashes.map(({ hash }) => Buffer.from(hash).toString('hex')),
         network: request.network,
         payload: unsignedTransaction,
     });
