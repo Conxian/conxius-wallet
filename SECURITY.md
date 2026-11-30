@@ -33,7 +33,7 @@ Please include:
 - potential impact
 - any suggested fixes
 
-We aim to acknowledge reports within 48 hours and will coordinate remediation responsibly.
+We aim to acknowledge reports within 3 business days and will coordinate remediation on a best-effort basis. Public support has no guaranteed SLA.
 
 ## Secret handling
 
