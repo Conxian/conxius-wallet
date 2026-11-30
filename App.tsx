@@ -45,6 +45,7 @@ import ErrorBoundary from './components/ErrorBoundary';
 import ValueOperationAuthorizationModal from './components/ValueOperationAuthorizationModal';
 import ToastContainer from './components/Toast';
 import LockScreen from './components/LockScreen';
+import Onboarding from './components/Onboarding';
 
 import { AppContext, initialAppState } from './context';
 import { getEnclaveBlob, loadVault, persistState, removeEnclaveBlob, STORAGE_KEY } from './services/enclave-storage';
@@ -106,6 +107,7 @@ const App: React.FC = () => {
   const [isBooting, setIsBooting] = useState(true);
   const [bootStep, setBootStep] = useState(0);
   const [enclaveExists, setEnclaveExists] = useState(false);
+  const [storageReady, setStorageReady] = useState(false);
   const [vaultLocked, setVaultLocked] = useState(false);
   const [unlockError, setUnlockError] = useState(false);
   const [toasts, setToasts] = useState<any[]>([]);
@@ -126,6 +128,7 @@ const App: React.FC = () => {
       const exists = !!(await getEnclaveBlob(STORAGE_KEY));
       setEnclaveExists(exists);
       if (exists) setVaultLocked(true);
+      setStorageReady(true);
     }
     checkEnclave();
 
@@ -307,10 +310,19 @@ const App: React.FC = () => {
      setState(newState);
      
      if (newPin) {
-        persistState(newState, newPin).then(() => {
-            setEnclaveExists(true);
-        });
+        await persistState(newState, newPin);
+        setEnclaveExists(true);
      }
+  };
+
+  const handleOnboardingComplete = async (config: WalletConfig, pin: string) => {
+    try {
+      await setWalletConfig(config, pin);
+      setEnclaveExists(true);
+      setVaultLocked(false);
+    } catch (e) {
+      console.error('Failed to initialize vault', e);
+    }
   };
 
   const claimBounty = (id: string) => setState((prev: any) => ({
@@ -362,7 +374,7 @@ const App: React.FC = () => {
     }
   };
 
-  if (isBooting) {
+  if (isBooting || !storageReady) {
     const CurrentIcon = BOOT_SEQUENCE[bootStep].icon;
     return (
       <div className="fixed inset-0 bg-ivory flex flex-col items-center justify-center z-[1000] p-6 text-center font-mono">
@@ -389,7 +401,11 @@ const App: React.FC = () => {
     );
   }
 
-  if (enclaveExists && vaultLocked) {
+  if (!enclaveExists) {
+    return <Onboarding onComplete={handleOnboardingComplete} />;
+  }
+
+  if (vaultLocked) {
     return (
       <LockScreen
         onUnlock={unlockWallet}
