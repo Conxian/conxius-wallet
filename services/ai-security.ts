@@ -22,6 +22,23 @@ import {
  */
 
 const MAX_PROMPT_LENGTH = 20000;
+export const MAX_UNTRUSTED_TEXT_LENGTH = 2000;
+
+/**
+ * Normalizes externally supplied text before it is embedded in a prompt.
+ * This reduces control-character and oversized-input abuse; it does not make
+ * the text trusted, so callers must still delimit it as data.
+ */
+export const sanitizeUntrustedText = (text: string): string =>
+  Array.from(text)
+    .map((char) => {
+      const code = char.codePointAt(0) ?? 0;
+      return code < 0x20 || code === 0x7f ? ' ' : char;
+    })
+    .join('')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, MAX_UNTRUSTED_TEXT_LENGTH);
 
 /**
  * Redacts sensitive data from a string and returns a local mapping.
