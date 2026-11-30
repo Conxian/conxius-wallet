@@ -1,66 +1,48 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-// Mocking the Conclave environment and signer
-// Grounded in tests/setup.ts and services/signer.ts patterns
-const mockSigner = {
-  signStacksTransaction: vi.fn().mockResolvedValue({
-    signature: 'mock-signature-hash',
-    pubkey: 'mock-pubkey',
-    broadcastReadyHex: '01020304',
-    timestamp: Date.now(),
-  }),
-};
-
-// Mocking the service to ensure the Conclave Mock is used
-vi.mock('../services/signer', () => ({
-  SignerService: {
-    getInstance: () => mockSigner,
-  },
+const native = vi.hoisted(() => ({
+  stacksAddressNative: vi.fn(),
+  stacksSignDigestNative: vi.fn(),
 }));
 
-describe('Stacks Bridge Contract (Clarity 4.0) Remediation Suite', () => {
+vi.mock('../services/enclave-storage', () => native);
+
+import {
+  STACKS_DEFAULT_PATH,
+  deriveStacksAddress,
+  signStacksDigest,
+} from '../services/stacks';
+
+describe('Stacks native signing boundary', () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
 
-  it('should simulate deposit-sbtc interface verification', async () => {
-    const depositPayload = {
-      amount: 1000000n, // 1 sBTC in micro-units
-      recipient: 'SP2J6K76H5B6A8A5C6A8A5C6A8A5C6A8A5C6A8A5',
-    };
+  it('derives the mainnet address through the native boundary', async () => {
+    native.stacksAddressNative.mockResolvedValue({ address: 'SP2J6K76H5B6A8A5C6A8A5C6A8A5C6A8A5C6A8A5' });
 
-    const sigRequest = {
-      layer: 'Stacks',
-      payload: depositPayload,
-    };
-
-    const result = await mockSigner.signStacksTransaction(sigRequest);
-
-    expect(result.signature).toBe('mock-signature-hash');
-    expect(mockSigner.signStacksTransaction).toHaveBeenCalledWith(sigRequest);
+    await expect(deriveStacksAddress()).resolves.toBe('SP2J6K76H5B6A8A5C6A8A5C6A8A5C6A8A5C6A8A5');
+    expect(native.stacksAddressNative).toHaveBeenCalledWith({
+      path: STACKS_DEFAULT_PATH,
+      network: 'mainnet',
+    });
   });
 
-  it('should simulate withdraw-sbtc state transition with signature verification', async () => {
-    const withdrawPayload = {
-      amount: 500000n,
-      btcAddress: 'bc1qmockaddresshash20bytes',
-      signature: 'mock-sig-65-bytes',
-      pubkey: 'mock-pub-33-bytes'
-    };
+  it('signs a digest through the native boundary and returns its signature', async () => {
+    const digest = 'a'.repeat(64);
+    native.stacksSignDigestNative.mockResolvedValue({ signature: 'b'.repeat(130) });
 
-    // Simulate contract response (id: 1)
-    const mockContractResponse = {
-      ok: true,
-      value: 1n, // New request ID
-    };
-
-    expect(mockContractResponse.ok).toBe(true);
-    expect(mockContractResponse.value).toBe(1n);
+    await expect(signStacksDigest(digest)).resolves.toBe('b'.repeat(130));
+    expect(native.stacksSignDigestNative).toHaveBeenCalledWith({
+      path: STACKS_DEFAULT_PATH,
+      network: 'mainnet',
+      digest,
+    });
   });
 
-  it('should enforce non-zero amounts (Logic Guard)', () => {
-    const amount = 0n;
-    const isValid = amount > 0n;
-    expect(isValid).toBe(false); // Matches (asserts! (> amount u0) (err u102))
+  it('propagates native rejection', async () => {
+    native.stacksSignDigestNative.mockRejectedValue(new Error('digest must be 32 bytes'));
+
+    await expect(signStacksDigest('')).rejects.toThrow('digest must be 32 bytes');
   });
 });
