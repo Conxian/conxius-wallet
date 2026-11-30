@@ -198,7 +198,7 @@ describe('real Recharts SVG rendering', () => {
     installDeterministicFetch();
   });
 
-  it('renders a named empty chart with its fallback tick and no area curve', async () => {
+  it('renders a named empty chart without a synthetic tick or area curve', async () => {
     renderStacking();
 
     const surface = await waitForChartSurface();
@@ -208,7 +208,7 @@ describe('real Recharts SVG rendering', () => {
     expect(surface.querySelector('desc')).toHaveTextContent('BTC rewards earned per stacking cycle.');
     expect(surface).toHaveAccessibleName('Yield Performance');
     expect(surface).toHaveAccessibleDescription('BTC rewards earned per stacking cycle.');
-    expect(surface).toHaveTextContent('—');
+    expect(surface).not.toHaveTextContent('—');
     expect(surface.querySelector('.recharts-area-curve')).toBeNull();
   });
 

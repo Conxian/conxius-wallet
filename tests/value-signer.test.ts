@@ -1,16 +1,44 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Buffer } from 'node:buffer';
+import * as bitcoin from 'bitcoinjs-lib';
+import * as ecc from 'tiny-secp256k1';
+import ECPairFactory from 'ecpair';
 import { signAuthorizedValueOperationNative } from '../services/value-signer';
 import { digestBitcoinPsbtOperation, type AuthorizedValueOperation } from '../services/value-operations';
 import { createValueOperationEnvelope, digestValueOperationEnvelope } from '../services/value-operation-gate';
+import { buildPsbt } from '../services/psbt';
+import type { UTXO } from '../types';
+
+const ECPair = ECPairFactory(ecc);
+const net = bitcoin.networks.testnet;
+const owner = ECPair.makeRandom({ network: net });
+const { address: ownerAddress } = bitcoin.payments.p2wpkh({ pubkey: owner.publicKey, network: net });
+const recipient = ECPair.makeRandom({ network: net });
+const { address: recipientAddress } = bitcoin.payments.p2wpkh({ pubkey: recipient.publicKey, network: net });
+const utxo: UTXO = {
+    txid: '11'.repeat(32),
+    vout: 0,
+    amount: 100_000,
+    address: ownerAddress!,
+    status: 'confirmed',
+    isFrozen: false,
+    derivationPath: "m/84'/1'/0'/0/0",
+    privacyRisk: 'Low',
+};
+const realPsbt = buildPsbt({
+    utxos: [utxo],
+    toAddress: recipientAddress!,
+    amountSats: 50_000,
+    changeAddress: ownerAddress!,
+    feeRate: 5,
+    network: 'testnet',
+});
+const ownerPubkeyHex = Buffer.from(owner.publicKey).toString('hex');
 
 const mocks = vi.hoisted(() => ({
     native: vi.fn(),
     getPublicKeyNative: vi.fn(),
     signBatchNative: vi.fn(),
-    getPsbtSighashes: vi.fn(),
-    getUnsignedTxHex: vi.fn(),
-    finalizePsbtWithSigs: vi.fn(),
     consumeStage: vi.fn(),
     workerDerive: vi.fn(),
 }));
@@ -22,11 +50,6 @@ vi.mock('@capacitor/core', () => ({
 vi.mock('../services/enclave-storage', () => ({
     getPublicKeyNative: mocks.getPublicKeyNative,
 }));
-vi.mock('../services/psbt', () => ({
-    getPsbtSighashes: mocks.getPsbtSighashes,
-    getUnsignedTxHex: mocks.getUnsignedTxHex,
-    finalizePsbtWithSigs: mocks.finalizePsbtWithSigs,
-}));
 vi.mock('../services/value-operations', async (importOriginal) => {
     const actual = await importOriginal<typeof import('../services/value-operations')>();
     return { ...actual, consumeAuthorizedValueOperationStage: mocks.consumeStage };
@@ -35,7 +58,7 @@ vi.mock('../services/worker-manager', () => ({ workerManager: { derivePath: mock
 
 const envelope = createValueOperationEnvelope({
     operationType: 'bitcoin-transfer', chain: 'bitcoin', layer: 'l1',
-    canonicalOperationDigest: digestBitcoinPsbtOperation('psbt'), network: 'mainnet', purpose: 'test',
+    canonicalOperationDigest: digestBitcoinPsbtOperation(realPsbt), network: 'testnet', purpose: 'test',
     domain: 'conxius.wallet', nonce: 'operation:test', challenge: 'confirm:test', audience: 'native-value-signer',
     protocolKeyIdentity: 'bitcoin-account-0', algorithm: 'secp256k1-ecdsa',
     providerStatus: 'verified', evidenceStatus: 'verified', providerDigest: '11'.repeat(32), evidenceDigest: '22'.repeat(32),
@@ -50,23 +73,23 @@ const authorization = {
 
 const request = {
     authorization,
-    psbt: 'psbt',
-    network: 'mainnet' as const,
+    psbt: realPsbt,
+    network: 'testnet' as const,
     vault: 'conxius_vault',
 };
-const VALID_UNSIGNED_TX = '020000000100000000000000000000000000000000000000000000000000000000000000000000000000ffffffff010000000000000000016a00000000';
-const VALID_FINAL_TX = '02000000010000000000000000000000000000000000000000000000000000000000000000000000000151ffffffff010000000000000000016a00000000';
 
 describe('native value signer', () => {
     beforeEach(() => {
         vi.clearAllMocks();
         mocks.native.mockReturnValue(true);
-        mocks.getPublicKeyNative.mockResolvedValue({ pubkey: `02${'11'.repeat(32)}` });
-        mocks.getPsbtSighashes.mockReturnValue([{ hash: Buffer.alloc(32), index: 0 }]);
-        mocks.getUnsignedTxHex.mockReturnValue(VALID_UNSIGNED_TX);
+        mocks.getPublicKeyNative.mockResolvedValue({ pubkey: ownerPubkeyHex });
         mocks.consumeStage.mockReturnValue({ kind: 'consumed', stage: 'sign', envelopeDigest: authorization.envelopeDigest });
-        mocks.signBatchNative.mockResolvedValue({ signatures: [{ signature: '22'.repeat(64), pubkey: `02${'11'.repeat(32)}` }] });
-        mocks.finalizePsbtWithSigs.mockReturnValue(VALID_FINAL_TX);
+        mocks.signBatchNative.mockImplementation(async ({ hashes }: { hashes: string[] }) => ({
+            signatures: hashes.map((hash) => ({
+                signature: Buffer.from(ecc.sign(Buffer.from(hash, 'hex'), owner.privateKey!)).toString('hex'),
+                pubkey: ownerPubkeyHex,
+            })),
+        }));
     });
 
     it('never invokes native or worker signing on web', async () => {
@@ -85,15 +108,22 @@ describe('native value signer', () => {
             kind: 'signed',
             signed: {
                 kind: 'signed-bitcoin-value-operation',
-                transactionHex: VALID_FINAL_TX,
-                network: 'mainnet',
+                network: 'testnet',
             },
         });
-        if (outcome.kind === 'signed') expect(Object.isFrozen(outcome.signed)).toBe(true);
+        if (outcome.kind !== 'signed') throw new Error(`expected signed, received ${outcome.kind}`);
+        expect(Object.isFrozen(outcome.signed)).toBe(true);
+
+        const tx = bitcoin.Transaction.fromHex(outcome.signed.transactionHex);
+        expect(tx.ins.length).toBe(1);
+        expect(tx.outs.length).toBe(2);
+        expect(tx.outs[0].value).toBe(50_000n);
+        expect(tx.ins[0].witness.length).toBe(2);
+
         expect(mocks.consumeStage).toHaveBeenCalledWith(authorization, 'sign', authorization.envelopeDigest);
         expect(mocks.consumeStage.mock.invocationCallOrder[0]).toBeLessThan(mocks.signBatchNative.mock.invocationCallOrder[0]);
-        expect(mocks.getUnsignedTxHex.mock.invocationCallOrder[0]).toBeLessThan(mocks.consumeStage.mock.invocationCallOrder[0]);
         expect(mocks.getPublicKeyNative.mock.invocationCallOrder[0]).toBeLessThan(mocks.consumeStage.mock.invocationCallOrder[0]);
+        expect(mocks.signBatchNative.mock.calls[0][0].hashes).toHaveLength(1);
         expect(mocks.workerDerive).not.toHaveBeenCalled();
     });
 

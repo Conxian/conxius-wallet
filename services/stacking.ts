@@ -36,7 +36,7 @@ export interface RewardEntry {
 /**
  * Fetches the current PoX cycle information from the Hiro API.
  */
-export async function fetchPoxInfo(network: Network = 'mainnet'): Promise<PoxCycleInfo> {
+export async function fetchPoxInfo(network: Network = 'mainnet'): Promise<PoxCycleInfo | null> {
   try {
     const { STX_API } = endpointsFor(network);
     const response = await fetchWithRetry(`${STX_API}/v2/pox`);
@@ -44,46 +44,38 @@ export async function fetchPoxInfo(network: Network = 'mainnet'): Promise<PoxCyc
     const data = await response.json();
 
     const currentCycle = data.current_cycle?.id || data.reward_cycle_id || 0;
-    const blocksPerCycle = data.reward_cycle_length || 2100;
+    const blocksPerCycle = data.reward_cycle_length || 0;
     const currentBurnHeight = data.current_burnchain_block_height || 0;
     const nextCycleStart = data.next_cycle?.reward_phase_start_block_height || 0;
     const nextCycleIn = Math.max(0, nextCycleStart - currentBurnHeight);
-    const minThreshold = parseInt(data.next_cycle?.min_threshold_ustx || data.min_amount_ustx || '125000000000');
+    const minThreshold = parseInt(data.next_cycle?.min_threshold_ustx || data.min_amount_ustx || '0');
 
     return {
       currentCycle,
       nextCycleIn,
       totalStacked: parseInt(data.current_cycle?.stacked_ustx || '0'),
-      rewardSlots: data.current_cycle?.total_weight || data.reward_slots || 4000,
+      rewardSlots: data.current_cycle?.total_weight || data.reward_slots || 0,
       minThreshold,
       blocksPerCycle,
       currentBurnBlockHeight: currentBurnHeight,
     };
   } catch (error) {
     console.warn('[Stacking] Failed to fetch PoX info:', error);
-    return {
-      currentCycle: 0,
-      nextCycleIn: 0,
-      totalStacked: 0,
-      rewardSlots: 4000,
-      minThreshold: 125000000000,
-      blocksPerCycle: 2100,
-      currentBurnBlockHeight: 0,
-    };
+    return null;
   }
 }
 
 /**
  * Fetches stacking status for a specific STX address.
  */
-export async function fetchStackerInfo(stxAddress: string, network: Network = 'mainnet'): Promise<StackerInfo> {
+export async function fetchStackerInfo(stxAddress: string, network: Network = 'mainnet'): Promise<StackerInfo | null> {
   try {
     const { STX_API } = endpointsFor(network);
     const response = await fetchWithRetry(`${STX_API}/extended/v1/address/${stxAddress}/stacking`);
-    if (!response.ok) {
-      // Address might not be stacking — that's normal
+    if (response.status === 404) {
       return { isStacking: false, amountStacked: 0, lockPeriod: 0, unlockHeight: 0, poxAddress: '', rewardCycleStart: 0 };
     }
+    if (!response.ok) return null;
     const data = await response.json();
 
     if (!data.stacker_info || data.stacker_info.length === 0) {
@@ -101,7 +93,7 @@ export async function fetchStackerInfo(stxAddress: string, network: Network = 'm
     };
   } catch (error) {
     console.warn('[Stacking] Failed to fetch stacker info:', error);
-    return { isStacking: false, amountStacked: 0, lockPeriod: 0, unlockHeight: 0, poxAddress: '', rewardCycleStart: 0 };
+    return null;
   }
 }
 
@@ -109,7 +101,7 @@ export async function fetchStackerInfo(stxAddress: string, network: Network = 'm
  * Fetches recent stacking reward history for a BTC reward address.
  * Returns the last N cycles of BTC rewards.
  */
-export async function fetchRewardHistory(btcRewardAddress: string, network: Network = 'mainnet', limit: number = 8): Promise<RewardEntry[]> {
+export async function fetchRewardHistory(btcRewardAddress: string, network: Network = 'mainnet', limit: number = 8): Promise<RewardEntry[] | null> {
   if (!btcRewardAddress) return [];
   
   try {
@@ -117,7 +109,7 @@ export async function fetchRewardHistory(btcRewardAddress: string, network: Netw
     const response = await fetchWithRetry(
       `${STX_API}/extended/v1/burnchain/rewards/${btcRewardAddress}?limit=${limit}`
     );
-    if (!response.ok) return [];
+    if (!response.ok) return null;
     const data = await response.json();
 
     return (data.results || []).map((r: any) => {
@@ -130,7 +122,7 @@ export async function fetchRewardHistory(btcRewardAddress: string, network: Netw
     });
   } catch (error) {
     console.warn('[Stacking] Failed to fetch reward history:', error);
-    return [];
+    return null;
   }
 }
 
@@ -141,7 +133,7 @@ export async function fetchRewardHistory(btcRewardAddress: string, network: Netw
 export async function estimateStackingApy(network: Network = 'mainnet'): Promise<number> {
   try {
     const poxInfo = await fetchPoxInfo(network);
-    if (poxInfo.totalStacked === 0) return 0;
+    if (!poxInfo || poxInfo.totalStacked === 0) return 0;
 
     // Fetch current prices via CoinGecko or prices service
     const priceResp = await fetchWithRetry(

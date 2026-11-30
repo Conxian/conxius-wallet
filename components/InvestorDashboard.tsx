@@ -1,41 +1,55 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, AreaChart, Area, BarChart, Bar, Cell } from 'recharts';
 import { TrendingUp, PieChart, Landmark, Users, Vote, ExternalLink, Loader2, Sparkles, ShieldCheck, DollarSign, BarChart4, Briefcase, Zap, Activity, Sword, Medal, Award, FileText, Target, Scale, History, TrendingDown, ShieldAlert, Binary, AlertTriangle, Fingerprint, Eye } from 'lucide-react';
-import { GoogleGenAI } from "@google/genai";
 import { getRiskProfileAudit } from '../services/gemini';
-import { MOCK_ASSETS } from '../constants';
+import { AppContext } from '../context';
+import type { Asset } from '../types';
 
-const TREASURY_ASSETS = [
-  { name: 'Bitcoin (L1)', value: '14.2 BTC', usd: '$923,000', change: '+2.4%' },
-  { name: 'Stacks (STX)', value: '450,000 STX', usd: '$900,000', change: '+12.1%' },
-  { name: 'DAO USDC', value: '250,000 USDC', usd: '$250,000', change: '0%' },
-];
-
-const RISK_VECTORS = [
-  { id: 'tech', label: 'Protocol Stability', status: 'Hardened', value: 92, color: 'text-green-500' },
-  { id: 'liq', label: 'Liquidity Exit', status: 'Fragmented', value: 64, color: 'text-yellow-500' },
-  { id: 'reg', label: 'Regulatory Surface', status: 'Low Risk', value: 88, color: 'text-blue-500' },
-  { id: 'sec', label: 'Enclave Security', status: 'Verified', value: 98, color: 'text-emerald-500' },
-];
+const formatUsd = (value: number): string =>
+  new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(value);
 
 const InvestorDashboard: React.FC = () => {
+  const context = useContext(AppContext);
+  const assets: Asset[] = context?.state.assets ?? [];
   const [memo, setMemo] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [valuationRange, setValuationRange] = useState('$85M - $115M');
-  const [activeVector, setActiveVector] = useState<string | null>(null);
+  const [activeMetric, setActiveMetric] = useState<string | null>(null);
+
+  const activeAssets = assets.filter((asset) => asset.balance > 0);
+  const totalValueUsd = activeAssets.reduce((total, asset) => total + asset.valueUsd, 0);
+  const topAssets = [...activeAssets].sort((a, b) => b.valueUsd - a.valueUsd).slice(0, 5);
+  const largestShare = totalValueUsd > 0 ? (topAssets[0]?.valueUsd ?? 0) / totalValueUsd * 100 : 0;
+  const stableShare = totalValueUsd > 0
+    ? activeAssets.filter((asset) => /usd|stable/i.test(`${asset.symbol} ${asset.name}`)).reduce((total, asset) => total + asset.valueUsd, 0) / totalValueUsd * 100
+    : 0;
+  const layers = new Set(activeAssets.map((asset) => asset.layer)).size;
+
+  const metrics = [
+    { id: 'positions', label: 'Active Positions', value: activeAssets.length.toString(), status: activeAssets.length > 0 ? 'Loaded' : 'Empty', progress: Math.min(100, activeAssets.length * 10), color: 'text-green-500' },
+    { id: 'layers', label: 'Layers Represented', value: layers.toString(), status: layers > 0 ? 'Observed' : 'Empty', progress: Math.min(100, layers * 10), color: 'text-blue-500' },
+    { id: 'concentration', label: 'Largest Position', value: `${largestShare.toFixed(1)}%`, status: largestShare > 50 ? 'Concentrated' : 'Diversified', progress: largestShare, color: largestShare > 50 ? 'text-yellow-500' : 'text-green-500' },
+    { id: 'stable', label: 'Stablecoin Share', value: `${stableShare.toFixed(1)}%`, status: stableShare > 0 ? 'Observed' : 'None', progress: stableShare, color: 'text-emerald-500' },
+  ];
 
   const runInstitutionalAudit = async () => {
+    if (activeAssets.length === 0) {
+      setMemo('No wallet assets are available for a risk audit.');
+      return;
+    }
     setIsLoading(true);
     try {
-      const result = await getRiskProfileAudit(MOCK_ASSETS);
+      const result = await getRiskProfileAudit(activeAssets);
       setMemo(result || "Risk profile unavailable.");
     } finally {
       setIsLoading(false);
     }
   };
 
-  useEffect(() => { setTimeout(runInstitutionalAudit, 0); }, []);
+  useEffect(() => {
+    if (activeAssets.length > 0) void runInstitutionalAudit();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [assets.length]);
 
   return (
     <div className="p-8 max-w-7xl mx-auto space-y-10 animate-in fade-in duration-500 pb-24">
@@ -49,9 +63,9 @@ const InvestorDashboard: React.FC = () => {
         </div>
         <div className="flex items-center gap-4">
            <div className="bg-off-white border border-border px-6 py-4 rounded-[2rem] text-right group hover:border-orange-500/30 transition-all shadow-2xl">
-              <p className="text-[10px] font-black uppercase text-brand-earth tracking-widest mb-1">Pre-Market Evaluation</p>
+              <p className="text-[10px] font-black uppercase text-brand-earth tracking-widest mb-1">Portfolio Value (Live)</p>
               <div className="flex items-center gap-2">
-                 <span className="text-2xl font-mono font-bold text-accent-earth">{valuationRange}</span>
+                 <span className="text-2xl font-mono font-bold text-accent-earth">{totalValueUsd > 0 ? formatUsd(totalValueUsd) : '—'}</span>
                  <TrendingUp size={16} className="text-green-500" />
               </div>
            </div>
@@ -63,30 +77,29 @@ const InvestorDashboard: React.FC = () => {
           
           {/* Risk Matrix Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-             {RISK_VECTORS.map((vector) => (
-                <div 
-                  key={vector.id}
-                  onClick={() => setActiveVector(vector.id)}
+             {metrics.map((metric) => (
+                <div
+                  key={metric.id}
+                  onClick={() => setActiveMetric(metric.id)}
                   className={`p-8 bg-off-white/40 border rounded-[2.5rem] transition-all cursor-pointer group relative overflow-hidden ${
-                    activeVector === vector.id ? 'border-orange-500/50 bg-orange-500/5' : 'border-border hover:border-brand-earth'
+                    activeMetric === metric.id ? 'border-orange-500/50 bg-orange-500/5' : 'border-border hover:border-brand-earth'
                   }`}
                 >
                    <div className="absolute top-0 right-0 p-6 opacity-5 group-hover:scale-110 transition-transform">
-                      {vector.id === 'tech' ? <Binary size={80} /> : vector.id === 'liq' ? <Activity size={80} /> : vector.id === 'reg' ? <Scale size={80} /> : <ShieldCheck size={80} />}
+                      {metric.id === 'positions' ? <Briefcase size={80} /> : metric.id === 'layers' ? <Briefcase size={80} /> : metric.id === 'concentration' ? <Activity size={80} /> : <ShieldCheck size={80} />}
                    </div>
                    <div className="relative z-10 space-y-4">
                       <div className="flex justify-between items-start">
-                         <h4 className="text-[10px] font-black uppercase text-brand-earth tracking-widest">{vector.label}</h4>
-                         <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-white border border-border ${vector.color}`}>
-                            {vector.status}
+                         <h4 className="text-[10px] font-black uppercase text-brand-earth tracking-widest">{metric.label}</h4>
+                         <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-white border border-border ${metric.color}`}>
+                            {metric.status}
                          </span>
                       </div>
                       <div className="flex items-baseline gap-2">
-                         <span className="text-4xl font-mono font-bold text-brand-deep">{vector.value}</span>
-                         <span className="text-xs font-bold text-brand-earth">/ 100</span>
+                         <span className="text-4xl font-mono font-bold text-brand-deep">{metric.value}</span>
                       </div>
                       <div className="w-full h-1 bg-white rounded-full overflow-hidden">
-                         <div className={`h-full transition-all duration-1000 ${vector.id === 'liq' ? 'bg-yellow-500' : 'bg-orange-500'}`} style={{ width: `${vector.value}%` }} />
+                         <div className={`h-full transition-all duration-1000 ${metric.color.replace('text-', 'bg-')}`} style={{ width: `${Math.max(0, Math.min(100, metric.progress))}%` }} />
                       </div>
                    </div>
                 </div>
@@ -120,7 +133,7 @@ const InvestorDashboard: React.FC = () => {
                          <div className="bg-accent-earth/10 border border-orange-500/20 p-6 rounded-3xl mb-8 flex items-center gap-4">
                             <ShieldAlert className="text-accent-earth shrink-0" size={24} />
                             <p className="text-xs italic text-orange-200">
-                               <strong>Warning:</strong> Valuation is sensitive to L1 congestion. Current fees suggest a 4.2% discount on NTT liquidity depth.
+                               <strong>Note:</strong> This analysis is generated from the wallet&apos;s live asset list. Verify before relying on it for a transaction.
                             </p>
                          </div>
                          <div className="whitespace-pre-wrap selection:bg-orange-500/40 leading-[1.8] drop-shadow-sm">{memo}</div>
@@ -138,15 +151,17 @@ const InvestorDashboard: React.FC = () => {
                  <Landmark size={16} className="text-accent-earth" /> Treasury Exposure
               </h4>
               <div className="space-y-4">
-                 {TREASURY_ASSETS.map((asset, i) => (
-                    <div key={i} className="flex justify-between items-center p-5 bg-off-white/50 rounded-2xl border border-border group hover:border-orange-500/20 transition-all">
+                 {topAssets.length === 0 ? (
+                    <p className="text-xs text-brand-earth">No wallet assets loaded. Connect or import a wallet to view exposure.</p>
+                 ) : topAssets.map((asset) => (
+                    <div key={asset.id} className="flex justify-between items-center p-5 bg-off-white/50 rounded-2xl border border-border group hover:border-orange-500/20 transition-all">
                        <div>
                           <p className="text-[10px] font-black uppercase text-brand-earth">{asset.name}</p>
-                          <p className="text-sm font-bold text-brand-deep">{asset.value}</p>
+                          <p className="text-sm font-bold text-brand-deep">{asset.balance.toLocaleString()} {asset.symbol}</p>
                        </div>
                        <div className="text-right">
-                          <p className="text-xs font-mono font-bold text-brand-earth">{asset.usd}</p>
-                          <p className={`text-[10px] font-black ${asset.change.startsWith('+') ? 'text-green-500' : 'text-brand-earth'}`}>{asset.change}</p>
+                          <p className="text-xs font-mono font-bold text-brand-earth">{formatUsd(asset.valueUsd)}</p>
+                          <p className={`text-[10px] font-black ${(asset.change ?? 0) >= 0 ? 'text-green-500' : 'text-brand-earth'}`}>{(asset.change ?? 0) >= 0 ? '+' : ''}{(asset.change ?? 0).toFixed(2)}%</p>
                        </div>
                     </div>
                  ))}
@@ -177,16 +192,16 @@ const InvestorDashboard: React.FC = () => {
               </h4>
               <div className="space-y-4 pt-4">
                  <div className="flex justify-between items-center border-b border-border pb-3">
-                    <span className="text-[10px] font-black uppercase text-brand-earth">Integrator Yield</span>
-                    <span className="text-xs font-mono font-bold text-green-500">14.2% APY</span>
+                    <span className="text-[10px] font-black uppercase text-brand-earth">Largest Position</span>
+                    <span className="text-xs font-mono font-bold text-brand-deep">{largestShare.toFixed(1)}%</span>
                  </div>
                  <div className="flex justify-between items-center border-b border-border pb-3">
-                    <span className="text-[10px] font-black uppercase text-brand-earth">Sovereign Retention</span>
-                    <span className="text-xs font-mono font-bold text-brand-deep">88.4%</span>
+                    <span className="text-[10px] font-black uppercase text-brand-earth">Active Layers</span>
+                    <span className="text-xs font-mono font-bold text-brand-deep">{layers}</span>
                  </div>
                  <div className="flex justify-between items-center">
-                    <span className="text-[10px] font-black uppercase text-brand-earth">Exit Volatility</span>
-                    <span className="text-xs font-mono font-bold text-accent-earth">Moderate</span>
+                    <span className="text-[10px] font-black uppercase text-brand-earth">Stablecoin Share</span>
+                    <span className="text-xs font-mono font-bold text-accent-earth">{stableShare.toFixed(1)}%</span>
                  </div>
               </div>
            </div>

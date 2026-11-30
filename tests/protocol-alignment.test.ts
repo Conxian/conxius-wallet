@@ -28,13 +28,17 @@ describe('Protocol and Signer Alignment', () => {
     }
   });
 
-  it.skip('should have native parsePayload support for all layers', () => {
+  it('native payload parsing covers every supported network', () => {
     const enclaveContent = fs.readFileSync(path.join(process.cwd(), 'android/app/src/main/kotlin/com/conxius/wallet/SecureEnclavePlugin.kt'), 'utf8');
 
     const expectedNetworks = [
       'stacks', 'mainnet', 'ark', 'rgb', 'statechain', 'maven', 'bitvm', 'liquid', 'bob', 'b2', 'botanix', 'mezo',
       'alpen', 'zulu', 'bison', 'hemi', 'nubit', 'lorenzo', 'citrea', 'babylon', 'merlin', 'bitlayer', 'taprootassets'
     ];
+    expect(enclaveContent).toContain('val SUPPORTED_NETWORKS');
+    expect(enclaveContent).toContain('fun normalizeNetwork');
+    expect(enclaveContent).toContain('fun parsePayload');
+    expect(enclaveContent).toContain('normalizeNetwork(call.getString("network"))');
     expectedNetworks.forEach(net => {
       expect(enclaveContent.toLowerCase()).toContain('"' + net + '"');
     });
