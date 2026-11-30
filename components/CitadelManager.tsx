@@ -3,6 +3,7 @@ import { Shield, Users, Network, Lock, MessageSquare, Award, Plus, Share2, Spark
 import { AppContext } from '../context';
 import type { Bounty } from '../types';
 import { getBountyAudit } from '../services/gemini';
+import { sanitizeUntrustedText } from '../services/ai-security';
 
 const CitadelManager: React.FC = () => {
   const context = useContext(AppContext);
@@ -18,7 +19,10 @@ const CitadelManager: React.FC = () => {
     setIsAuditing(true);
     setBountyAudit('');
     try {
-      const result = await getBountyAudit(bounty.title, bounty.description);
+      const result = await getBountyAudit(
+        sanitizeUntrustedText(bounty.title),
+        sanitizeUntrustedText(bounty.description),
+      );
       setBountyAudit(result || 'Bounty audit unavailable.');
     } finally {
       setIsAuditing(false);

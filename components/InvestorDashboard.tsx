@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect, useContext } from 'react';
+import React, { useState, useContext } from 'react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, AreaChart, Area, BarChart, Bar, Cell } from 'recharts';
 import { TrendingUp, PieChart, Landmark, Users, Vote, ExternalLink, Loader2, Sparkles, ShieldCheck, DollarSign, BarChart4, Briefcase, Zap, Activity, Sword, Medal, Award, FileText, Target, Scale, History, TrendingDown, ShieldAlert, Binary, AlertTriangle, Fingerprint, Eye } from 'lucide-react';
 import { getRiskProfileAudit } from '../services/gemini';
@@ -14,6 +14,7 @@ const InvestorDashboard: React.FC = () => {
   const assets: Asset[] = context?.state.assets ?? [];
   const [memo, setMemo] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [hasAuditConsent, setHasAuditConsent] = useState(false);
   const [activeMetric, setActiveMetric] = useState<string | null>(null);
 
   const activeAssets = assets.filter((asset) => asset.balance > 0);
@@ -33,6 +34,10 @@ const InvestorDashboard: React.FC = () => {
   ];
 
   const runInstitutionalAudit = async () => {
+    if (!hasAuditConsent) {
+      setMemo('External risk audit requires explicit consent. Enable it above before sending portfolio metadata to the configured AI provider.');
+      return;
+    }
     if (activeAssets.length === 0) {
       setMemo('No wallet assets are available for a risk audit.');
       return;
@@ -45,12 +50,6 @@ const InvestorDashboard: React.FC = () => {
       setIsLoading(false);
     }
   };
-
-  useEffect(() => {
-    if (activeAssets.length === 0) return;
-    const timer = window.setTimeout(() => void runInstitutionalAudit(), 0);
-    return () => window.clearTimeout(timer);
-  }, [assets.length]);
 
   return (
     <div className="p-8 max-w-7xl mx-auto space-y-10 animate-in fade-in duration-500 pb-24">
@@ -116,13 +115,29 @@ const InvestorDashboard: React.FC = () => {
                       <h3 className="text-xs font-black uppercase tracking-widest text-brand-earth font-mono italic">CRO_STRATEGIC_AUDIT_2024</h3>
                    </div>
                    <div className="flex items-center gap-4">
-                      <button onClick={runInstitutionalAudit} className="text-[10px] font-black uppercase text-accent-earth hover:text-orange-400 transition-all flex items-center gap-2">
+                      <button
+                         onClick={runInstitutionalAudit}
+                         disabled={!hasAuditConsent || isLoading}
+                         className="text-[10px] font-black uppercase text-accent-earth hover:text-orange-400 transition-all flex items-center gap-2 disabled:cursor-not-allowed disabled:opacity-40"
+                      >
                          <RefreshCw size={14} className={isLoading ? 'animate-spin' : ''} />
                          Refine Analysis
                       </button>
                    </div>
                 </div>
                 
+                <label className="flex items-start gap-3 px-8 py-4 border-b border-border bg-orange-500/5 text-xs text-brand-earth">
+                   <input
+                      type="checkbox"
+                      checked={hasAuditConsent}
+                      onChange={(event) => setHasAuditConsent(event.target.checked)}
+                      className="mt-0.5"
+                   />
+                   <span>
+                      <strong>Allow external AI audit.</strong> Sends asset names, symbols, layers, and USD values to the configured AI provider. Addresses, keys, and transactions are redacted by the AI security layer. Off by default; no request is sent until you enable this and press Refine Analysis.
+                   </span>
+                </label>
+
                 <div className="flex-1 p-10 font-serif text-sm text-brand-deep leading-relaxed overflow-y-auto custom-scrollbar relative">
                    {isLoading ? (
                       <div className="flex flex-col items-center justify-center h-full gap-6 py-20">

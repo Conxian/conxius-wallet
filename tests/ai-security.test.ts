@@ -3,6 +3,8 @@ import {
   sanitizePrompt,
   isPromptMalicious,
   rehydrateResponse,
+  sanitizeUntrustedText,
+  MAX_UNTRUSTED_TEXT_LENGTH,
 } from "../services/ai-security";
 
 describe("Sovereign AI Security", () => {
@@ -102,5 +104,20 @@ describe("Sovereign AI Security", () => {
     const { sanitized } = sanitizePrompt(prompt);
     expect(sanitized).toContain("[HEX_SEC_");
     expect(sanitized).not.toContain(nodeid);
+  });
+});
+
+
+describe("untrusted prompt data normalization", () => {
+  it("strips control characters and collapses whitespace", () => {
+    expect(sanitizeUntrustedText("  bounty\u0000\u001ftitle\n\tdescription  ")).toBe(
+      "bounty title description",
+    );
+  });
+
+  it("caps oversized external input", () => {
+    expect(sanitizeUntrustedText("a".repeat(MAX_UNTRUSTED_TEXT_LENGTH + 50))).toHaveLength(
+      MAX_UNTRUSTED_TEXT_LENGTH,
+    );
   });
 });
