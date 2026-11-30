@@ -46,7 +46,11 @@ export function collectReleaseVersions(rootDir = process.cwd()) {
     package: packageJson.version,
     metadata: metadataJson.version,
     android: androidVersionNames,
-    readme: requireMatch(readme, /\*\*Production \(v([^\s)]+)\)\.\*\*/, 'the README production version claim'),
+    readme: requireMatch(
+      readme,
+      /\*\*Production \(v([^\s;)]+)(?:;[^)]*)?\)\.\*\*/,
+      'the README production version claim',
+    ),
     changelog: requireMatch(changelog, /^## \[([^\]]+)\]/m, 'the top released CHANGELOG version'),
   };
 }
