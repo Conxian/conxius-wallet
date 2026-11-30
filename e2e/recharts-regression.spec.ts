@@ -110,6 +110,6 @@ test('empty stacking renders the named fallback chart without an area curve', as
   await expect(chart).toHaveAccessibleName('Yield Performance');
   await expect(chart).toHaveAccessibleDescription('BTC rewards earned per stacking cycle.');
   await expect(chart).toHaveAttribute('tabindex', '0');
-  await expect(chart).toContainText('—');
+  await expect(chartCard).toContainText('—');
   await expect(chart.locator('.recharts-area-curve')).toHaveCount(0);
 });

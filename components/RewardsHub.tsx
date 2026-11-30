@@ -1,39 +1,29 @@
 
 import React, { useState, useEffect, useContext } from 'react';
 import { TrendingUp, ShieldCheck, Zap, Coins, ArrowRight, Wallet, Sparkles, PieChart, Info, DollarSign, Heart, BarChart3, Loader2, FlaskConical, Terminal, Activity, Network, Database } from 'lucide-react';
-import { GoogleGenAI } from "@google/genai";
 import { AppContext } from '../context';
-
-const MOCK_LEDGER = [
-  { id: 'tx-1', type: 'Bridge Fee', amount: '0.0000021 BTC', time: '2m ago', status: 'Verified' },
-  { id: 'tx-2', type: 'Swap Reward', amount: '0.0000008 BTC', time: '14m ago', status: 'Verified' },
-  { id: 'tx-3', type: 'Node Support', amount: '0.0000102 BTC', time: '1h ago', status: 'Verified' },
-  { id: 'tx-4', type: 'L2 Gas Rebate', amount: '0.0000045 BTC', time: '3h ago', status: 'Verified' },
-  { id: 'tx-5', type: 'Data Lease (AI)', amount: '0.0000015 BTC', time: '5h ago', status: 'Pending' },
-];
+import { callAi } from '../services/ai';
 
 const RewardsHub: React.FC = () => {
   const appContext = useContext(AppContext);
   const [auditReport, setAuditReport] = useState<string | null>(null);
   const [isAuditing, setIsAuditing] = useState(false);
-  const [ledger, setLedger] = useState(MOCK_LEDGER);
 
   const accumulatedFees = appContext?.state.integratorFeesAccumulated || 0;
   const dataEarnings = appContext?.state.dataSharing.totalEarned || 0;
+  const ledger = [
+    { id: 'integrator-fees', type: 'Integrator Fees', amount: `${accumulatedFees.toFixed(8)} BTC`, time: 'Accumulated', status: accumulatedFees > 0 ? 'Recorded' : 'No activity' },
+    { id: 'data-sharing', type: 'Data Sharing', amount: `${dataEarnings.toFixed(8)} BTC`, time: 'Accumulated', status: dataEarnings > 0 ? 'Recorded' : 'No activity' },
+  ];
 
   const runSovereignAudit = async () => {
     setIsAuditing(true);
     try {
-      const apiKey = appContext?.state.aiConfig?.apiKey;
-      if (!apiKey) throw new Error("API Key not configured");
-      const ai = new GoogleGenAI({ apiKey });
-      const result = await ai.models.generateContent({
-        model: 'gemini-3-flash-preview',
-        contents: "Perform an economic audit for a Conxius Wallet user. Explain how the 0.05% integrator fee supports Conxian-Labs R&D. Compare this to CEX spreads (1-2%). Highlight that this fee builds a whole ecosystem of sovereign tools. Use technical institutional tone.",
-      });
-      setAuditReport(result.text || "Audit unavailable.");
-    } catch (e) {
-      setAuditReport("Audit engine offline. Your contributions are currently securing the mesh.");
+      const result = await callAi(
+        "Perform an economic audit for a Conxius Wallet user. Explain how the 0.05% integrator fee supports Conxian-Labs R&D. Compare this to CEX spreads (1-2%). Highlight that this fee builds a whole ecosystem of sovereign tools. Use technical institutional tone.",
+        { model: 'gemini-1.5-flash', systemInstruction: 'You are the Conxian economics auditor.' },
+      );
+      setAuditReport(result || "Audit unavailable.");
     } finally {
       setIsAuditing(false);
     }
@@ -107,11 +97,11 @@ const RewardsHub: React.FC = () => {
           <div className="bg-white border border-border rounded-[2.5rem] overflow-hidden shadow-2xl">
               <div className="p-6 border-b border-border bg-off-white/20 flex items-center justify-between">
                  <h3 className="text-xs font-black uppercase tracking-widest text-brand-earth flex items-center gap-2">
-                    <Terminal size={16} /> Verifiable Labs Ledger
+                    <Terminal size={16} /> Wallet Earnings Ledger
                  </h3>
                  <div className="flex items-center gap-2">
-                    <Activity size={12} className="text-green-500 animate-pulse" />
-                    <span className="text-[9px] font-black text-brand-earth uppercase tracking-tighter">Chain Sync OK</span>
+                    <Activity size={12} className="text-green-500" />
+                    <span className="text-[9px] font-black text-brand-earth uppercase tracking-tighter">State-derived</span>
                  </div>
               </div>
               <div className="divide-y divide-off-white">
@@ -127,8 +117,8 @@ const RewardsHub: React.FC = () => {
                           </div>
                        </div>
                        <div className="text-right">
-                          <p className="text-sm font-mono font-bold text-accent-earth">+{item.amount}</p>
-                          <span className="text-[8px] font-black bg-green-500/10 text-green-500 px-2 py-0.5 rounded uppercase tracking-widest border border-green-500/10">{item.status}</span>
+                          <p className="text-sm font-mono font-bold text-accent-earth">{item.status === 'Recorded' ? '+' : ''}{item.amount}</p>
+                          <span className={`text-[8px] font-black px-2 py-0.5 rounded uppercase tracking-widest border ${item.status === 'Recorded' ? 'bg-green-500/10 text-green-500 border-green-500/10' : 'bg-off-white text-brand-earth border-border'}`}>{item.status}</span>
                        </div>
                     </div>
                  ))}

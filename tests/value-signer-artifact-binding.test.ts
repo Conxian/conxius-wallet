@@ -1,14 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Buffer } from 'node:buffer';
+import * as bitcoin from 'bitcoinjs-lib';
+import * as ecc from 'tiny-secp256k1';
+import ECPairFactory from 'ecpair';
 import type { EvidenceVerificationRequest, EvidenceVerificationResult } from '../services/value-operation-gate';
 
 const mocks = vi.hoisted(() => ({
     verifier: undefined as undefined | ((request: EvidenceVerificationRequest) => Promise<EvidenceVerificationResult>),
     getPublicKeyNative: vi.fn(),
     signBatchNative: vi.fn(),
-    getPsbtSighashes: vi.fn(),
-    getUnsignedTxHex: vi.fn(),
-    finalizePsbtWithSigs: vi.fn(),
 }));
 
 vi.mock('@capacitor/core', () => ({
@@ -25,11 +25,6 @@ vi.mock('../services/value-operation-evidence-verifier', async (importOriginal) 
 vi.mock('../services/enclave-storage', () => ({
     getPublicKeyNative: mocks.getPublicKeyNative,
 }));
-vi.mock('../services/psbt', () => ({
-    getPsbtSighashes: mocks.getPsbtSighashes,
-    getUnsignedTxHex: mocks.getUnsignedTxHex,
-    finalizePsbtWithSigs: mocks.finalizePsbtWithSigs,
-}));
 
 import {
     createValueOperationEnvelope,
@@ -42,9 +37,28 @@ import {
     requestValueOperationAuthorization,
 } from '../services/value-operations';
 import { signAuthorizedValueOperationNative } from '../services/value-signer';
+import { buildPsbt } from '../services/psbt';
+import type { UTXO } from '../types';
 
-const VALID_UNSIGNED_TX = '020000000100000000000000000000000000000000000000000000000000000000000000000000000000ffffffff010000000000000000016a00000000';
-const VALID_FINAL_TX = '02000000010000000000000000000000000000000000000000000000000000000000000000000000000151ffffffff010000000000000000016a00000000';
+const ECPair = ECPairFactory(ecc);
+const net = bitcoin.networks.testnet;
+const owner = ECPair.makeRandom({ network: net });
+const { address: ownerAddress } = bitcoin.payments.p2wpkh({ pubkey: owner.publicKey, network: net });
+const recipient = ECPair.makeRandom({ network: net });
+const { address: recipientAddress } = bitcoin.payments.p2wpkh({ pubkey: recipient.publicKey, network: net });
+const utxo: UTXO = {
+    txid: '11'.repeat(32), vout: 0, amount: 100_000, address: ownerAddress!,
+    status: 'confirmed', isFrozen: false, derivationPath: "m/84'/1'/0'/0/0", privacyRisk: 'Low',
+};
+const psbtA = buildPsbt({
+    utxos: [utxo], toAddress: recipientAddress!, amountSats: 50_000,
+    changeAddress: ownerAddress!, feeRate: 5, network: 'testnet',
+});
+const psbtB = buildPsbt({
+    utxos: [utxo], toAddress: recipientAddress!, amountSats: 40_000,
+    changeAddress: ownerAddress!, feeRate: 5, network: 'testnet',
+});
+const ownerPubkeyHex = Buffer.from(owner.publicKey).toString('hex');
 
 function verifiedBinding(request: EvidenceVerificationRequest): EvidenceVerificationResult {
     const envelope = createValueOperationEnvelope({
@@ -97,16 +111,16 @@ describe('authorized PSBT artifact binding', () => {
     beforeEach(() => {
         vi.clearAllMocks();
         mocks.verifier = async (request) => verifiedBinding(request);
-        mocks.getPublicKeyNative.mockResolvedValue({ pubkey: `02${'11'.repeat(32)}` });
-        mocks.getPsbtSighashes.mockReturnValue([{ hash: Buffer.alloc(32), index: 0 }]);
-        mocks.getUnsignedTxHex.mockReturnValue(VALID_UNSIGNED_TX);
-        mocks.signBatchNative.mockResolvedValue({ signatures: [{ signature: '22'.repeat(64) }] });
-        mocks.finalizePsbtWithSigs.mockReturnValue(VALID_FINAL_TX);
+        mocks.getPublicKeyNative.mockResolvedValue({ pubkey: ownerPubkeyHex });
+        mocks.signBatchNative.mockImplementation(async ({ hashes }: { hashes: string[] }) => ({
+            signatures: hashes.map((hash) => ({
+                signature: Buffer.from(ecc.sign(Buffer.from(hash, 'hex'), owner.privateKey!)).toString('hex'),
+                pubkey: ownerPubkeyHex,
+            })),
+        }));
     });
 
     it('rejects swapping PSBT B beside a genuine authorization for PSBT A without native calls or stage consumption', async () => {
-        const psbtA = '70736274ff00aa';
-        const psbtB = '70736274ff00bb';
         const authorization = await authorizePsbt(psbtA);
 
         await expect(signAuthorizedValueOperationNative({
@@ -122,22 +136,30 @@ describe('authorized PSBT artifact binding', () => {
     });
 
     it.each([
-        ['public-key fetch failure', '70736274ff0011', () => mocks.getPublicKeyNative.mockRejectedValueOnce(new Error('unavailable'))],
-        ['malformed public key', '70736274ff0022', () => mocks.getPublicKeyNative.mockResolvedValueOnce({ pubkey: 'not-a-key' })],
-        ['PSBT parse/sighash failure', '70736274ff0033', () => mocks.getPsbtSighashes.mockImplementationOnce(() => { throw new Error('parse'); })],
-        ['invalid unsigned transaction', '70736274ff0044', () => mocks.getUnsignedTxHex.mockReturnValueOnce('not-hex')],
-    ] as const)('does not consume on %s and permits a valid retry with the same real authorization', async (_name, psbt, failPreparation) => {
-        const authorization = await authorizePsbt(psbt);
+        ['public-key fetch failure', () => mocks.getPublicKeyNative.mockRejectedValueOnce(new Error('unavailable'))],
+        ['malformed public key', () => mocks.getPublicKeyNative.mockResolvedValueOnce({ pubkey: 'not-a-key' })],
+    ] as const)('does not consume on %s and permits a valid retry with the same real authorization', async (_name, failPreparation) => {
+        const authorization = await authorizePsbt(psbtA);
         failPreparation();
 
         await expect(signAuthorizedValueOperationNative({
-            authorization, psbt, network: 'testnet', vault: 'test-vault',
+            authorization, psbt: psbtA, network: 'testnet', vault: 'test-vault',
         })).resolves.toMatchObject({ kind: expect.stringMatching(/rejected|unsupported/) });
         expect(mocks.signBatchNative).not.toHaveBeenCalled();
 
         await expect(signAuthorizedValueOperationNative({
-            authorization, psbt, network: 'testnet', vault: 'test-vault',
+            authorization, psbt: psbtA, network: 'testnet', vault: 'test-vault',
         })).resolves.toMatchObject({ kind: 'signed' });
         expect(mocks.signBatchNative).toHaveBeenCalledOnce();
+    });
+
+    it('rejects a malformed PSBT before native signing', async () => {
+        const malformed = '70736274ff00ff';
+        const authorization = await authorizePsbt(malformed);
+
+        await expect(signAuthorizedValueOperationNative({
+            authorization, psbt: malformed, network: 'testnet', vault: 'test-vault',
+        })).resolves.toEqual({ kind: 'rejected', reason: 'invalid_native_artifact' });
+        expect(mocks.signBatchNative).not.toHaveBeenCalled();
     });
 });

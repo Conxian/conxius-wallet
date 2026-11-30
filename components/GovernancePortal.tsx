@@ -1,7 +1,8 @@
 
-import React, { useState } from 'react';
+import React, { useContext, useState } from 'react';
 import { Vote, ShieldCheck, Scale, MessageSquare, ChevronRight, Gavel, Award, Zap, Loader2, Sparkles, Filter, AlertCircle, Users, UserPlus, Undo2, Fingerprint, Info, Globe2, Briefcase, Backpack, Wallet, Landmark } from 'lucide-react';
 import { GovernanceService, OpsPersona, PERSONA_CONFIGS } from '../services/governance';
+import { AppContext } from '../context';
 
 interface Proposal {
   id: string;
@@ -59,12 +60,17 @@ const MOCK_RECEIVED_DELEGATIONS: Delegation[] = [
 ];
 
 const GovernancePortal: React.FC = () => {
-  const [selectedProposal, setSelectedProposal] = useState<Proposal | null>(MOCK_PROPOSALS[0]);
+  const appContext = useContext(AppContext);
+  // Governance has no live backend yet. Demo data and simulated voting are only
+  // available in explicit simulation mode; sovereign mode fails closed.
+  const isSimulation = (appContext?.state?.mode ?? 'simulation') === 'simulation';
+  const proposals = isSimulation ? MOCK_PROPOSALS : [];
+  const [selectedProposal, setSelectedProposal] = useState<Proposal | null>(isSimulation ? MOCK_PROPOSALS[0] : null);
   const [isVoting, setIsVoting] = useState(false);
   const [isDelegating, setIsDelegating] = useState(false);
   const [delegatedTo, setDelegatedTo] = useState<string | null>(null);
   const [delegationInput, setDelegationInput] = useState('');
-  const [receivedDelegations, setReceivedDelegations] = useState<Delegation[]>(MOCK_RECEIVED_DELEGATIONS);
+  const [receivedDelegations, setReceivedDelegations] = useState<Delegation[]>(isSimulation ? MOCK_RECEIVED_DELEGATIONS : []);
   const [showDelegationModal, setShowDelegationModal] = useState(false);
   const [opsMode, setOpsMode] = useState<'view' | 'setup'>( 'view' ); // Toggle for Ops Setup
   const [selectedPersona, setSelectedPersona] = useState<OpsPersona | null>(null);
@@ -74,7 +80,7 @@ const GovernancePortal: React.FC = () => {
   const totalVotingPower = (baseTier + delegatedWeight).toFixed(2);
 
   const handleVote = async () => {
-    if (delegatedTo) return;
+    if (!isSimulation || delegatedTo) return;
     setIsVoting(true);
     await new Promise(r => setTimeout(r, 2000));
     setIsVoting(false);
@@ -82,6 +88,7 @@ const GovernancePortal: React.FC = () => {
 
   const handleDelegate = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!isSimulation) return;
     setIsDelegating(true);
     await new Promise(r => setTimeout(r, 1500));
     setDelegatedTo(delegationInput);
@@ -102,7 +109,12 @@ const GovernancePortal: React.FC = () => {
             <Gavel className="text-accent-earth" />
             Governance & Treasury
           </h2>
-          <p className="text-brand-earth text-sm italic">Protocol management via proof-of-contribution and delegated trust.</p>
+                      <p className="text-brand-earth text-sm italic">Protocol management via proof-of-contribution and delegated trust.</p>
+            {isSimulation && (
+               <span className="inline-block mt-2 text-[10px] font-black uppercase tracking-widest text-accent-earth bg-orange-500/10 border border-orange-500/20 px-3 py-1 rounded-full">
+                  Simulation — no live governance backend
+               </span>
+            )}
         </div>
         <div className="flex gap-4">
            <div className="bg-off-white border border-border px-6 py-3 rounded-2xl flex items-center gap-4">
@@ -231,7 +243,8 @@ const GovernancePortal: React.FC = () => {
                        <p className="text-xs text-brand-earth leading-relaxed italic">Delegate your NFT voting weight to a trusted technical expert or a community multi-sig.</p>
                        <button 
                         onClick={() => setShowDelegationModal(true)}
-                        className="w-full py-3 bg-border hover:bg-brand-earth text-brand-deep rounded-xl text-[10px] font-black uppercase tracking-widest border border-brand-earth transition-all flex items-center justify-center gap-2"
+                        disabled={!isSimulation}
+                        className="w-full py-3 bg-border hover:bg-brand-earth text-brand-deep rounded-xl text-[10px] font-black uppercase tracking-widest border border-brand-earth transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                        >
                           <UserPlus size={16} /> Manage Delegation
                        </button>
@@ -257,10 +270,15 @@ const GovernancePortal: React.FC = () => {
                  <h3 className="text-xs font-black uppercase tracking-widest text-brand-earth flex items-center gap-2">
                     <Filter size={14} /> Active Measures
                  </h3>
-                 <span className="text-[10px] font-bold text-accent-earth">{MOCK_PROPOSALS.length} Protocols</span>
+                 <span className="text-[10px] font-bold text-accent-earth">{proposals.length} Protocols</span>
               </div>
+              {!isSimulation && (
+                 <div className="p-6 bg-orange-500/5 border border-orange-500/20 rounded-[2rem] text-xs text-brand-earth leading-relaxed">
+                    Live governance is not connected. Measures cannot be listed, voted on, or delegated until a governance backend is configured.
+                 </div>
+              )}
               <div className="space-y-4">
-                 {MOCK_PROPOSALS.map((p) => (
+                 {proposals.map((p) => (
                     <button 
                      key={p.id}
                      onClick={() => setSelectedProposal(p)}
@@ -342,7 +360,7 @@ const GovernancePortal: React.FC = () => {
                  <div className="flex gap-4">
                     <button 
                        onClick={handleVote}
-                       disabled={isVoting || !!delegatedTo}
+                       disabled={isVoting || !!delegatedTo || !isSimulation}
                        className="flex-1 bg-white hover:bg-white text-ivory font-black py-5 rounded-2xl text-xs uppercase tracking-widest transition-all shadow-xl flex items-center justify-center gap-3 disabled:opacity-50 disabled:grayscale active:scale-95"
                     >
                        {isVoting ? <Loader2 size={16} className="animate-spin" /> : <ShieldCheck size={16} />}
@@ -350,7 +368,7 @@ const GovernancePortal: React.FC = () => {
                     </button>
                     <button 
                        onClick={handleVote}
-                       disabled={isVoting || !!delegatedTo}
+                       disabled={isVoting || !!delegatedTo || !isSimulation}
                        className="flex-1 bg-off-white hover:bg-border text-brand-earth font-black py-5 rounded-2xl text-xs uppercase tracking-widest transition-all border border-border flex items-center justify-center gap-3 disabled:opacity-50 active:scale-95"
                     >
                        {isVoting ? <Loader2 size={16} className="animate-spin" /> : <AlertCircle size={16} />}
@@ -407,7 +425,7 @@ const GovernancePortal: React.FC = () => {
                         Cancel
                      </button>
                      <button 
-                        disabled={isDelegating || !delegationInput}
+                        disabled={isDelegating || !delegationInput || !isSimulation}
                         type="submit"
                         className="flex-[2] bg-accent-earth hover:bg-accent-earth/90 disabled:opacity-50 text-white font-black py-4 rounded-2xl text-[10px] uppercase tracking-widest transition-all shadow-xl shadow-orange-600/20 flex items-center justify-center gap-3"
                      >

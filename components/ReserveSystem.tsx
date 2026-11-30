@@ -1,35 +1,37 @@
 
 import React, { useState, useEffect } from "react";
-import { Landmark, ShieldCheck, TrendingUp, AlertCircle, RefreshCw, ExternalLink, Bot, Loader2, Sparkles, BarChart3, Activity, ShieldAlert, History } from "lucide-react";
+import { Landmark, ShieldCheck, RefreshCw, ExternalLink, Loader2, Activity, ShieldAlert, History } from "lucide-react";
 import { fetchGlobalReserveMetrics } from "../services/protocol";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
 import { ReserveAsset } from "../types";
 
-const INITIAL_RESERVES: ReserveAsset[] = [
-  { asset: "Liquid (L-BTC)", totalSupplied: 450, totalReserves: 520, collateralRatio: 115, status: "Audited" },
-  { asset: "Stacks (sBTC)", totalSupplied: 280, totalReserves: 350, collateralRatio: 125, status: "Audited" },
-  { asset: "Rootstock (RBTC)", totalSupplied: 120, totalReserves: 140, collateralRatio: 116, status: "Audited" },
-  { asset: "Wormhole NTT", totalSupplied: 550, totalReserves: 610, collateralRatio: 110, status: "Verified" },
-];
-
 const ReserveSystem: React.FC = () => {
-  const [reserves, setReserves] = useState<ReserveAsset[]>(INITIAL_RESERVES);
+  const [reserves, setReserves] = useState<ReserveAsset[]>([]);
   const [isVerifying, setIsVerifying] = useState(false);
-  const [lastAudit, setLastAudit] = useState("14m ago");
+  const [lastAudit, setLastAudit] = useState<string | null>(null);
+  const [verificationStatus, setVerificationStatus] = useState("No qualified Proof-of-Reserves provider is configured.");
 
   const totalReservesValue = reserves.reduce((a, b) => a + b.totalReserves, 0);
   const tvlValue = reserves.reduce((a, b) => a + b.totalSupplied, 0);
-  const reserveRatio = (totalReservesValue / (tvlValue || 1) * 100).toFixed(2);
+  const reserveRatio = tvlValue > 0 ? (totalReservesValue / tvlValue * 100).toFixed(2) : '—';
 
   const handleVerify = async () => {
     setIsVerifying(true);
     try {
         const fresh = await fetchGlobalReserveMetrics();
-        if (fresh) {
-            setReserves([{ asset: "Stacks (sBTC)", totalSupplied: fresh.totalSbtc, totalReserves: fresh.totalBtcLocked, collateralRatio: fresh.ratio * 100, status: "Audited" }]);
-            setLastAudit("Just now");
+        if (fresh && (fresh.totalSbtc > 0 || fresh.totalBtcLocked > 0)) {
+            setReserves([{ asset: "Stacks (sBTC)", totalSupplied: fresh.totalSbtc, totalReserves: fresh.totalBtcLocked, collateralRatio: fresh.ratio * 100, status: "Verified" }]);
+            setLastAudit(new Date().toLocaleString());
+            setVerificationStatus("Qualified reserve metrics loaded from the configured provider.");
+        } else {
+            setReserves([]);
+            setLastAudit(null);
+            setVerificationStatus("Reserve provider returned no verifiable supply or backing data.");
         }
     } catch (e) {
+        setReserves([]);
+        setLastAudit(null);
+        setVerificationStatus("Reserve verification failed; no data is displayed.");
         console.warn("Verification failed", e);
     } finally {
         setIsVerifying(false);
@@ -64,8 +66,8 @@ const ReserveSystem: React.FC = () => {
               <div>
                  <p className="text-[10px] font-black uppercase text-brand-earth">Aggregate Reserve Ratio</p>
                  <div className="flex items-center gap-2">
-                    <p className="text-xl font-bold text-green-500 font-mono">{reserveRatio}%</p>
-                    <span className="text-[10px] text-brand-earth font-bold uppercase">(Over-collateralized)</span>
+                    <p className="text-xl font-bold text-green-500 font-mono">{reserveRatio}{reserveRatio === '—' ? '' : '%'}</p>
+                    <span className="text-[10px] text-brand-earth font-bold uppercase">{reserveRatio === '—' ? '(Unavailable)' : '(Verified)'}</span>
                  </div>
               </div>
            </div>
@@ -76,7 +78,12 @@ const ReserveSystem: React.FC = () => {
         <div className="lg:col-span-8 space-y-10">
            {/* Main Status Grid */}
            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {reserves.map((res, i) => (
+              {reserves.length === 0 ? (
+                 <div className="md:col-span-2 py-16 text-center border-2 border-dashed border-border rounded-[2rem]">
+                    <p className="text-brand-earth font-bold text-sm">Reserve data unavailable</p>
+                    <p className="text-brand-earth text-xs mt-2 max-w-md mx-auto">{verificationStatus}</p>
+                 </div>
+              ) : reserves.map((res, i) => (
                  <div key={i} className="bg-off-white/40 border border-border rounded-[2.5rem] p-8 space-y-6 group hover:border-orange-500/30 transition-all">
                     <div className="flex justify-between items-start">
                        <div>
@@ -112,7 +119,7 @@ const ReserveSystem: React.FC = () => {
                        <h3 className="text-xs font-black uppercase tracking-widest text-brand-earth font-mono">LIVE_COLLATERAL_MONITOR</h3>
                     </div>
                     <div className="flex items-center gap-4">
-                       <span className="text-[10px] text-brand-earth font-mono uppercase italic">Last Global Audit: {lastAudit}</span>
+                       <span className="text-[10px] text-brand-earth font-mono uppercase italic">Last Global Audit: {lastAudit ?? 'Never'}</span>
                        <button onClick={handleVerify} disabled={isVerifying} className="text-accent-earth hover:text-orange-400 transition-all flex items-center gap-2 bg-orange-500/10 px-4 py-2 rounded-xl border border-orange-500/20 text-[10px] font-black uppercase">
                           {isVerifying ? <Loader2 size={12} className="animate-spin" /> : <RefreshCw size={12} />}
                           Trigger Verification
@@ -121,11 +128,9 @@ const ReserveSystem: React.FC = () => {
                  </div>
                  
                  <div className="flex-1 p-8 font-mono text-[11px] text-brand-earth leading-relaxed overflow-y-auto custom-scrollbar">
-                    <p className="text-brand-earth">[SYSTEM] PULLING MERKLE ROOT FROM BITCOIN BLOCK #873,042...</p>
-                    <p className="text-green-500">[SUCCESS] L-BTC ASSETS MATCH BITCOIN SCRIPT_PUBKEY_HASH</p>
-                    <p className="text-green-500">[SUCCESS] ROOTSTOCK PEG IN-SYNC | FEDERATION QUORUM (11/15) OK</p>
-                    <p className="text-blue-500">[INFO] NTT LIQUIDITY POOL DETECTED: 550 BTC VERIFIED IN MULTI-SIG</p>
-                    <p className="text-brand-earth mt-4 border-t border-border pt-4">[SYSTEM] GENERATING ATTESTATION CERTIFICATE #42-AF-93...</p>
+                    <p className="text-brand-earth">[SYSTEM] REQUESTING QUALIFIED PROOF-OF-RESERVES ATTESTATION...</p>
+                    <p className={reserves.length > 0 ? "text-green-500" : "text-orange-500"}>[{reserves.length > 0 ? "SUCCESS" : "UNAVAILABLE"}] {verificationStatus}</p>
+                    <p className="text-brand-earth mt-4 border-t border-border pt-4">[SYSTEM] NO SYNTHETIC BALANCES, MERKLE ROOTS, OR CERTIFICATES ARE GENERATED.</p>
                  </div>
               </div>
            </div>
@@ -192,8 +197,8 @@ const ReserveSystem: React.FC = () => {
                  <div className="p-4 bg-white/10 rounded-2xl border border-white/20">
                     <p className="text-[10px] font-black uppercase mb-1">Cushion Health</p>
                     <div className="flex items-center gap-2">
-                       <span className="text-2xl font-bold">4.2M</span>
-                       <span className="text-xs">Sats Buffered</span>
+                       <span className="text-2xl font-bold">Unavailable</span>
+                       <span className="text-xs">No qualified cushion attestation</span>
                     </div>
                  </div>
               </div>
@@ -206,19 +211,7 @@ const ReserveSystem: React.FC = () => {
                  Audit History
               </h4>
               <div className="space-y-4 pt-4">
-                 {[
-                   { date: 'Oct 24', event: 'NTT Pool Rebalance', delta: '+4.2 BTC' },
-                   { date: 'Oct 22', event: 'L-BTC Peg Verify', delta: 'OK' },
-                   { date: 'Oct 19', event: 'Rootstock Audit', delta: 'OK' },
-                 ].map((h, i) => (
-                    <div key={i} className="flex justify-between items-center border-b border-border pb-3 last:border-0">
-                       <div>
-                          <p className="text-[10px] font-black uppercase text-brand-earth">{h.date}</p>
-                          <p className="text-xs font-bold text-brand-deep">{h.event}</p>
-                       </div>
-                       <span className="text-[10px] font-mono font-bold text-green-500">{h.delta}</span>
-                    </div>
-                 ))}
+                 <p className="text-xs text-brand-earth">No verified audit history is available from a qualified provider.</p>
               </div>
            </div>
         </div>

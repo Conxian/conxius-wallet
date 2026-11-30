@@ -21,6 +21,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import org.bouncycastle.util.encoders.Hex
+import org.json.JSONObject
 import java.math.BigInteger
 import java.net.HttpURLConnection
 import java.net.URL
@@ -46,6 +47,12 @@ class SecureEnclavePlugin : Plugin() {
         const val LIGHTNING_DEFAULT_PATH = "m/84'/0'/0'/0/0"
         const val SILENT_PAYMENT_SCAN_DEFAULT_PATH = "m/352'/0'/0'/1/0"
         const val SILENT_PAYMENT_SPEND_DEFAULT_PATH = "m/352'/0'/0'/0/0"
+
+        val SUPPORTED_NETWORKS = setOf(
+            "stacks", "mainnet", "testnet", "signet", "regtest", "ark", "rgb", "statechain", "maven", "bitvm", "liquid",
+            "bob", "b2", "botanix", "mezo", "alpen", "zulu", "bison", "hemi", "nubit",
+            "lorenzo", "citrea", "babylon", "merlin", "bitlayer", "taprootassets",
+        )
     }
 
     private val pluginScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -79,7 +86,7 @@ class SecureEnclavePlugin : Plugin() {
     fun getPublicKey(call: PluginCall) {
         val application = app ?: return reject(call, "application unavailable")
         val path = call.getString("path") ?: "m/84'/0'/0'/0/0"
-        val network = call.getString("network") ?: "mainnet"
+        val network = normalizeNetwork(call.getString("network"))
         pluginScope.launch {
             try {
                 val pubkeyHex = application.walletSeedProvider.withSeed { material ->
@@ -99,7 +106,7 @@ class SecureEnclavePlugin : Plugin() {
     fun signBatch(call: PluginCall) {
         val application = app ?: return reject(call, "application unavailable")
         val path = call.getString("path") ?: "m/84'/0'/0'/0/0"
-        val network = call.getString("network") ?: "mainnet"
+        val network = normalizeNetwork(call.getString("network"))
         val hashes = call.getArray("hashes")
         if (hashes == null || hashes.length() == 0) {
             return reject(call, "hashes required")
@@ -124,11 +131,10 @@ class SecureEnclavePlugin : Plugin() {
 
     @PluginMethod
     fun broadcastTransaction(call: PluginCall) {
-        val transactionHex = call.getString("transactionHex")
-            ?: return reject(call, "transactionHex required")
-        val network = call.getString("network") ?: "mainnet"
         pluginScope.launch(Dispatchers.IO) {
             try {
+                val transactionHex = parsePayload(call, "transactionHex")
+                val network = normalizeNetwork(call.getString("network"))
                 val txid = broadcast(transactionHex, network)
                 val ret = JSObject()
                 ret.put("txid", txid)
@@ -144,7 +150,7 @@ class SecureEnclavePlugin : Plugin() {
     fun signTransaction(call: PluginCall) {
         val application = app ?: return reject(call, "application unavailable")
         val path = call.getString("path") ?: "m/84'/0'/0'/0/0"
-        val network = call.getString("network") ?: "mainnet"
+        val network = normalizeNetwork(call.getString("network"))
         val messageHash = call.getString("messageHash")
             ?: return reject(call, "messageHash required")
         pluginScope.launch {
@@ -173,7 +179,7 @@ class SecureEnclavePlugin : Plugin() {
     fun evmAddress(call: PluginCall) {
         val application = app ?: return reject(call, "application unavailable")
         val path = call.getString("path") ?: EVM_DEFAULT_PATH
-        val network = call.getString("network") ?: "mainnet"
+        val network = normalizeNetwork(call.getString("network"))
         pluginScope.launch {
             try {
                 val address = application.walletSeedProvider.withSeed { material ->
@@ -199,7 +205,7 @@ class SecureEnclavePlugin : Plugin() {
     fun evmSignTransaction(call: PluginCall) {
         val application = app ?: return reject(call, "application unavailable")
         val path = call.getString("path") ?: EVM_DEFAULT_PATH
-        val network = call.getString("network") ?: "mainnet"
+        val network = normalizeNetwork(call.getString("network"))
         val type = call.getString("type") ?: "eip1559"
         val chainId = call.getString("chainId") ?: return reject(call, "chainId required")
         val nonce = call.getString("nonce") ?: return reject(call, "nonce required")
@@ -245,7 +251,7 @@ class SecureEnclavePlugin : Plugin() {
     fun evmSignDigest(call: PluginCall) {
         val application = app ?: return reject(call, "application unavailable")
         val path = call.getString("path") ?: EVM_DEFAULT_PATH
-        val network = call.getString("network") ?: "mainnet"
+        val network = normalizeNetwork(call.getString("network"))
         val digest = call.getString("digest") ?: return reject(call, "digest required")
         pluginScope.launch {
             try {
@@ -270,7 +276,7 @@ class SecureEnclavePlugin : Plugin() {
     fun stacksAddress(call: PluginCall) {
         val application = app ?: return reject(call, "application unavailable")
         val path = call.getString("path") ?: STACKS_DEFAULT_PATH
-        val network = call.getString("network") ?: "mainnet"
+        val network = normalizeNetwork(call.getString("network"))
         pluginScope.launch {
             try {
                 val address = application.walletSeedProvider.withSeed { material ->
@@ -296,7 +302,7 @@ class SecureEnclavePlugin : Plugin() {
     fun stacksSignDigest(call: PluginCall) {
         val application = app ?: return reject(call, "application unavailable")
         val path = call.getString("path") ?: STACKS_DEFAULT_PATH
-        val network = call.getString("network") ?: "mainnet"
+        val network = normalizeNetwork(call.getString("network"))
         val digest = call.getString("digest") ?: return reject(call, "digest required")
         pluginScope.launch {
             try {
@@ -321,7 +327,7 @@ class SecureEnclavePlugin : Plugin() {
     fun liquidAddress(call: PluginCall) {
         val application = app ?: return reject(call, "application unavailable")
         val path = call.getString("path") ?: LIQUID_DEFAULT_PATH
-        val network = call.getString("network") ?: "mainnet"
+        val network = normalizeNetwork(call.getString("network"))
         pluginScope.launch {
             try {
                 val address = application.walletSeedProvider.withSeed { material ->
@@ -343,7 +349,7 @@ class SecureEnclavePlugin : Plugin() {
     fun liquidSignDigest(call: PluginCall) {
         val application = app ?: return reject(call, "application unavailable")
         val path = call.getString("path") ?: LIQUID_DEFAULT_PATH
-        val network = call.getString("network") ?: "mainnet"
+        val network = normalizeNetwork(call.getString("network"))
         val digest = call.getString("digest") ?: return reject(call, "digest required")
         pluginScope.launch {
             try {
@@ -368,7 +374,7 @@ class SecureEnclavePlugin : Plugin() {
     fun taprootAddress(call: PluginCall) {
         val application = app ?: return reject(call, "application unavailable")
         val path = call.getString("path") ?: TAPROOT_DEFAULT_PATH
-        val network = call.getString("network") ?: "mainnet"
+        val network = normalizeNetwork(call.getString("network"))
         pluginScope.launch {
             try {
                 val address = application.walletSeedProvider.withSeed { material ->
@@ -393,7 +399,7 @@ class SecureEnclavePlugin : Plugin() {
     fun schnorrSignDigest(call: PluginCall) {
         val application = app ?: return reject(call, "application unavailable")
         val path = call.getString("path") ?: TAPROOT_DEFAULT_PATH
-        val network = call.getString("network") ?: "mainnet"
+        val network = normalizeNetwork(call.getString("network"))
         val digest = call.getString("digest") ?: return reject(call, "digest required")
         pluginScope.launch {
             try {
@@ -419,7 +425,7 @@ class SecureEnclavePlugin : Plugin() {
         val application = app ?: return reject(call, "application unavailable")
         val scanPath = call.getString("scanPath") ?: SILENT_PAYMENT_SCAN_DEFAULT_PATH
         val spendPath = call.getString("spendPath") ?: SILENT_PAYMENT_SPEND_DEFAULT_PATH
-        val network = call.getString("network") ?: "mainnet"
+        val network = normalizeNetwork(call.getString("network"))
         pluginScope.launch {
             try {
                 val address = application.walletSeedProvider.withSeed { material ->
@@ -475,7 +481,7 @@ class SecureEnclavePlugin : Plugin() {
     fun musig2GenerateNonce(call: PluginCall) {
         val application = app ?: return reject(call, "application unavailable")
         val path = call.getString("path") ?: TAPROOT_DEFAULT_PATH
-        val network = call.getString("network") ?: "mainnet"
+        val network = normalizeNetwork(call.getString("network"))
         val aggpk = call.getString("aggpk")?.let { Hex.decode(it) }
         val message = call.getString("message")?.let { Hex.decode(it) }
         val extra = call.getString("extra")?.let { Hex.decode(it) }
@@ -516,7 +522,7 @@ class SecureEnclavePlugin : Plugin() {
     fun musig2SignPartial(call: PluginCall) {
         val application = app ?: return reject(call, "application unavailable")
         val path = call.getString("path") ?: TAPROOT_DEFAULT_PATH
-        val network = call.getString("network") ?: "mainnet"
+        val network = normalizeNetwork(call.getString("network"))
         val secnonce = Hex.decode(call.getString("secnonce") ?: return reject(call, "secnonce required"))
         val aggnonce = Hex.decode(call.getString("aggnonce") ?: return reject(call, "aggnonce required"))
         val pubkeys = hexList(call, "pubkeys")?.map { Hex.decode(it) } ?: return reject(call, "pubkeys required")
@@ -582,7 +588,7 @@ class SecureEnclavePlugin : Plugin() {
     fun nostrGetPubkey(call: PluginCall) {
         val application = app ?: return reject(call, "application unavailable")
         val path = call.getString("path") ?: NOSTR_DEFAULT_PATH
-        val network = call.getString("network") ?: "mainnet"
+        val network = normalizeNetwork(call.getString("network"))
         pluginScope.launch {
             try {
                 val pubkey = application.walletSeedProvider.withSeed { material ->
@@ -604,7 +610,7 @@ class SecureEnclavePlugin : Plugin() {
     fun nostrSignEvent(call: PluginCall) {
         val application = app ?: return reject(call, "application unavailable")
         val path = call.getString("path") ?: NOSTR_DEFAULT_PATH
-        val network = call.getString("network") ?: "mainnet"
+        val network = normalizeNetwork(call.getString("network"))
         val serialized = call.getString("serialized") ?: return reject(call, "serialized required")
         pluginScope.launch {
             try {
@@ -645,7 +651,7 @@ class SecureEnclavePlugin : Plugin() {
     fun dlcAdaptorSign(call: PluginCall) {
         val application = app ?: return reject(call, "application unavailable")
         val path = call.getString("path") ?: DLC_DEFAULT_PATH
-        val network = call.getString("network") ?: "mainnet"
+        val network = normalizeNetwork(call.getString("network"))
         val message = Hex.decode(call.getString("message") ?: return reject(call, "message required"))
         val nonce = parseHexBigInteger(call.getString("nonce") ?: return reject(call, "nonce required"))
         pluginScope.launch {
@@ -720,7 +726,7 @@ class SecureEnclavePlugin : Plugin() {
     fun lightningSignInvoice(call: PluginCall) {
         val application = app ?: return reject(call, "application unavailable")
         val path = call.getString("path") ?: LIGHTNING_DEFAULT_PATH
-        val network = call.getString("network") ?: "mainnet"
+        val network = normalizeNetwork(call.getString("network"))
         val invoice = call.getString("invoice") ?: return reject(call, "invoice required")
         pluginScope.launch {
             try {
@@ -804,6 +810,23 @@ class SecureEnclavePlugin : Plugin() {
     }
 
     // ── Helpers ─────────────────────────────────────────────────────────────────────
+
+    private fun normalizeNetwork(raw: String?): String {
+        val network = (raw ?: "mainnet").trim().lowercase()
+        require(network in SUPPORTED_NETWORKS) { "unsupported network: $network" }
+        return network
+    }
+
+    private fun parsePayload(call: PluginCall, key: String): String {
+        val raw = call.getString(key)?.trim()
+        if (raw.isNullOrEmpty()) throw IllegalArgumentException("$key required")
+        if (!raw.startsWith("{")) return raw
+
+        val envelope = JSONObject(raw)
+        val payload = envelope.optString("payload").ifEmpty { envelope.optString(key) }
+        require(payload.isNotEmpty()) { "$key payload is empty" }
+        return payload
+    }
 
     private fun derivePublicKeyHex(mnemonic: String, path: String, network: String): String {
         val privKey = Secp256k1Signer.derivePrivateKey(mnemonic, path, network)

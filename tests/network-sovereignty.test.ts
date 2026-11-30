@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { endpointsFor, setGlobalAppState } from '../services/network';
+import { endpointsFor, getGatewayUrl, setGlobalAppState, PRODUCTION_GATEWAY_URL } from '../services/network';
 import { AppState } from '../types';
 
 describe('Network Sovereignty: RPC Selection', () => {
@@ -12,6 +12,11 @@ describe('Network Sovereignty: RPC Selection', () => {
 
   beforeEach(() => {
     setGlobalAppState(mockState as AppState);
+  });
+
+  it('uses the deployed mainnet gateway origin by default', () => {
+    expect(PRODUCTION_GATEWAY_URL).toBe('https://api.conxian-labs.com');
+    expect(getGatewayUrl('mainnet')).toBe(PRODUCTION_GATEWAY_URL);
   });
 
   it('should prioritize custom node in Sovereign-First mode', () => {
