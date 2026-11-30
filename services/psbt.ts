@@ -116,7 +116,7 @@ export function getPsbtSighashes(
   const captureSigner = {
     publicKey: pubkey,
     sign: (hash: Buffer) => {
-      hashes.push({ hash, index: -1 }); // index update below
+      hashes.push({ hash: Buffer.from(hash), index: -1 }); // index update below
       return Buffer.alloc(64);
     },
   };

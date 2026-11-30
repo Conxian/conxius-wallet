@@ -1,12 +1,11 @@
 
 import React, { useState, useEffect, useContext } from 'react';
-import { Coins, TrendingUp, Clock, Info, ArrowUpRight, Lock, Unlock, Bot, Loader2, ChevronRight, CheckCircle2, Calendar } from 'lucide-react';
+import { Coins, TrendingUp, Clock, Lock, Unlock, Bot, Loader2, CheckCircle2 } from 'lucide-react';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { getAssetInsight } from '../services/gemini';
-import { fetchPoxInfo, fetchRewardHistory, estimateStackingApy, fetchStackerInfo, type PoxCycleInfo, type RewardEntry } from '../services/stacking';
+import { fetchPoxInfo, fetchRewardHistory, estimateStackingApy, fetchStackerInfo, type PoxCycleInfo, type RewardEntry, type StackerInfo } from '../services/stacking';
 import { Asset } from '../types';
 import { AppContext } from '../context';
-import { MOCK_HISTORICAL_REWARDS } from '../constants';
 
 const StackingManager: React.FC = () => {
   const { state, notify } = useContext(AppContext) || {};
@@ -17,7 +16,8 @@ const StackingManager: React.FC = () => {
   const [insight, setInsight] = useState<string | null>(null);
   const [isLoadingInsight, setIsLoadingInsight] = useState(false);
   const [poxInfo, setPoxInfo] = useState<PoxCycleInfo | null>(null);
-  const [rewardHistory, setRewardHistory] = useState<RewardEntry[]>([]);
+  const [rewardHistory, setRewardHistory] = useState<RewardEntry[] | null>(null);
+  const [stackerInfo, setStackerInfo] = useState<StackerInfo | null>(null);
   const [apy, setApy] = useState<number>(0);
 
   // Get addresses from wallet config if available
@@ -28,7 +28,7 @@ const StackingManager: React.FC = () => {
     const loadPoxData = async () => {
       // Prepare promises
       const network = state?.network || 'mainnet';
-      const promises: [Promise<PoxCycleInfo>, Promise<RewardEntry[]>, Promise<number>, Promise<any>] = [
+      const promises: [Promise<PoxCycleInfo | null>, Promise<RewardEntry[] | null>, Promise<number>, Promise<StackerInfo | null>] = [
         fetchPoxInfo(network),
         fetchRewardHistory(btcAddress, network), 
         estimateStackingApy(network),
@@ -38,14 +38,10 @@ const StackingManager: React.FC = () => {
       const [pox, rewards, estimatedApy, stackerInfo] = await Promise.all(promises);
       
       setPoxInfo(pox);
-      if (rewards.length > 0) setRewardHistory(rewards);
+      setRewardHistory(rewards);
       setApy(estimatedApy);
-
-      // If we found real on-chain stacking status, sync it (unless we just toggled it locally in simulation)
-      if (stackerInfo && stackerInfo.isStacking) {
-        setIsStacking(true);
-        // Could also update amountStacked here if we wanted to be precise
-      }
+      setStackerInfo(stackerInfo);
+      setIsStacking(Boolean(stackerInfo?.isStacking));
     };
     loadPoxData();
   }, [stxAddress, btcAddress, state?.network]);
@@ -64,7 +60,7 @@ const StackingManager: React.FC = () => {
           type: 'Native'
         } as Asset);
         setInsight(res || "Insight unavailable.");
-      } catch (e) {
+      } catch {
         setInsight("Insight unavailable.");
       } finally {
         setIsLoadingInsight(false);
@@ -75,11 +71,12 @@ const StackingManager: React.FC = () => {
 
   const handleStartStacking = () => {
     setIsProcessing(true);
-    setTimeout(() => {
-      setIsProcessing(false);
-      setIsStacking(true);
-    }, 2500);
+    notify?.('error', 'Stacking unavailable: no qualified PoX transaction provider is configured.');
+    setIsProcessing(false);
   };
+
+  const stackedAmountStx = stackerInfo?.isStacking ? stackerInfo.amountStacked / 1_000_000 : 0;
+  const rewardsEarnedBtc = (rewardHistory ?? []).reduce((total, entry) => total + entry.btc, 0);
 
   return (
     <div className="p-8 max-w-5xl mx-auto space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-20">
@@ -123,11 +120,11 @@ const StackingManager: React.FC = () => {
               <div className="grid grid-cols-2 gap-4">
                 <div className="bg-white border border-border rounded-2xl p-6">
                   <p className="text-xs font-bold text-brand-earth uppercase mb-2">You are Stacking</p>
-                  <p className="text-3xl font-mono font-bold tracking-tighter">{isStacking ? '5,000' : '0'} <span className="text-brand-earth text-sm">STX</span></p>
+                  <p className="text-3xl font-mono font-bold tracking-tighter">{stackedAmountStx.toLocaleString()} <span className="text-brand-earth text-sm">STX</span></p>
                 </div>
                 <div className="bg-white border border-border rounded-2xl p-6">
                   <p className="text-xs font-bold text-brand-earth uppercase mb-2">Rewards Earned</p>
-                  <p className="text-3xl font-mono font-bold text-accent-earth tracking-tighter">{isStacking ? '0.0042' : '0.0000'} <span className="text-brand-earth text-sm">BTC</span></p>
+                  <p className="text-3xl font-mono font-bold text-accent-earth tracking-tighter">{rewardsEarnedBtc.toFixed(8)} <span className="text-brand-earth text-sm">BTC</span></p>
                 </div>
               </div>
 
@@ -208,13 +205,21 @@ const StackingManager: React.FC = () => {
               </div>
             </div>
             
-            <div className="h-64 w-full">
+            <div className="relative h-64 w-full">
+              {(rewardHistory?.length ?? 0) === 0 && (
+                <div
+                  data-testid="yield-empty-fallback"
+                  className="pointer-events-none absolute inset-0 flex items-center justify-center text-2xl font-bold text-brand-earth/60"
+                >
+                  —
+                </div>
+              )}
               <p id="yield-performance-description" className="sr-only">
                 BTC rewards earned per stacking cycle.
               </p>
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart
-                  data={rewardHistory.length > 0 ? rewardHistory : [{cycle: '—', btc: 0, date: ''}]}
+                  data={rewardHistory ?? []}
                   title="Yield Performance"
                   desc="BTC rewards earned per stacking cycle."
                   aria-label="Yield Performance"
@@ -283,15 +288,15 @@ const StackingManager: React.FC = () => {
                     <div className="space-y-3">
                       <div className="flex justify-between items-center text-xs">
                         <span className="text-brand-earth">Solo Stacking</span>
-                        <span className="text-brand-deep font-mono font-bold">9.8% APY</span>
+                        <span className="text-brand-deep font-mono font-bold">{apy > 0 ? `${apy.toFixed(1)}% APY` : '—'}</span>
                       </div>
                       <div className="flex justify-between items-center text-xs">
                         <span className="text-brand-earth">Pool Stacking</span>
-                        <span className="text-brand-deep font-mono font-bold">9.2% APY</span>
+                        <span className="text-brand-deep font-mono font-bold">Unavailable</span>
                       </div>
                       <div className="flex justify-between items-center text-xs">
                         <span className="text-brand-earth">Liquid Stacking</span>
-                        <span className="text-brand-deep font-mono font-bold">8.5% APY</span>
+                        <span className="text-brand-deep font-mono font-bold">Unavailable</span>
                       </div>
                     </div>
                   </div>
@@ -306,11 +311,15 @@ const StackingManager: React.FC = () => {
               Recent Reward History
             </h4>
             <div className="space-y-3">
-              {[...MOCK_HISTORICAL_REWARDS].reverse().slice(0, 5).map((item, i) => (
-                <div key={i} className="flex justify-between items-center py-2 border-b border-border/50 last:border-0 group">
+              {rewardHistory === null ? (
+                <p className="text-xs text-brand-earth">Reward history unavailable from the configured provider.</p>
+              ) : rewardHistory.length === 0 ? (
+                <p className="text-xs text-brand-earth">No on-chain reward history available.</p>
+              ) : rewardHistory.slice(0, 5).map((item, i) => (
+                <div key={`${item.cycle}-${i}`} className="flex justify-between items-center py-2 border-b border-border/50 last:border-0 group">
                   <div>
                     <p className="text-xs font-bold text-brand-deep group-hover:text-accent-earth transition-colors">Cycle {item.cycle}</p>
-                    <p className="text-[10px] text-brand-earth">{item.date}, 2024</p>
+                    <p className="text-[10px] text-brand-earth">{item.date}</p>
                   </div>
                   <p className="text-xs font-mono font-bold text-accent-earth">+{item.btc} BTC</p>
                 </div>

@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { X, Bot, Sparkles, Loader2, ArrowUpRight, ArrowDownLeft, ShieldCheck, History, ExternalLink, Clock } from 'lucide-react';
+import { X, Bot, Sparkles, Loader2, ShieldCheck, History, ExternalLink, Clock } from 'lucide-react';
 import { Asset } from '../types';
 import { getAssetInsight } from '../services/gemini';
-import { LAYER_COLORS, MOCK_TRANSACTIONS } from '../constants';
+import { LAYER_COLORS } from '../constants';
 
 interface AssetDetailModalProps {
   asset: Asset;
@@ -29,11 +29,6 @@ const AssetDetailModal: React.FC<AssetDetailModalProps> = ({ asset, onClose, onS
     };
     fetchInsight();
   }, [asset]);
-
-  // Strictly filter by both symbol and layer as requested, then sort by newest first
-  const assetTransactions = MOCK_TRANSACTIONS
-    .filter(tx => tx.asset === asset.symbol && tx.layer === asset.layer)
-    .sort((a, b) => b.timestamp - a.timestamp);
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
@@ -145,54 +140,15 @@ const AssetDetailModal: React.FC<AssetDetailModalProps> = ({ asset, onClose, onS
             </div>
             
             <div className="space-y-3">
-              {assetTransactions.length > 0 ? (
-                assetTransactions.map(tx => (
-                  <div 
-                    key={tx.id} 
-                    className="bg-off-white/20 hover:bg-off-white/50 border border-border/40 p-5 rounded-[1.25rem] flex items-center justify-between group transition-all duration-300 hover:translate-x-1"
-                  >
-                    <div className="flex items-center gap-4">
-                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${
-                        tx.type === 'receive' ? 'bg-green-500/10 text-green-500' : 
-                        tx.type === 'send' ? 'bg-red-500/10 text-red-500' : 
-                        'bg-blue-500/10 text-blue-500'
-                      }`}>
-                        {tx.type === 'receive' ? <ArrowDownLeft size={18} /> : 
-                         tx.type === 'send' ? <ArrowUpRight size={18} /> : 
-                         <Bot size={18} />}
-                      </div>
-                      <div>
-                        <div className="text-sm font-bold capitalize text-brand-deep">{tx.type}</div>
-                        <div className="text-[10px] text-brand-earth font-mono mt-0.5">
-                          {new Date(tx.timestamp).toLocaleDateString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })} • {tx.counterparty}
-                        </div>
-                      </div>
-                    </div>
-                    <div className="text-right">
-                      <div className={`text-sm font-mono font-bold ${
-                        tx.type === 'receive' ? 'text-green-500' : 'text-brand-deep'
-                      }`}>
-                        {tx.type === 'receive' ? '+' : '-'}{tx.amount.toLocaleString()} {tx.asset}
-                      </div>
-                      <div className={`text-[9px] font-black uppercase tracking-tighter mt-1 px-1.5 py-0.5 rounded border inline-block ${
-                        tx.status === 'completed' ? 'border-border text-brand-earth' : 'border-orange-500/20 text-accent-earth'
-                      }`}>
-                        {tx.status}
-                      </div>
-                    </div>
-                  </div>
-                ))
-              ) : (
-                <div className="py-16 text-center border-2 border-dashed border-border rounded-[2rem] flex flex-col items-center gap-3">
-                  <div className="w-12 h-12 rounded-full bg-off-white flex items-center justify-center text-brand-earth">
-                    <Clock size={24} />
-                  </div>
-                  <div className="space-y-1">
-                    <p className="text-brand-earth font-bold text-sm">No activity found</p>
-                    <p className="text-brand-earth text-xs max-w-[200px] mx-auto">No recorded transactions for {asset.symbol} on the {asset.layer} layer.</p>
-                  </div>
+              <div className="py-16 text-center border-2 border-dashed border-border rounded-[2rem] flex flex-col items-center gap-3">
+                <div className="w-12 h-12 rounded-full bg-off-white flex items-center justify-center text-brand-earth">
+                  <Clock size={24} />
                 </div>
-              )}
+                <div className="space-y-1">
+                  <p className="text-brand-earth font-bold text-sm">Transaction history unavailable</p>
+                  <p className="text-brand-earth text-xs max-w-[220px] mx-auto">No qualified history provider is configured for {asset.symbol} on the {asset.layer} layer.</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>

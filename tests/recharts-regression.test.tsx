@@ -55,7 +55,7 @@ vi.mock('recharts', async () => {
     PieChart: leaf('pie-chart'),
     PolarAngleAxis: keyed('polar-angle-axis'),
     PolarGrid: leaf('polar-grid'),
-    PolarRadiusAxis: leaf('polar-radius-axis'),
+    PolarRadiusAxis: keyed('polar-radius-axis'),
     Radar: namedKeyed('radar'),
     RadarChart: dataChart('radar-chart'),
     ResponsiveContainer: leaf('responsive-container'),
@@ -65,32 +65,55 @@ vi.mock('recharts', async () => {
   };
 });
 
-const stackingMocks = vi.hoisted(() => ({
-  estimateStackingApy: vi.fn(),
-  fetchPoxInfo: vi.fn(),
-  fetchRewardHistory: vi.fn(),
-  fetchStackerInfo: vi.fn(),
-}));
+const jsonResponse = (body: unknown): Response =>
+  ({
+    ok: true,
+    status: 200,
+    json: async () => body,
+    text: async () => JSON.stringify(body),
+  }) as Response;
 
-const geminiMocks = vi.hoisted(() => ({
-  getAssetInsight: vi.fn(),
-}));
+let rewardHistory: Array<{ reward_cycle: number; reward_amount: string; burn_block_time: number }> = [];
 
-const protocolMocks = vi.hoisted(() => ({
-  fetchGlobalReserveMetrics: vi.fn(),
-}));
-
-vi.mock('../services/stacking', () => stackingMocks);
-vi.mock('../services/gemini', () => geminiMocks);
-vi.mock('../services/protocol', () => protocolMocks);
-vi.mock('@google/genai', () => ({ GoogleGenAI: vi.fn() }));
+const installDeterministicFetch = () => {
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes('/v2/pox')) {
+        return jsonResponse({
+          current_cycle: { id: 123, stacked_ustx: '1000000000000', total_weight: 4000 },
+          reward_cycle_length: 2100,
+          current_burnchain_block_height: 873042,
+          next_cycle: {
+            reward_phase_start_block_height: 873084,
+            min_threshold_ustx: '125000000000',
+          },
+        });
+      }
+      if (url.includes('/extended/v1/burnchain/rewards/')) {
+        return jsonResponse({ results: rewardHistory });
+      }
+      if (url.includes('/extended/v1/address/')) {
+        return jsonResponse({ stacker_info: [] });
+      }
+      if (url.includes('/extended/v1/sbtc/supply')) {
+        return jsonResponse({});
+      }
+      if (url.includes('coingecko.com')) {
+        return jsonResponse({ bitcoin: { usd: 60000 }, stacks: { usd: 2 } });
+      }
+      return { ok: false, status: 404, json: async () => ({}) } as Response;
+    }),
+  );
+};
 
 const renderWithContext = (ui: React.ReactElement, stateOverrides: Record<string, unknown> = {}) =>
   render(
     <AppContext.Provider
       value={
         {
-          state: { ...initialAppState, language: 'en', ...stateOverrides },
+          state: { ...initialAppState, language: 'en', network: 'mainnet', ...stateOverrides },
           notify: vi.fn(),
         } as never
       }
@@ -102,36 +125,12 @@ const renderWithContext = (ui: React.ReactElement, stateOverrides: Record<string
 describe('Recharts consumer regressions', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-
-    stackingMocks.estimateStackingApy.mockResolvedValue(9.8);
-    stackingMocks.fetchPoxInfo.mockResolvedValue({
-      currentCycle: 123,
-      nextCycleIn: 42,
-      totalStacked: 1_000_000,
-      rewardSlots: 4000,
-      minThreshold: 125_000_000_000,
-      blocksPerCycle: 2100,
-      currentBurnBlockHeight: 873042,
-    });
-    stackingMocks.fetchRewardHistory.mockResolvedValue([]);
-    stackingMocks.fetchStackerInfo.mockResolvedValue({
-      isStacking: false,
-      amountStacked: 0,
-      lockPeriod: 0,
-      unlockHeight: 0,
-      poxAddress: '',
-      rewardCycleStart: 0,
-    });
-    geminiMocks.getAssetInsight.mockResolvedValue('PoX insight');
-    protocolMocks.fetchGlobalReserveMetrics.mockResolvedValue(null);
+    rewardHistory = [];
+    installDeterministicFetch();
   });
 
-  it('passes representative reward history and data keys to the AreaChart', async () => {
-    const rewardHistory = [
-      { cycle: '#123', btc: 0.0012, date: 'Jul 20' },
-      { cycle: '#124', btc: 0.0015, date: 'Jul 21' },
-    ];
-    stackingMocks.fetchRewardHistory.mockResolvedValue(rewardHistory);
+  it('passes real reward history and data keys to the AreaChart', async () => {
+    rewardHistory = [{ reward_cycle: 123, reward_amount: '120000', burn_block_time: 1_721_433_600 }];
 
     renderWithContext(<StackingManager />, {
       walletConfig: {
@@ -145,24 +144,28 @@ describe('Recharts consumer regressions', () => {
     expect(screen.getByText('Yield Performance')).toBeInTheDocument();
     expect(screen.getByText('BTC Rewards')).toBeInTheDocument();
 
+    const expectedHistory = [{
+      cycle: '#123',
+      btc: 0.0012,
+      date: new Date(1_721_433_600 * 1000).toLocaleDateString('en-US', { month: 'short', day: '2-digit' }),
+    }];
     await waitFor(() => {
       expect(screen.getByTestId('area-chart')).toHaveAttribute(
         'data-chart-data',
-        JSON.stringify(rewardHistory),
+        JSON.stringify(expectedHistory),
       );
     });
     expect(screen.getByTestId('x-axis')).toHaveAttribute('data-data-key', 'cycle');
     expect(screen.getByTestId('area')).toHaveAttribute('data-data-key', 'btc');
   });
 
-  it('keeps the AreaChart usable with the empty reward-history fallback', async () => {
+  it('does not synthesize a fallback point when reward history is empty', async () => {
     renderWithContext(<StackingManager />);
 
-    const fallbackData = [{ cycle: '—', btc: 0, date: '' }];
     await waitFor(() => {
       expect(screen.getByTestId('area-chart')).toHaveAttribute(
         'data-chart-data',
-        JSON.stringify(fallbackData),
+        JSON.stringify([]),
       );
     });
     expect(screen.getByTestId('x-axis')).toHaveAttribute('data-data-key', 'cycle');
@@ -198,23 +201,16 @@ describe('Recharts consumer regressions', () => {
     });
   });
 
-  it('retains initial reserve allocation data when verification has no result', async () => {
+  it('shows reserve data as unavailable instead of a synthetic allocation', async () => {
     renderWithContext(<ReserveSystem />);
 
     expect(screen.getByRole('heading', { name: /Sovereign Reserve Engine/ })).toBeInTheDocument();
     expect(screen.getByText('Reserve Allocation')).toBeInTheDocument();
 
-    await waitFor(() => expect(protocolMocks.fetchGlobalReserveMetrics).toHaveBeenCalledWith());
-
-    const chartData = JSON.parse(screen.getByTestId('pie').getAttribute('data-chart-data') || 'null');
-    expect(chartData).toEqual([
-      { name: 'Liquid (L-BTC)', value: 32 },
-      { name: 'Stacks (sBTC)', value: 20 },
-      { name: 'Rootstock (RBTC)', value: 8 },
-      { name: 'Wormhole NTT', value: 39 },
-    ]);
-    expect(screen.getByTestId('pie')).toHaveAttribute('data-data-key', 'value');
-    expect(screen.getByText('Liquid (L-BTC)')).toBeInTheDocument();
-    expect(screen.getByText('Wormhole NTT')).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByText('Reserve data unavailable')).toBeInTheDocument();
+    });
+    expect(screen.queryByText('Liquid (L-BTC)')).not.toBeInTheDocument();
+    expect(screen.queryByText('Wormhole NTT')).not.toBeInTheDocument();
   });
 });
