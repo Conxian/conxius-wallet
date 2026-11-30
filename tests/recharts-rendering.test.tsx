@@ -7,14 +7,51 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vites
 import { AppContext, initialAppState } from '../context';
 import StackingManager from '../components/StackingManager';
 
-const stackingMocks = vi.hoisted(() => ({
-  estimateStackingApy: vi.fn(),
-  fetchPoxInfo: vi.fn(),
-  fetchRewardHistory: vi.fn(),
-  fetchStackerInfo: vi.fn(),
-}));
+interface RewardFixture {
+  reward_cycle: number;
+  reward_amount: string;
+  burn_block_time: number;
+}
 
-vi.mock('../services/stacking', () => stackingMocks);
+let rewardHistory: RewardFixture[] = [];
+
+const jsonResponse = (body: unknown): Response =>
+  ({
+    ok: true,
+    status: 200,
+    json: async () => body,
+    text: async () => JSON.stringify(body),
+  }) as Response;
+
+const installDeterministicFetch = () => {
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.includes('/v2/pox')) {
+        return jsonResponse({
+          current_cycle: { id: 123, stacked_ustx: '1000000000000', total_weight: 4000 },
+          reward_cycle_length: 2100,
+          current_burnchain_block_height: 873042,
+          next_cycle: {
+            reward_phase_start_block_height: 873084,
+            min_threshold_ustx: '125000000000',
+          },
+        });
+      }
+      if (url.includes('/extended/v1/burnchain/rewards/')) {
+        return jsonResponse({ results: rewardHistory });
+      }
+      if (url.includes('/extended/v1/address/')) {
+        return jsonResponse({ stacker_info: [] });
+      }
+      if (url.includes('coingecko.com')) {
+        return jsonResponse({ bitcoin: { usd: 60000 }, stacks: { usd: 2 } });
+      }
+      return { ok: false, status: 404, json: async () => ({}) } as Response;
+    }),
+  );
+};
 
 const originalResizeObserver = globalThis.ResizeObserver;
 const originalGetBoundingClientRect = HTMLElement.prototype.getBoundingClientRect;
@@ -68,7 +105,15 @@ const renderStacking = () =>
     <AppContext.Provider
       value={
         {
-          state: { ...initialAppState, language: 'en' },
+          state: {
+            ...initialAppState,
+            language: 'en',
+            network: 'mainnet',
+            walletConfig: {
+              stacksAddress: 'SP0000000000000000000000000000TEST',
+              taprootAddress: 'bc1qtestrewardaddress000000000000000000000',
+            },
+          },
           notify: vi.fn(),
         } as never
       }
@@ -144,29 +189,13 @@ describe('real Recharts SVG rendering', () => {
     HTMLElement.prototype.getBoundingClientRect = originalGetBoundingClientRect;
     restoreGlobal('requestAnimationFrame', originalRequestAnimationFrame);
     restoreGlobal('cancelAnimationFrame', originalCancelAnimationFrame);
+    vi.unstubAllGlobals();
   });
 
   beforeEach(() => {
     vi.clearAllMocks();
-    stackingMocks.estimateStackingApy.mockResolvedValue(0);
-    stackingMocks.fetchPoxInfo.mockResolvedValue({
-      currentCycle: 123,
-      nextCycleIn: 42,
-      totalStacked: 1_000_000,
-      rewardSlots: 4000,
-      minThreshold: 125_000_000_000,
-      blocksPerCycle: 2100,
-      currentBurnBlockHeight: 873042,
-    });
-    stackingMocks.fetchRewardHistory.mockResolvedValue([]);
-    stackingMocks.fetchStackerInfo.mockResolvedValue({
-      isStacking: false,
-      amountStacked: 0,
-      lockPeriod: 0,
-      unlockHeight: 0,
-      poxAddress: '',
-      rewardCycleStart: 0,
-    });
+    rewardHistory = [];
+    installDeterministicFetch();
   });
 
   it('renders a named empty chart with its fallback tick and no area curve', async () => {
@@ -184,12 +213,11 @@ describe('real Recharts SVG rendering', () => {
   });
 
   it('renders deterministic reward labels and non-empty Area paths', async () => {
-    const rewardHistory = [
-      { cycle: '#301', btc: 0.0012, date: 'Jul 20' },
-      { cycle: '#302', btc: 0.0015, date: 'Jul 21' },
-      { cycle: '#303', btc: 0.0018, date: 'Jul 22' },
+    rewardHistory = [
+      { reward_cycle: 301, reward_amount: '120000', burn_block_time: 1_721_433_600 },
+      { reward_cycle: 302, reward_amount: '150000', burn_block_time: 1_722_643_200 },
+      { reward_cycle: 303, reward_amount: '180000', burn_block_time: 1_723_852_800 },
     ];
-    stackingMocks.fetchRewardHistory.mockResolvedValue(rewardHistory);
 
     renderStacking();
 
