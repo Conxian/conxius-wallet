@@ -386,6 +386,25 @@ jobs:
           tracks: production
           status: completed
 
+      - name: Attach verified APK/AAB to the GitHub Release
+        env:
+          TAG: ${{ needs.release-verify.outputs.tag }}
+          VERSION: ${{ needs.release-verify.outputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Idempotent: reuse the immutable tag's release if present, otherwise create it.
+          if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag \
+              --title "v$VERSION" --notes "Conxius Wallet v$VERSION"
+          fi
+          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber \
+            release-payload/app-release.apk \
+            release-payload/app-release.aab \
+            release-payload/conxius-wallet.sbom.json \
+            release-payload/release-metadata.json \
+            release-payload/SHA256SUMS
+
   release-retry:
     if: inputs.operation == 'retry'
     name: Retry Production Release Publish
@@ -393,7 +412,7 @@ jobs:
     timeout-minutes: 30
     environment: production
     permissions:
-      contents: read
+      contents: write
       actions: read
       attestations: read
     env:
@@ -537,6 +556,24 @@ jobs:
           releaseFiles: release-payload/app-release.aab
           tracks: production
           status: completed
+
+      - name: Attach verified APK/AAB to the GitHub Release
+        env:
+          TAG: ${{ inputs.tag }}
+          VERSION: ${{ inputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag \
+              --title "v$VERSION" --notes "Conxius Wallet v$VERSION"
+          fi
+          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber \
+            release-payload/app-release.apk \
+            release-payload/app-release.aab \
+            release-payload/conxius-wallet.sbom.json \
+            release-payload/release-metadata.json \
+            release-payload/SHA256SUMS
 
   release-recover:
     if: inputs.operation == 'recover'
