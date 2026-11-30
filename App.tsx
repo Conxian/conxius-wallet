@@ -44,9 +44,10 @@ import SatoshiAIChat from './components/SatoshiAIChat';
 import ErrorBoundary from './components/ErrorBoundary';
 import ValueOperationAuthorizationModal from './components/ValueOperationAuthorizationModal';
 import ToastContainer from './components/Toast';
+import LockScreen from './components/LockScreen';
 
 import { AppContext, initialAppState } from './context';
-import { getEnclaveBlob, persistState, removeEnclaveBlob, STORAGE_KEY } from './services/enclave-storage';
+import { getEnclaveBlob, loadVault, persistState, removeEnclaveBlob, STORAGE_KEY } from './services/enclave-storage';
 import { getTranslation } from './services/i18n';
 import { AppState, WalletConfig, AppMode, Asset, SilentPaymentScanOptions, SilentPaymentScanState, SilentPaymentUtxo } from './types';
 import {
@@ -105,6 +106,8 @@ const App: React.FC = () => {
   const [isBooting, setIsBooting] = useState(true);
   const [bootStep, setBootStep] = useState(0);
   const [enclaveExists, setEnclaveExists] = useState(false);
+  const [vaultLocked, setVaultLocked] = useState(false);
+  const [unlockError, setUnlockError] = useState(false);
   const [toasts, setToasts] = useState<any[]>([]);
   const [pendingValueOperation, setPendingValueOperation] = useState<PreparedValueOperationAuthorizationRequest | null>(null);
   const valueOperationQueueRef = useRef<ReturnType<typeof createValueOperationAuthorizationQueue> | null>(null);
@@ -122,6 +125,7 @@ const App: React.FC = () => {
     async function checkEnclave() {
       const exists = !!(await getEnclaveBlob(STORAGE_KEY));
       setEnclaveExists(exists);
+      if (exists) setVaultLocked(true);
     }
     checkEnclave();
 
@@ -142,26 +146,32 @@ const App: React.FC = () => {
   const lockWallet = () => {
     setState((prev: any) => ({ ...prev, isLocked: true }));
     currentPinRef.current = null;
+    setVaultLocked(true);
   };
 
   const unlockWallet = async (pin: string) => {
-    const blob = await getEnclaveBlob(STORAGE_KEY);
-    if (!blob) return false;
-
-    // In a real app, we'd use the pin to decrypt the blob
-    // For this simulation, we'll just check if it matches the current pin or a placeholder
-    const decrypted = JSON.parse(blob) as Partial<AppState>;
-    const persistedUtxos = Array.isArray(decrypted.silentPaymentUtxos)
-      ? dedupeSilentPaymentUtxos(decrypted.silentPaymentUtxos as SilentPaymentUtxo[])
-      : [];
-    setState({
-      ...initialAppState,
-      ...decrypted,
-      silentPaymentUtxos: persistedUtxos,
-      silentPaymentScan: normalizePersistedSilentPaymentScan(decrypted.silentPaymentScan),
-    });
-    currentPinRef.current = pin;
-    return true;
+    setUnlockError(false);
+    try {
+      const decrypted = (await loadVault(pin)) as Partial<AppState> | null;
+      if (!decrypted) {
+        setUnlockError(true);
+        return;
+      }
+      const persistedUtxos = Array.isArray(decrypted.silentPaymentUtxos)
+        ? dedupeSilentPaymentUtxos(decrypted.silentPaymentUtxos as SilentPaymentUtxo[])
+        : [];
+      setState({
+        ...initialAppState,
+        ...decrypted,
+        isLocked: false,
+        silentPaymentUtxos: persistedUtxos,
+        silentPaymentScan: normalizePersistedSilentPaymentScan(decrypted.silentPaymentScan),
+      });
+      currentPinRef.current = pin;
+      setVaultLocked(false);
+    } catch {
+      setUnlockError(true);
+    }
   };
 
   const setPrivacyMode = (enabled: boolean) => setState((prev: any) => ({ ...prev, privacyMode: enabled }));
@@ -376,6 +386,16 @@ const App: React.FC = () => {
            </p>
         </div>
       </div>
+    );
+  }
+
+  if (enclaveExists && vaultLocked) {
+    return (
+      <LockScreen
+        onUnlock={unlockWallet}
+        isError={unlockError}
+        onResetWallet={resetEnclave}
+      />
     );
   }
 

@@ -95,3 +95,14 @@ export async function decryptSeed(envelopeStr: string, pin: string): Promise<Uin
   return new Uint8Array(plaintext);
 }
 
+/** Encrypt an arbitrary JSON value under the PIN using the same PBKDF2/AES-GCM envelope as seeds. */
+export async function encryptJson(value: unknown, pin: string): Promise<string> {
+  return encryptSeed(new TextEncoder().encode(JSON.stringify(value)), pin);
+}
+
+/** Decrypt a JSON value produced by {@link encryptJson}. Throws 'Invalid Credentials' on a wrong PIN or tampered data. */
+export async function decryptJson<T = unknown>(envelope: string, pin: string): Promise<T> {
+  const bytes = await decryptSeed(envelope, pin);
+  return JSON.parse(new TextDecoder().decode(bytes)) as T;
+}
+
