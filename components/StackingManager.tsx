@@ -205,7 +205,15 @@ const StackingManager: React.FC = () => {
               </div>
             </div>
             
-            <div className="h-64 w-full">
+            <div className="relative h-64 w-full">
+              {(rewardHistory?.length ?? 0) === 0 && (
+                <div
+                  data-testid="yield-empty-fallback"
+                  className="pointer-events-none absolute inset-0 flex items-center justify-center text-2xl font-bold text-brand-earth/60"
+                >
+                  —
+                </div>
+              )}
               <p id="yield-performance-description" className="sr-only">
                 BTC rewards earned per stacking cycle.
               </p>

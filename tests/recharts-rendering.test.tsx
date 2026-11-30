@@ -2,7 +2,7 @@
 * @vitest-environment jsdom
 */
 import React from 'react';
-import { render, waitFor } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AppContext, initialAppState } from '../context';
 import StackingManager from '../components/StackingManager';
@@ -208,7 +208,7 @@ describe('real Recharts SVG rendering', () => {
     expect(surface.querySelector('desc')).toHaveTextContent('BTC rewards earned per stacking cycle.');
     expect(surface).toHaveAccessibleName('Yield Performance');
     expect(surface).toHaveAccessibleDescription('BTC rewards earned per stacking cycle.');
-    expect(surface).not.toHaveTextContent('—');
+    expect(screen.getByTestId('yield-empty-fallback')).toHaveTextContent('—');
     expect(surface.querySelector('.recharts-area-curve')).toBeNull();
   });
 
