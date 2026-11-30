@@ -1,10 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Capacitor } from '@capacitor/core';
+import * as bitcoin from 'bitcoinjs-lib';
+import * as ecc from 'tiny-secp256k1';
 import {
   deriveSovereignRoots,
   parseBip322Message,
   requestNonValueMessageSignature,
   signBip322Message,
+  SigningUnavailableError,
   type NonValueMessageSignRequest,
 } from '../services/signer';
 import { signNonValueMessageNative } from '../services/enclave-storage';
@@ -86,12 +89,32 @@ describe('non-value signer boundary', () => {
 });
 
 describe('signer utilities', () => {
-  it('derives sovereign roots and routes BIP-322 through the non-value boundary', async () => {
+  it('derives sovereign roots and produces a verifiable BIP-322 signature', async () => {
     await expect(deriveSovereignRoots(TEST_MNEMONIC)).resolves.toMatchObject({ btc: expect.stringMatching(/^bc1/) });
+
+    const privateKey = Buffer.from('11'.repeat(32), 'hex');
+    const publicKey = ecc.pointFromScalar(privateKey);
+    expect(publicKey).not.toBeNull();
+    vi.mocked(workerManager.derivePath).mockResolvedValue({
+      publicKey: publicKey as Uint8Array,
+      privateKey: privateKey.toString('hex'),
+      chainCode: new Uint8Array(32),
+    } as any);
+
+    const signature = await signBip322Message('login challenge', new Uint8Array(64));
+    const messageHash = bitcoin.crypto.sha256(Buffer.from('login challenge'));
+    expect(signature).toMatch(/^[0-9a-f]{128}$/);
+    expect(ecc.verify(messageHash, publicKey as Uint8Array, Buffer.from(signature, 'hex'))).toBe(true);
+  });
+
+  it('fails closed when the software worker returns no signing key', async () => {
     vi.mocked(workerManager.derivePath).mockResolvedValue({
       publicKey: new Uint8Array(33).fill(2), privateKey: undefined, chainCode: new Uint8Array(32),
     } as any);
-    await expect(signBip322Message('login challenge', new Uint8Array(64))).resolves.toBe('');
+
+    await expect(
+      requestNonValueMessageSignature(requestFor('message', { message: 'sign in' }), new Uint8Array(64)),
+    ).rejects.toBeInstanceOf(SigningUnavailableError);
   });
 
   it('parses anchored login messages only', () => {
