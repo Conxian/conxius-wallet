@@ -210,17 +210,17 @@ importers:
   .:
     dependencies:
       '@capacitor/android':
-        specifier: ^8.6.2
-        version: 8.6.2(@capacitor/core@8.6.2)
+        specifier: ^8.6.3
+        version: 8.6.3(@capacitor/core@8.6.3)
       '@capacitor/browser':
         specifier: ^8.0.5
-        version: 8.0.5(@capacitor/core@8.6.2)
+        version: 8.0.5(@capacitor/core@8.6.3)
       '@capacitor/core':
-        specifier: ^8.6.2
-        version: 8.6.2
+        specifier: ^8.6.3
+        version: 8.6.3
       '@capacitor/local-notifications':
         specifier: ^8.3.1
-        version: 8.3.1(@capacitor/core@8.6.2)
+        version: 8.3.1(@capacitor/core@8.6.3)
       '@conxian/market-sdk':
         specifier: ^0.2.4
         version: 0.2.4
@@ -240,17 +240,17 @@ importers:
         specifier: ^2.4.0
         version: 2.4.0
       '@stacks/auth':
-        specifier: ^7.7.0
-        version: 7.7.0
+        specifier: ^7.8.0
+        version: 7.8.0
       '@stacks/common':
-        specifier: ^7.7.0
-        version: 7.7.0
+        specifier: ^7.8.0
+        version: 7.8.0
       '@stacks/network':
-        specifier: ^7.7.0
-        version: 7.7.0
+        specifier: ^7.8.0
+        version: 7.8.0
       '@stacks/transactions':
-        specifier: ^7.7.0
-        version: 7.7.0
+        specifier: ^7.8.0
+        version: 7.8.0
       '@testing-library/dom':
         specifier: ^10.4.2
         version: 10.4.2
@@ -306,8 +306,8 @@ importers:
         specifier: ^6.0.2-liquid.38
         version: 6.0.2-liquid.38
       lucide-react:
-        specifier: ^1.77.0
-        version: 1.77.0(@types/react@19.3.1)(react@19.3.1)
+        specifier: ^1.82.0
+        version: 1.82.0(@types/react@19.3.1)(react@19.3.1)
       node-fetch:
         specifier: ^3.3.2
         version: 3.3.2
@@ -324,8 +324,8 @@ importers:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
       recharts:
-        specifier: ^3.11.0
-        version: 3.11.0(@types/react@19.3.1)(react-dom@19.3.1(react@19.3.1))(react-is@17.0.2)(react@19.3.1)(redux@5.0.1)
+        specifier: ^3.11.2
+        version: 3.11.2(@types/react@19.3.1)(react-dom@19.3.1(react@19.3.1))(react-is@17.0.2)(react@19.3.1)(redux@5.0.1)
       tiny-secp256k1:
         specifier: ^2.2.5
         version: 2.2.5
@@ -578,8 +578,8 @@ packages:
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
 
-  '@capacitor/android@8.6.2':
-    resolution: {integrity: sha512-dWXnXmOVTtxU91n5h11MzoQ7PAMjyzU1qguw0mBJZiwSuhGvLKTG/IlsQ75H8qeE0a1acV2f573x15wYvyzuVA==}
+  '@capacitor/android@8.6.3':
+    resolution: {integrity: sha512-hTRLGYBUr7UoFSvn+1dnTwgPV7q0FgcTAVA6Y2i0wYzEkq3vR3oSaIs6ERO8WiqeIAupbbL74iG3OwM7BA1bcQ==}
     peerDependencies:
       '@capacitor/core': ^8.6.0
 
@@ -593,8 +593,8 @@ packages:
     engines: {node: '>=22.0.0'}
     hasBin: true
 
-  '@capacitor/core@8.6.2':
-    resolution: {integrity: sha512-UEb9crRuqEAe2Iu2eGOEuQ8rLQxpwg7ZZIpl17UJoytEpnV1e4oXXW0K7yYS2NsCOGmJjyLeKjNlgG7tkAoX8g==}
+  '@capacitor/core@8.6.3':
+    resolution: {integrity: sha512-WJ/DM2OTriEED5sI4jUyJU0NL3QJ/YenS2+SepW/nghMA5ixFJhm8NqGWdqDYYg+eRtJkjD8PcXtIxy4zTP0PA==}
 
   '@capacitor/local-notifications@8.3.1':
     resolution: {integrity: sha512-F7zu/+p/mIR958YP4axOkeI5hBKRaXDyYjbNPrAil2wWfd7OxScPSTvP9t85NpQ0eULVRu0/sntoxOg6ck477A==}
@@ -2018,23 +2018,23 @@ packages:
     resolution: {integrity: sha512-1L5VtTSgYgfPdwko+enWQ13IS6suTS0Fm/bVROe5dYKr7JbSUmYGNFUxK36kgzfm+kEaCr33qyOKioTaZLEh3g==}
     engines: {node: '>=20.18.0'}
 
-  '@stacks/auth@7.7.0':
-    resolution: {integrity: sha512-SHCmcS6e1VJx4SHacvMvKtWbkyQV5e4mYNR10qMEMXwMqqeVbV+dZUNzKuGxzVSjD/GqDDHbLFPTxz+wBRJC4A==}
+  '@stacks/auth@7.8.0':
+    resolution: {integrity: sha512-1Et2dsn0Sj8c+alHwVNpIwwdo5csqB8phqCxs51kp+Nw9nAwxL4DwW6LFxLUA0ioj5SIrETDEKqjJBPASAYPBA==}
 
-  '@stacks/common@7.7.0':
-    resolution: {integrity: sha512-5ZypU9BN/6jiG9d3pvd5Jgj96vO4vwxLQkYjczeF0ymNtMyv9Niw1F9FjazFJn/Gfcef+WBKFIX65mcA7Xk/SQ==}
+  '@stacks/common@7.8.0':
+    resolution: {integrity: sha512-gr3f3Ul0rdPIHk7HSBbcGlNWPoXcoiU0vvQjBT3mOX+GEeKyL+9JGNfAiqKMtpwcPO0QQa0sktHv3WcY1k78aA==}
 
-  '@stacks/encryption@7.7.0':
-    resolution: {integrity: sha512-JWiIj7sAF70kBhvSQKyLHNV0T8w09VXcSdcrmIxXV2R1fDX3VxGxYryLFXW3bSD0m9rcsNVmN2E1j8IAj2J3Dg==}
+  '@stacks/encryption@7.8.0':
+    resolution: {integrity: sha512-rsSMNgadMEyOX/qFkmYjfGoyozI86R1IomSlFXMXD4YLRqwcImhhtR9FA+R8HQBJU1v/83JUeDkS/ZvaWGR+ag==}
 
-  '@stacks/network@7.7.0':
-    resolution: {integrity: sha512-35CM8aFSRp+rs+HZKcOktFj6jWhj/SJfXxCeY6EF/Eoy7fVyFQIIaFhkUBhSl5dMVxkxhIUlh5puwP+jGMUIWw==}
+  '@stacks/network@7.8.0':
+    resolution: {integrity: sha512-LmU7pB4eYbe3HRNNhrFZqhyJ8Px805LyRz4OsYG53o1Cp4k6E/N6HHdfejCU9xNLhIRfSXg7lK7PPA3ralFOeQ==}
 
-  '@stacks/profile@7.7.0':
-    resolution: {integrity: sha512-D+8NSsV8nMP+p5oz3Knay8chHJIRZwgUomdU8iFkU028RcEXwxqLirfZHjl+AN742KSUtkCar2Hg/MjEOVPbdQ==}
+  '@stacks/profile@7.8.0':
+    resolution: {integrity: sha512-Rpljq1dItiMHa0ajA41hlzWDPQzBlGBocBC+9OT8LRd+ZkkOxhC1VSrsnma0xWIx8IHKku7YaPoYecujqny2qQ==}
 
-  '@stacks/transactions@7.7.0':
-    resolution: {integrity: sha512-sBw3kSF3HJM1ivXIg8+UWULojs8AZ0UtB6ebL7M/YSXVHlXzVqH0pezp96ChmSqNfREKV2j9fq/t5c9OV4/qyA==}
+  '@stacks/transactions@7.8.0':
+    resolution: {integrity: sha512-joomXgm+P7xgJ4OjUt1I4MnZNbljYK9T2P7mdOzYT7Pyr4WsYrPwril143UYr0981BY+gm9L/n7JN2QfPDwiqA==}
 
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
@@ -3234,10 +3234,6 @@ packages:
   clone-response@1.0.3:
     resolution: {integrity: sha512-ROoL94jJH2dUVML2Y/5PEDNaSHgeOdSDicUyS7izcF63G6sTc/FTjLub4b8Il9S8S0beOfYt0TaA5qvFK+w0wA==}
 
-  clsx@2.1.1:
-    resolution: {integrity: sha512-eYm0QWBtUrBWZWG0d386OGAw16Z995PiOVo2B7bjWSbHedGl5e0ZWaq65kOGgUSNesEIDkB9ISbTg/JK9dhCZA==}
-    engines: {node: '>=6'}
-
   color-convert@2.0.1:
     resolution: {integrity: sha512-RRECPsj7iu/xb5oKYcsFHSppFNnsj/52OVTRKb4zP5onXwVF3zVmmToNcOfGC+CRDpfK/U584fMg38ZHCaElKQ==}
     engines: {node: '>=7.0.0'}
@@ -4362,8 +4358,8 @@ packages:
     resolution: {integrity: sha512-ERJq3FOzJTxBbFjZ7iDs+NiK4VI9Wz+RdrrAB8dio1oV+YvdPzUEE4QNiT2VD51DkIbCYRUUzCRkssXCHqSnKQ==}
     engines: {node: 14 || >=16.14}
 
-  lucide-react@1.77.0:
-    resolution: {integrity: sha512-VS6sOi8ZUH1qm6swBL/tpI4xAhB6pFTdHvw3pfCJD+DaTJwpyynVzfOS6mdyMZ+OCdY/GMSQbqinOMOPbNSrQA==}
+  lucide-react@1.82.0:
+    resolution: {integrity: sha512-6jSApJxVZnyOGO5q7ygxiaVmzt87OtkfzpU5aD14ph32W78hBtmwEkVj2ehGyhfEynSM6TEEnFhPq24QhSOz6g==}
     peerDependencies:
       '@types/react': '*'
       react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
@@ -4848,8 +4844,8 @@ packages:
   readonly-date@1.0.0:
     resolution: {integrity: sha512-tMKIV7hlk0h4mO3JTmmVuIlJVXjKk3Sep9Bf5OH0O+758ruuVkUy2J9SttDLm91IEX/WHlXPSpxMGjPj4beMIQ==}
 
-  recharts@3.11.0:
-    resolution: {integrity: sha512-Hs7vXskAYl82TKKkeikPxMFOaOqVJBoqxay6a4Oj+sBURVorpSKk8J732vyNsmedxK08lpPhyj2GL4E6ZMHR6Q==}
+  recharts@3.11.2:
+    resolution: {integrity: sha512-Shr5Cj5YoZWwxQozz1kLjXeKeupyxOP+VgOkbeEiY5SXM+HI3hruH4VIRH4ShGNS/GNKuuZxKEfvxiVcVrX/Jw==}
     engines: {node: '>=18'}
     peerDependencies:
       '@types/react': '*'
@@ -5380,8 +5376,8 @@ packages:
   varuint-bitcoin@2.0.1:
     resolution: {integrity: sha512-TTl5qSPJ3FzjuTHo0Ex9WUE3jTxnUsQHR38vIDhHApoVstzJK4gE20WqmTWOT5oo7ilvOSNejXt4CJrfDcqm5A==}
 
-  victory-vendor@37.4.1:
-    resolution: {integrity: sha512-geV4p2GVfVM9lgm9ZRS3pvsbAPS+BUGhM9W9nPzPHTKi+/+KjNrFXdgP6KkG+XspNZuvcXmchcrtklfuQ4gniw==}
+  victory-vendor@38.1.1:
+    resolution: {integrity: sha512-noEFohUwHCd21U8wbPsUqPk1K3w3N1XvdH9UNffEvI3gQdZb6JTKhILbCXLPRorGGubk0C6Da3yXbc2xUEWYgg==}
 
   viem@2.57.19:
     resolution: {integrity: sha512-ULAHSwef42oL1reV41Os40iR34PF9BFNIX/RBapHLAJL1X6VmrgQikS4q4ulZ7/8GqlFLqrRI5GoNms3hcxsHw==}
@@ -5834,13 +5830,13 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
-  '@capacitor/android@8.6.2(@capacitor/core@8.6.2)':
+  '@capacitor/android@8.6.3(@capacitor/core@8.6.3)':
     dependencies:
-      '@capacitor/core': 8.6.2
+      '@capacitor/core': 8.6.3
 
-  '@capacitor/browser@8.0.5(@capacitor/core@8.6.2)':
+  '@capacitor/browser@8.0.5(@capacitor/core@8.6.3)':
     dependencies:
-      '@capacitor/core': 8.6.2
+      '@capacitor/core': 8.6.3
 
   '@capacitor/cli@8.6.2':
     dependencies:
@@ -5865,13 +5861,13 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@capacitor/core@8.6.2':
+  '@capacitor/core@8.6.3':
     dependencies:
       tslib: 2.9.1
 
-  '@capacitor/local-notifications@8.3.1(@capacitor/core@8.6.2)':
+  '@capacitor/local-notifications@8.3.1(@capacitor/core@8.6.3)':
     dependencies:
-      '@capacitor/core': 8.6.2
+      '@capacitor/core': 8.6.3
 
   '@confio/ics23@0.6.8':
     dependencies:
@@ -7488,45 +7484,45 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@stacks/auth@7.7.0':
+  '@stacks/auth@7.8.0':
     dependencies:
       '@noble/secp256k1': 1.7.1
-      '@stacks/common': 7.7.0
-      '@stacks/encryption': 7.7.0
-      '@stacks/network': 7.7.0
-      '@stacks/profile': 7.7.0
+      '@stacks/common': 7.8.0
+      '@stacks/encryption': 7.8.0
+      '@stacks/network': 7.8.0
+      '@stacks/profile': 7.8.0
       jsontokens: 4.0.1
 
-  '@stacks/common@7.7.0': {}
+  '@stacks/common@7.8.0': {}
 
-  '@stacks/encryption@7.7.0':
+  '@stacks/encryption@7.8.0':
     dependencies:
       '@noble/hashes': 1.1.5
       '@noble/secp256k1': 1.7.1
       '@scure/bip39': 1.1.0
-      '@stacks/common': 7.7.0
+      '@stacks/common': 7.8.0
       base64-js: 1.5.1
       bs58: 5.0.0
 
-  '@stacks/network@7.7.0':
+  '@stacks/network@7.8.0':
     dependencies:
-      '@stacks/common': 7.7.0
+      '@stacks/common': 7.8.0
 
-  '@stacks/profile@7.7.0':
+  '@stacks/profile@7.8.0':
     dependencies:
-      '@stacks/common': 7.7.0
-      '@stacks/network': 7.7.0
-      '@stacks/transactions': 7.7.0
+      '@stacks/common': 7.8.0
+      '@stacks/network': 7.8.0
+      '@stacks/transactions': 7.8.0
       jsontokens: 4.0.1
       schema-inspector: 2.1.0
       zone-file: 2.0.0-beta.3
 
-  '@stacks/transactions@7.7.0':
+  '@stacks/transactions@7.8.0':
     dependencies:
       '@noble/hashes': 1.1.5
       '@noble/secp256k1': 1.7.1
-      '@stacks/common': 7.7.0
-      '@stacks/network': 7.7.0
+      '@stacks/common': 7.8.0
+      '@stacks/network': 7.8.0
       c32check: 2.0.0
 
   '@standard-schema/spec@1.1.0': {}
@@ -8453,8 +8449,8 @@ snapshots:
 
   '@wormhole-foundation/sdk-stacks@6.1.6(debug@4.4.3)':
     dependencies:
-      '@stacks/network': 7.7.0
-      '@stacks/transactions': 7.7.0
+      '@stacks/network': 7.8.0
+      '@stacks/transactions': 7.8.0
       '@wormhole-foundation/sdk-connect': 6.1.6(debug@4.4.3)
     transitivePeerDependencies:
       - debug
@@ -9140,8 +9136,6 @@ snapshots:
   clone-response@1.0.3:
     dependencies:
       mimic-response: 1.0.1
-
-  clsx@2.1.1: {}
 
   color-convert@2.0.1:
     dependencies:
@@ -10373,7 +10367,7 @@ snapshots:
 
   lru-cache@9.1.2: {}
 
-  lucide-react@1.77.0(@types/react@19.3.1)(react@19.3.1):
+  lucide-react@1.82.0(@types/react@19.3.1)(react@19.3.1):
     dependencies:
       react: 19.3.1
     optionalDependencies:
@@ -10863,10 +10857,9 @@ snapshots:
 
   readonly-date@1.0.0: {}
 
-  recharts@3.11.0(@types/react@19.3.1)(react-dom@19.3.1(react@19.3.1))(react-is@17.0.2)(react@19.3.1)(redux@5.0.1):
+  recharts@3.11.2(@types/react@19.3.1)(react-dom@19.3.1(react@19.3.1))(react-is@17.0.2)(react@19.3.1)(redux@5.0.1):
     dependencies:
       '@reduxjs/toolkit': 2.14.0(@types/react@19.3.1)(react-redux@9.3.1(@types/react@19.3.1)(react@19.3.1)(redux@5.0.1))(react@19.3.1)
-      clsx: 2.1.1
       decimal.js-light: 2.5.1
       es-toolkit: 1.53.2
       eventemitter3: 5.0.4
@@ -10878,7 +10871,7 @@ snapshots:
       reselect: 5.2.0
       tiny-invariant: 1.3.3
       use-sync-external-store: 1.7.0(react@19.3.1)
-      victory-vendor: 37.4.1
+      victory-vendor: 38.1.1
     optionalDependencies:
       '@types/react': 19.3.1
     transitivePeerDependencies:
@@ -11474,7 +11467,7 @@ snapshots:
     dependencies:
       uint8array-tools: 0.0.10
 
-  victory-vendor@37.4.1:
+  victory-vendor@38.1.1:
     dependencies:
       '@types/d3-array': 3.2.2
       '@types/d3-ease': 3.0.2
