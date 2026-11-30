@@ -40,6 +40,15 @@ export class LegacyValueSigningBlockedError extends Error {
   }
 }
 
+export class SigningUnavailableError extends Error {
+  readonly code = 'signer_unavailable';
+
+  constructor(message = 'Software signing is unavailable: no signing key was produced.') {
+    super(message);
+    this.name = 'SigningUnavailableError';
+  }
+}
+
 function isPlainRecord(value: unknown): value is Record<string, unknown> {
   if (value === null || typeof value !== 'object' || Array.isArray(value)) return false;
   const prototype = Object.getPrototypeOf(value);
@@ -156,12 +165,7 @@ const requestEnclaveSignature = async (
   } else if (seedOrVault instanceof Uint8Array) {
       seedBytes = seedOrVault;
   } else {
-      if (request.layer !== 'Nostr') throw new Error("Seed required for fallback signer");
-      seedBytes = new Uint8Array(64); // Placeholder
-  }
-
-  if (typeof window !== 'undefined' && !Capacitor.isNativePlatform()) {
-      await new Promise(r => setTimeout(r, 100)); // Simulate enclave delay
+      throw new SigningUnavailableError("A seed or vault is required for the software signer.");
   }
 
   try {
@@ -172,35 +176,38 @@ const requestEnclaveSignature = async (
       if (request.layer === "Nostr") {
           const nPath = "m/44'/1237'/0'/0/0";
           const derived = await workerManager.derivePath(seedBytes, nPath, "mainnet");
+          if (!derived.publicKey) throw new SigningUnavailableError("Nostr evaluation key is unavailable.");
+          // Nostr evaluation returns the derived identity key only; no event signature is produced.
           return { signature: "", pubkey: Buffer.from(derived.publicKey).toString("hex"), timestamp: Date.now() };
       }
 
       const derived = await workerManager.derivePath(seedBytes, path, "mainnet");
+      if (!derived.privateKey) {
+          throw new SigningUnavailableError("Software signing key is unavailable.");
+      }
       pubkey = Buffer.from(derived.publicKey).toString("hex");
 
-      if (derived.privateKey) {
-          const privKeyBuf = Buffer.from(derived.privateKey, 'hex');
-          try {
-            const child = bip32.fromSeed(Buffer.concat([privKeyBuf, Buffer.alloc(32, 0)]));
-            let messageHash: Buffer;
-            const payload = request.payload as string | { hash: string } | { message: string };
-            if (typeof payload !== 'string' && 'hash' in payload) {
-                messageHash = Buffer.from(payload.hash, 'hex');
-            } else if (typeof payload === 'string') {
-                messageHash = Buffer.from(bitcoin.crypto.sha256(Buffer.from(payload)));
-            } else {
-                messageHash = Buffer.from(bitcoin.crypto.sha256(Buffer.from(JSON.stringify(request.payload))));
-            }
+      const privKeyBuf = Buffer.from(derived.privateKey, 'hex');
+      const priv32 = privKeyBuf.length === 33 ? privKeyBuf.subarray(1) : privKeyBuf;
+      try {
+        let messageHash: Buffer;
+        const payload = request.payload as string | { hash: string } | { message: string };
+        if (typeof payload !== 'string' && 'hash' in payload) {
+            messageHash = Buffer.from(payload.hash, 'hex');
+        } else if (typeof payload === 'string') {
+            messageHash = Buffer.from(bitcoin.crypto.sha256(Buffer.from(payload)));
+        } else {
+            messageHash = Buffer.from(bitcoin.crypto.sha256(Buffer.from(JSON.stringify(request.payload))));
+        }
 
-            if (path.includes("86'")) {
-                signature = Buffer.from(signSchnorr(messageHash, privKeyBuf)).toString('hex');
-            } else {
-                signature = Buffer.from(child.sign(messageHash)).toString('hex');
-            }
-          } finally {
-            privKeyBuf.fill(0);
-          }
+        signature = path.includes("86'")
+            ? Buffer.from(signSchnorr(messageHash, priv32)).toString('hex')
+            : Buffer.from(ecc.sign(messageHash, priv32)).toString('hex');
+      } finally {
+        privKeyBuf.fill(0);
       }
+
+      if (!signature) throw new SigningUnavailableError("Software signing produced no signature.");
 
       return {
         signature,
@@ -237,6 +244,7 @@ export const signBip322Message = async (message: string, seed: Uint8Array): Prom
         payload: { hash: Buffer.from(bitcoin.crypto.sha256(Buffer.from(message))).toString('hex') },
         description: 'Sign BIP-322 message'
     }, seed);
+    if (!result.signature) throw new SigningUnavailableError('BIP-322 signing is unavailable.');
     return result.signature;
 };
 
