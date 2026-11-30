@@ -35,6 +35,13 @@ describe('release version consistency', () => {
     expect(validateReleaseVersions(versions, { expectedVersion: '1.9.5', expectedTag: 'v1.9.5' })).toBe('1.9.5');
   });
 
+  it('accepts a qualified production claim with a pending-artifact note', () => {
+    const root = createFixture();
+    writeFileSync(join(root, 'README.md'), '**Production (v1.9.5; artifact publication pending, see #1144).**\n');
+
+    expect(validateReleaseVersions(collectReleaseVersions(root), { expectedVersion: '1.9.5' })).toBe('1.9.5');
+  });
+
   it('rejects drift between the Android version and the release metadata', () => {
     const root = createFixture();
     writeFileSync(join(root, 'android/app/build.gradle.kts'), 'android { defaultConfig { versionName = "1.9.4" } }\n');

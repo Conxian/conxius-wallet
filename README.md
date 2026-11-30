@@ -10,7 +10,7 @@ Provide a non-custodial mobile wallet that unifies Bitcoin-native rails, Stacks,
 
 ## Status
 
-**Production (v1.9.5).** This repository is the public wallet and reference client layer for the Conxian ecosystem.
+**Production (v1.9.5; artifact publication pending, see #1144).** This repository is the public wallet and reference client layer for the Conxian ecosystem.
 
 ## Scope
 
@@ -61,14 +61,14 @@ This repository is maintained by Conxian Labs as a public product surface for th
 ## Prerequisites
 
 - **Node.js**: `26.x` (strictly enforced by toolchain check)
-- **Package Manager**: `pnpm` (strictly version `11.28.9`)
+- **Package Manager**: `pnpm` (strictly version `12.21.0`)
 - **Android Development**: Android Studio with SDK 37 (compileSdk) / SDK 35 (targetSdk) and Java/JVM 21
 - **Capacitor CLI**: For mobile bridge operations
 
 ## Development
 
 ```bash
-# Install dependencies (requires pnpm 11.28.9)
+# Install dependencies (requires pnpm 12.21.0)
 pnpm install
 
 # Run the local hygiene and verification suite (Security + Tests + Build)

@@ -398,7 +398,7 @@ jobs:
             gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag \
               --title "v$VERSION" --notes "Conxius Wallet v$VERSION"
           fi
-          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber \
+          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" \
             release-payload/app-release.apk \
             release-payload/app-release.aab \
             release-payload/conxius-wallet.sbom.json \
@@ -568,7 +568,7 @@ jobs:
             gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag \
               --title "v$VERSION" --notes "Conxius Wallet v$VERSION"
           fi
-          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber \
+          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" \
             release-payload/app-release.apk \
             release-payload/app-release.aab \
             release-payload/conxius-wallet.sbom.json \
