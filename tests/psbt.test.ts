@@ -66,7 +66,7 @@ describe("psbt (real bitcoinjs build/sign/finalize)", () => {
       network: "testnet",
     });
 
-    const hashes = getPsbtSighashes(psbt, owner.publicKey, "testnet");
+    const hashes = getPsbtSighashes(psbt, Buffer.from(owner.publicKey), "testnet");
     expect(hashes.length).toBe(1);
 
     const signatures = hashes.map(({ hash, index }) => ({
@@ -75,7 +75,7 @@ describe("psbt (real bitcoinjs build/sign/finalize)", () => {
       signature: Buffer.from(ecc.sign(hash, owner.privateKey!)),
     }));
 
-    const txHex = finalizePsbtWithSigs(psbt, signatures, owner.publicKey, "testnet");
+    const txHex = finalizePsbtWithSigs(psbt, signatures, Buffer.from(owner.publicKey), "testnet");
     const tx = bitcoin.Transaction.fromHex(txHex);
     expect(tx.ins.length).toBe(1);
     expect(tx.outs.length).toBe(2);
