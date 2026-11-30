@@ -11,7 +11,9 @@ import {
   CheckCircle2,
   AlertTriangle
 } from 'lucide-react';
+import * as bip39 from 'bip39';
 import { WalletConfig } from '../types';
+import { encryptSeed } from '../services/seed';
 
 interface OnboardingProps {
   onComplete: (config: WalletConfig, pin: string) => void;
@@ -42,7 +44,7 @@ const Onboarding: React.FC<OnboardingProps> = ({ onComplete }) => {
           if (next === 100 && !isGenerating) {
             setIsGenerating(true);
             setTimeout(() => {
-              setMnemonic(['abandon', 'ability', 'able', 'about', 'above', 'absent', 'absorb', 'abstract', 'absurd', 'abuse', 'access', 'accident']);
+              setMnemonic(bip39.generateMnemonic(128).split(' '));
               setStep('security');
               setIsGenerating(false);
             }, 1500);
@@ -55,16 +57,18 @@ const Onboarding: React.FC<OnboardingProps> = ({ onComplete }) => {
     }
   }, [step, isGenerating]);
 
-  const handleFinalize = () => {
+  const handleFinalize = async () => {
     setIsFinalizing(true);
-    setTimeout(() => {
+    try {
+      const mnemonicVault = await encryptSeed(new TextEncoder().encode(mnemonic.join(' ')), pin);
       onComplete({
         type: "single",
-        mnemonicVault: mnemonic.join(' '),
+        mnemonicVault,
         backupVerified: true
       }, pin);
+    } finally {
       setIsFinalizing(false);
-    }, 2000);
+    }
   };
 
   return (

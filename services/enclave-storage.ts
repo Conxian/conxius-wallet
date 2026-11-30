@@ -1,4 +1,5 @@
 import { Capacitor, registerPlugin } from '@capacitor/core';
+import { decryptJson, encryptJson, isSeedEnvelope } from './seed';
 
 type SecureEnclavePlugin = {
   isAvailable(): Promise<{ available: boolean }>;
@@ -778,9 +779,44 @@ export async function lightningRecoverInvoicePublicKeyNative(options: {
 
 export const STORAGE_KEY = 'conxius_vault';
 
+const MIN_VAULT_PIN_LENGTH = 4;
+
+/**
+ * Persist wallet state encrypted under the PIN. Fails closed: the vault is never
+ * written in plaintext, and a PIN of at least {@link MIN_VAULT_PIN_LENGTH} digits is required.
+ */
 export async function persistState(state: any, pin?: string): Promise<void> {
-  const blob = JSON.stringify(state);
-  await setEnclaveBlob(STORAGE_KEY, blob);
+  if (!pin || pin.length < MIN_VAULT_PIN_LENGTH) {
+    throw new Error(`A PIN of at least ${MIN_VAULT_PIN_LENGTH} digits is required to persist the vault`);
+  }
+  const blob = await encryptJson(state, pin);
+  await setEnclaveBlob(STORAGE_KEY, blob, { requireBiometric: true });
+}
+
+/**
+ * Load and decrypt the wallet state with the PIN.
+ * Returns null when no vault exists. A legacy plaintext vault (pre-encryption) is
+ * migrated: the entered PIN is adopted as the encryption key and the vault re-encrypted.
+ * Throws 'Invalid Credentials' on a wrong PIN.
+ */
+export async function loadVault(pin: string): Promise<any | null> {
+  const blob = await getEnclaveBlob(STORAGE_KEY, { requireBiometric: true });
+  if (!blob) return null;
+
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(blob);
+  } catch {
+    throw new Error('Vault is corrupt');
+  }
+
+  if (isSeedEnvelope(parsed)) {
+    return await decryptJson(blob, pin);
+  }
+
+  // Legacy plaintext vault: adopt the PIN and re-encrypt so it is protected at rest.
+  await persistState(parsed, pin);
+  return parsed;
 }
 
 // ─── Agnostic Hardware Surface SDK Provider Registry ───────────────────────────
