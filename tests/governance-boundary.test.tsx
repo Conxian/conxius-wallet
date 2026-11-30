@@ -5,15 +5,6 @@ import { render, screen } from '@testing-library/react';
 import { AppContext, initialAppState } from '../context';
 import GovernancePortal from '../components/GovernancePortal';
 
-vi.mock('../services/governance', () => ({
-  GovernanceService: class {
-    async initializeOpsWallet() {
-      return 'ops_test';
-    }
-  },
-  PERSONA_CONFIGS: {},
-}));
-
 function renderWithMode(mode: 'sovereign' | 'simulation') {
   return render(
     <AppContext.Provider

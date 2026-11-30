@@ -47,8 +47,9 @@ const InvestorDashboard: React.FC = () => {
   };
 
   useEffect(() => {
-    if (activeAssets.length > 0) void runInstitutionalAudit();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    if (activeAssets.length === 0) return;
+    const timer = window.setTimeout(() => void runInstitutionalAudit(), 0);
+    return () => window.clearTimeout(timer);
   }, [assets.length]);
 
   return (
