@@ -5,6 +5,8 @@ import { failClosed } from './production-guard';
 
 let _globalAppState: AppState | undefined;
 
+export const PRODUCTION_GATEWAY_URL = "https://api.conxian-labs.com";
+
 export const setGlobalAppState = (state: AppState) => {
   _globalAppState = state;
 };
@@ -32,7 +34,7 @@ export function getGatewayUrl(network: Network): string {
     case 'testnet':
       return "https://gateway.testnet.conxianlabs.com";
     default:
-      return "https://gateway.conxianlabs.com";
+      return PRODUCTION_GATEWAY_URL;
   }
 }
 
