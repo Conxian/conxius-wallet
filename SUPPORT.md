@@ -1,10 +1,10 @@
 # Support for Conxius Wallet & Conxian Platform Ecosystem
 
-This document provides guidance on how to get help across the Conxian platform ecosystem and defines our support tiers, maintainer expectations, and SLA boundaries.
+This document provides guidance on how to get help across the Conxian platform ecosystem and defines our support tiers and maintainer expectations.
 
-## Ecosystem Tiered Support & SLA Matrix
+## Ecosystem Tiered Support Matrix
 
-To maintain sovereign open-source protocol integrity while serving enterprise middleware partners, Conxian enforces a strict **Tiered Support Matrix** separating public protocol code from commercial enterprise integrations.
+To maintain sovereign open-source protocol integrity while serving enterprise middleware partners, Conxian separates public protocol code from commercial enterprise integrations. Public repositories have **no guaranteed response or resolution SLA**; the targets below are non-binding maintainer guidelines.
 
 ### Tier 1: Public Core Protocol Repositories (No Commercial SLA)
 - **Scope**: `conxius-wallet`, `lib-conxian-core`, `conxius-enclave-sdk`, `conxian-nexus`.
@@ -15,9 +15,9 @@ To maintain sovereign open-source protocol integrity while serving enterprise mi
 
 | Severity Tier | Definition / Impact | Target Acknowledgment | Target Resolution / Advisory |
 | ------------- | ------------------- | --------------------- | ---------------------------- |
-| **P0 - Critical** | Exploitable security vulnerability, key loss vector, or unhandled cryptographic failure | < 24 hours | Hotfix / Security Advisory within 48 hours |
-| **P1 - High** | Impaired core functionality (e.g., transaction broadcast failure, chain RPC sync block) | < 48 hours | Patch release in < 5 business days |
-| **P2 - Normal** | Non-critical bugs, UI/UX polish, or feature requests | < 5 business days | Scheduled in roadmap sprint cycles |
+| **P0 - Critical** | Exploitable security vulnerability, key loss vector, or unhandled cryptographic failure | 3 business days | Best effort; target advisory within 10 business days |
+| **P1 - High** | Impaired core functionality (e.g., transaction broadcast failure, chain RPC sync block) | 5 business days | Best effort; target next minor release |
+| **P2 - Normal** | Non-critical bugs, UI/UX polish, or feature requests | 10 business days | Roadmap dependent; no fixed date |
 
 ### Tier 2: Enterprise & Gateway Tier (Commercial SLA under B2B Contract Only)
 - **Scope**: `conxian-gateway`, ISO 20022 Financial Adapters, and Custom Enterprise Deployments.
