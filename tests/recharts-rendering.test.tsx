@@ -55,6 +55,9 @@ const installDeterministicFetch = () => {
 
 const originalResizeObserver = globalThis.ResizeObserver;
 const originalGetBoundingClientRect = HTMLElement.prototype.getBoundingClientRect;
+const originalBoxMetrics = ['clientWidth', 'clientHeight', 'offsetWidth', 'offsetHeight'].map(
+  (prop) => [prop, Object.getOwnPropertyDescriptor(HTMLElement.prototype, prop)] as const,
+);
 const originalRequestAnimationFrame = globalThis.requestAnimationFrame;
 const originalCancelAnimationFrame = globalThis.cancelAnimationFrame;
 const animationFrameTimers = new Map<number, ReturnType<typeof globalThis.setTimeout>>();
@@ -163,6 +166,25 @@ describe('real Recharts SVG rendering', () => {
       };
     };
 
+    // Recharts 3.11.3 measures the element's own layout box instead of reading
+    // ResizeObserverEntry.contentRect, which is what 3.11.2 used. For content-box
+    // that is clientWidth/clientHeight; the border-box path uses offsetWidth/offsetHeight.
+    // jsdom performs no layout and reports all four as 0, so the chart never sizes.
+    // Mirror the mocked rect into them.
+    for (const [prop, read] of [
+      ['clientWidth', (el: HTMLElement) => el.getBoundingClientRect().width],
+      ['clientHeight', (el: HTMLElement) => el.getBoundingClientRect().height],
+      ['offsetWidth', (el: HTMLElement) => el.getBoundingClientRect().width],
+      ['offsetHeight', (el: HTMLElement) => el.getBoundingClientRect().height],
+    ] as const) {
+      Object.defineProperty(HTMLElement.prototype, prop, {
+        configurable: true,
+        get(this: HTMLElement) {
+          return read(this);
+        },
+      });
+    }
+
     globalThis.requestAnimationFrame = ((callback: FrameRequestCallback) => {
       const handle = nextAnimationFrameHandle++;
       const timeout = globalThis.setTimeout(() => {
@@ -187,6 +209,13 @@ describe('real Recharts SVG rendering', () => {
     animationFrameTimers.clear();
     restoreGlobal('ResizeObserver', originalResizeObserver);
     HTMLElement.prototype.getBoundingClientRect = originalGetBoundingClientRect;
+    for (const [prop, descriptor] of originalBoxMetrics) {
+      if (descriptor) {
+        Object.defineProperty(HTMLElement.prototype, prop, descriptor);
+      } else {
+        Reflect.deleteProperty(HTMLElement.prototype, prop);
+      }
+    }
     restoreGlobal('requestAnimationFrame', originalRequestAnimationFrame);
     restoreGlobal('cancelAnimationFrame', originalCancelAnimationFrame);
     vi.unstubAllGlobals();
