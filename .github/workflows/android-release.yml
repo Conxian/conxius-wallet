@@ -216,11 +216,11 @@ jobs:
 
       - name: Android lint
         working-directory: android
-        run: ./gradlew :app:lintRelease --no-daemon
+        run: ../scripts/ci/gradle_with_retry.sh :app:lintRelease --no-daemon
 
       - name: Android unit tests
         working-directory: android
-        run: ./gradlew :app:testDebugUnitTest --no-daemon
+        run: ../scripts/ci/gradle_with_retry.sh :app:testDebugUnitTest --no-daemon
 
       - name: Build signed Android APK and AAB
         working-directory: android
@@ -228,7 +228,7 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: ./gradlew --no-daemon :app:bundleRelease :app:assembleRelease
+        run: ../scripts/ci/gradle_with_retry.sh --no-daemon :app:bundleRelease :app:assembleRelease
 
       - name: Generate CycloneDX SBOM
         run: node scripts/ci/generate_sbom.mjs --output "$RUNNER_TEMP/release-payload/conxius-wallet.sbom.json"
