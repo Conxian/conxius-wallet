@@ -5,6 +5,10 @@ import { dirname, resolve } from 'node:path';
 const repositoryRoot = resolve(dirname(new URL(import.meta.url).pathname), '../..');
 const workflow = readFileSync(resolve(repositoryRoot, '.github/workflows/ci.yml'), 'utf8');
 
+// Gradle is invoked through the transient-failure retry helper (see #1207), so the
+// contracts below assert ordering against that invocation rather than a bare ./gradlew.
+const GRADLE_RUN = 'scripts/ci/gradle_with_retry.sh';
+
 function jobSection(jobId) {
   const match = workflow.match(new RegExp(`\\n  ${jobId}:\\n([\\s\\S]*?)(?=\\n  [a-z0-9-]+:\\n|$)`));
   expect(match, `missing workflow job: ${jobId}`).not.toBeNull();
@@ -39,13 +43,16 @@ describe('CI workflow contracts', () => {
   it('derives VERSION_CODE before Android release lint', () => {
     const lintJob = jobSection('android-lint');
     expect(lintJob.indexOf('echo "VERSION_CODE=$VERSION_CODE"')).toBeLessThan(
-      lintJob.indexOf('./gradlew :app:lintRelease'),
+      lintJob.indexOf(`${GRADLE_RUN} :app:lintRelease`),
     );
   });
 
   it.each(['android-lint', 'android-unit-tests'])('validates the native Cargo contract before %s runs Gradle', (jobId) => {
     const job = jobSection(jobId);
     expect(job).toContain('node scripts/ci/validate_silent_payments_native_build.mjs');
-    expect(job.indexOf('Validate silent-payment native build contract')).toBeLessThan(job.indexOf('./gradlew'));
+    expect(job).toContain(GRADLE_RUN);
+    expect(job.indexOf('Validate silent-payment native build contract')).toBeLessThan(
+      job.indexOf(GRADLE_RUN),
+    );
   });
 });
