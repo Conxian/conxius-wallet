@@ -22,7 +22,12 @@ overrides:
   axios: ">=1.20.0"
   follow-redirects: "1.16.2"
   uuid: "11.1.1"
-  tar: "7.5.21"
+  # tar 7.x cannot be made safe: 7.5.21 carries 16 advisories and 7.5.24 carries 19
+  # (four more apply to >=7.5.22). Every remaining advisory is fixed only in tar 8.
+  # @capacitor/cli declares tar: ^7.5.3 but only calls tar.extract({file,cwd}), which
+  # tar 8 still exports, so the major override is verified compatible. tar is a
+  # devDependency path only (. > @capacitor/cli > tar); pnpm audit --prod is clean.
+  tar: "^8.1.0"
   valibot: "1.4.2"
   brace-expansion: ">=5.0.12"
   fast-uri: "4.2.3"
