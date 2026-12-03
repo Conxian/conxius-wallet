@@ -334,7 +334,7 @@ jobs:
         run: pnpm exec cap sync android
       - name: Run Android release lint
         working-directory: android
-        run: ./gradlew :app:lintRelease --no-daemon
+        run: ../scripts/ci/gradle_with_retry.sh :app:lintRelease --no-daemon
 
   android-unit-tests:
     name: Android Unit Tests
@@ -388,7 +388,7 @@ jobs:
         run: pnpm exec cap sync android
       - name: Run Android unit tests
         working-directory: android
-        run: ./gradlew :app:testDebugUnitTest --no-daemon
+        run: ../scripts/ci/gradle_with_retry.sh :app:testDebugUnitTest --no-daemon
       - name: Run Bitcoin core conformance tests
         working-directory: android
-        run: ./gradlew :core-bitcoin:testDebugUnitTest --no-daemon
+        run: ../scripts/ci/gradle_with_retry.sh :core-bitcoin:testDebugUnitTest --no-daemon
