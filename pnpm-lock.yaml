@@ -215,14 +215,14 @@ importers:
         specifier: ^9.0.0
         version: 9.1.0(@capacitor/core@9.1.0)
       '@capacitor/browser':
-        specifier: ^8.0.5
-        version: 8.0.5(@capacitor/core@9.1.0)
+        specifier: ^9.0.0
+        version: 9.0.2(@capacitor/core@9.1.0)
       '@capacitor/core':
         specifier: ^9.0.0
         version: 9.1.0
       '@capacitor/local-notifications':
-        specifier: ^8.3.1
-        version: 8.3.1(@capacitor/core@9.1.0)
+        specifier: ^9.0.0
+        version: 9.0.0(@capacitor/core@9.1.0)
       '@conxian/market-sdk':
         specifier: ^0.2.4
         version: 0.2.4
@@ -585,10 +585,10 @@ packages:
     peerDependencies:
       '@capacitor/core': ^9.1.0
 
-  '@capacitor/browser@8.0.5':
-    resolution: {integrity: sha512-qqcEjUqs9kG1naF+tsD8rERuZ3wuIfXzvoIJEERHI4RNWwNSUqAHHduaKhkyb+t01VyVPa0ydx0mZ/eOskk2Ug==}
+  '@capacitor/browser@9.0.2':
+    resolution: {integrity: sha512-de2tcCwO1f9ITlTJ1oK8kO4zdyMHuvR39g4gMXC3jTeuazg4ckUnU3k8CgPnGAUsZSrkIA4LYmdIECQggilDvQ==}
     peerDependencies:
-      '@capacitor/core': '>=8.0.0'
+      '@capacitor/core': '>=9.0.0'
 
   '@capacitor/cli@9.0.0':
     resolution: {integrity: sha512-TrhLREreSMRntQeQd2vNJRgj8JkI6oELhjvSYQihA9Otjek76gd+gbG248+xKUBXwb0q6YDm+eRceC+KnFDbIg==}
@@ -598,10 +598,10 @@ packages:
   '@capacitor/core@9.1.0':
     resolution: {integrity: sha512-vX7+XBqmgvg3y2ouMonbKV22lix8+L0kVMKzKL/Hb/UZ+iM9Nsku3UuTc/acin2G2StFMD9Q38qWkFhCfn67cw==}
 
-  '@capacitor/local-notifications@8.3.1':
-    resolution: {integrity: sha512-F7zu/+p/mIR958YP4axOkeI5hBKRaXDyYjbNPrAil2wWfd7OxScPSTvP9t85NpQ0eULVRu0/sntoxOg6ck477A==}
+  '@capacitor/local-notifications@9.0.0':
+    resolution: {integrity: sha512-yWewzHPjC/RK6Uw/plFL94p5mUCS9is3SdEhBXnqBnq7VPyzzTq+IhUR28iFeEWNpQFMuvuN0rQF4WKBuMTeNw==}
     peerDependencies:
-      '@capacitor/core': '>=8.0.0'
+      '@capacitor/core': '>=9.0.0'
 
   '@confio/ics23@0.6.8':
     resolution: {integrity: sha512-wB6uo+3A50m0sW/EWcU64xpV/8wShZ6bMTa7pF8eYsTrSkQA7oLUIJcs/wb8g4y2Oyq701BaGiO6n/ak5WXO1w==}
@@ -5816,7 +5816,7 @@ snapshots:
     dependencies:
       '@capacitor/core': 9.1.0
 
-  '@capacitor/browser@8.0.5(@capacitor/core@9.1.0)':
+  '@capacitor/browser@9.0.2(@capacitor/core@9.1.0)':
     dependencies:
       '@capacitor/core': 9.1.0
 
@@ -5848,7 +5848,7 @@ snapshots:
     dependencies:
       tslib: 2.9.1
 
-  '@capacitor/local-notifications@8.3.1(@capacitor/core@9.1.0)':
+  '@capacitor/local-notifications@9.0.0(@capacitor/core@9.1.0)':
     dependencies:
       '@capacitor/core': 9.1.0
 
