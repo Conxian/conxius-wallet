@@ -62,8 +62,8 @@ const MOCK_RECEIVED_DELEGATIONS: Delegation[] = [
 const GovernancePortal: React.FC = () => {
   const appContext = useContext(AppContext);
   // Governance has no live backend yet. Demo data and simulated voting are only
-  // available in explicit simulation mode; sovereign mode fails closed.
-  const isSimulation = (appContext?.state?.mode ?? 'simulation') === 'simulation';
+  // available in explicit simulation mode; a missing provider or mode fails closed.
+  const isSimulation = (appContext?.state?.mode ?? 'sovereign') === 'simulation';
   const proposals = isSimulation ? MOCK_PROPOSALS : [];
   const [selectedProposal, setSelectedProposal] = useState<Proposal | null>(isSimulation ? MOCK_PROPOSALS[0] : null);
   const [isVoting, setIsVoting] = useState(false);
