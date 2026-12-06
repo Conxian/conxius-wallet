@@ -34,4 +34,12 @@ describe('GovernancePortal simulation boundary', () => {
     expect(screen.getAllByText('Implement BitVM Bridge Logic').length).toBeGreaterThan(0);
     expect(screen.getByText(/Simulation — no live governance backend/i)).toBeInTheDocument();
   });
+
+  it('fails closed when no context provider is present', () => {
+    render(<GovernancePortal />);
+
+    expect(screen.queryByText('Implement BitVM Bridge Logic')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Affirm Measure/i })).not.toBeInTheDocument();
+    expect(screen.getByText(/Live governance is not connected/i)).toBeInTheDocument();
+  });
 });
