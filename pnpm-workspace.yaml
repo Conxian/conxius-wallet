@@ -39,8 +39,10 @@ overrides:
   "zod@^4": "4.6.7"
   http-cache-semantics: "4.3.0"
   pbkdf2: "3.1.7"
-  # GHSA-g3hv-75wg-m249 (minimatch <11.0.1). Scope-free force; latest 10.x (10.2.6) is still vulnerable.
-  minimatch: ">=11.0.1"
+  # GHSA-g3hv-75wg-m249 (minimatch <11.0.1) and GHSA-3924-r96c-gp9w (11.0.6–11.0.9;
+  # shared matcher cache key bypass). 11.0.10 is the first patched release and is
+  # younger than minimumReleaseAge, so it is exempted below.
+  minimatch: ">=11.0.10"
   # GHSA-ghv9-86vm-4v8m (cross-spawn <7.1.0; command injection on Windows .bat) and
   # GHSA-qxr8-q827-836c (glob <14.0.6; `ignore` brace-expansion DoS).
   cross-spawn: "^7.1.0"
@@ -57,6 +59,7 @@ minimumReleaseAgeExclude:
   - "@vitejs/*"
   - "vite"
   - "vitest"
+  - "minimatch"
 
 strictDepBuilds: false
 allowBuilds:
