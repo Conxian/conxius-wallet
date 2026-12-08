@@ -63,7 +63,7 @@
     "is-generator-function": "^1.1.2",
     "light-bolt11-decoder": "^3.2.0",
     "liquidjs-lib": "^6.0.2-liquid.38",
-    "lucide-react": "^1.87.0",
+    "lucide-react": "^1.88.0",
     "node-fetch": "^3.3.2",
     "payjoin-client": "^1.0.1",
     "qrcode": "^1.5.4",
@@ -75,7 +75,7 @@
     "vite-plugin-wasm": "^3.6.0"
   },
   "devDependencies": {
-    "@aptos-labs/ts-sdk": "^7.5.0",
+    "@aptos-labs/ts-sdk": "^8.0.0",
     "@capacitor/cli": "^9.0.0",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.2",
