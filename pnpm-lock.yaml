@@ -212,17 +212,17 @@ importers:
   .:
     dependencies:
       '@capacitor/android':
-        specifier: ^9.0.0
-        version: 9.1.0(@capacitor/core@9.1.0)
+        specifier: ^9.1.1
+        version: 9.1.1(@capacitor/core@9.1.1)
       '@capacitor/browser':
         specifier: ^9.0.0
-        version: 9.0.2(@capacitor/core@9.1.0)
+        version: 9.0.2(@capacitor/core@9.1.1)
       '@capacitor/core':
-        specifier: ^9.0.0
-        version: 9.1.0
+        specifier: ^9.1.1
+        version: 9.1.1
       '@capacitor/local-notifications':
         specifier: ^9.0.0
-        version: 9.0.0(@capacitor/core@9.1.0)
+        version: 9.0.0(@capacitor/core@9.1.1)
       '@conxian/market-sdk':
         specifier: ^0.2.4
         version: 0.2.4
@@ -233,8 +233,8 @@ importers:
         specifier: ^5.3.1
         version: 5.3.1
       '@google/genai':
-        specifier: ^3.7.0
-        version: 3.7.0(bufferutil@4.2.0)(utf-8-validate@6.0.6)
+        specifier: ^3.8.0
+        version: 3.8.0(bufferutil@4.2.0)(utf-8-validate@6.0.6)
       '@noble/curves':
         specifier: ^2.5.0
         version: 2.5.0
@@ -308,8 +308,8 @@ importers:
         specifier: ^6.0.2-liquid.38
         version: 6.0.2-liquid.38
       lucide-react:
-        specifier: ^1.88.0
-        version: 1.88.0(@types/react@19.3.3)(react@19.3.1)
+        specifier: ^1.89.0
+        version: 1.89.0(@types/react@19.3.3)(react@19.3.1)
       node-fetch:
         specifier: ^3.3.2
         version: 3.3.2
@@ -585,8 +585,8 @@ packages:
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
 
-  '@capacitor/android@9.1.0':
-    resolution: {integrity: sha512-aP5oOStCT8VkeZBvKRnQ9Ovv7hRX/1HhV1Any3B/0msJ2e2IEVP2O60wLy5jExCKKHIrovh3HnNhZpOgKFbNrQ==}
+  '@capacitor/android@9.1.1':
+    resolution: {integrity: sha512-q98zm3KK97K9fpHewx4Tw4KW4G09/lS6cyYKepAHMfJ9vhgHDQ2nWJ2AjDxwH34zM4q110YuCvwNkO9Jw9J/OQ==}
     peerDependencies:
       '@capacitor/core': ^9.1.0
 
@@ -600,8 +600,8 @@ packages:
     engines: {node: '>=24.0.0'}
     hasBin: true
 
-  '@capacitor/core@9.1.0':
-    resolution: {integrity: sha512-vX7+XBqmgvg3y2ouMonbKV22lix8+L0kVMKzKL/Hb/UZ+iM9Nsku3UuTc/acin2G2StFMD9Q38qWkFhCfn67cw==}
+  '@capacitor/core@9.1.1':
+    resolution: {integrity: sha512-0gHa12oHr3CPG7MzzPY9psCKDJlcyCNNRE3PEJ7ZaiH+TZs9lZM8kve9p/sJM2YPGLSnOzCNUoCoJH2+JtZqzQ==}
 
   '@capacitor/local-notifications@9.0.0':
     resolution: {integrity: sha512-yWewzHPjC/RK6Uw/plFL94p5mUCS9is3SdEhBXnqBnq7VPyzzTq+IhUR28iFeEWNpQFMuvuN0rQF4WKBuMTeNw==}
@@ -913,8 +913,8 @@ packages:
   '@fontsource/jetbrains-mono@5.3.1':
     resolution: {integrity: sha512-3OfoLKmS/+uhTMWUhJRlrzkw/1L0fFQ76nMa6KEa4XooF2vI1h8kFIf2G7LOt9GMiYnXWHBfFKwDjrpjqy/5bQ==}
 
-  '@google/genai@3.7.0':
-    resolution: {integrity: sha512-WiPge/smwzi7Mzg9q1UrUs5R9nNWkpvLf0eBwcBz3FPHomygGFnJ7A9/BxTNgyvr26Jx/kBpURSMa+nB7DBe/g==}
+  '@google/genai@3.8.0':
+    resolution: {integrity: sha512-W5LDN0KLrC4XFePDBPhPh0VbWlL2NmoIWWgV85N9kUFyQ++WjwA3+lFphbk23y0159Auckn4vbPU1EcWcUUYWg==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
       '@modelcontextprotocol/sdk': ^1.25.2
@@ -4366,8 +4366,8 @@ packages:
     resolution: {integrity: sha512-ERJq3FOzJTxBbFjZ7iDs+NiK4VI9Wz+RdrrAB8dio1oV+YvdPzUEE4QNiT2VD51DkIbCYRUUzCRkssXCHqSnKQ==}
     engines: {node: 14 || >=16.14}
 
-  lucide-react@1.88.0:
-    resolution: {integrity: sha512-kXYtoW6WrOopqyMdqOogyUb1LgTQp2RkXtvq3OyQz2owX895fkxaVwQO/eS63ToBCqrUa/BXyd4XM47dzLVs5Q==}
+  lucide-react@1.89.0:
+    resolution: {integrity: sha512-yBHSg1Axuap6ebaiCNd88ZRE8hEIGyRYiX/4WdXf4bTT5kx/OkDyoILBpB1HaNuA5YvrZXH3A42aeK85mAxV9A==}
     peerDependencies:
       '@types/react': '*'
       react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
@@ -5844,13 +5844,13 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
-  '@capacitor/android@9.1.0(@capacitor/core@9.1.0)':
+  '@capacitor/android@9.1.1(@capacitor/core@9.1.1)':
     dependencies:
-      '@capacitor/core': 9.1.0
+      '@capacitor/core': 9.1.1
 
-  '@capacitor/browser@9.0.2(@capacitor/core@9.1.0)':
+  '@capacitor/browser@9.0.2(@capacitor/core@9.1.1)':
     dependencies:
-      '@capacitor/core': 9.1.0
+      '@capacitor/core': 9.1.1
 
   '@capacitor/cli@9.1.0':
     dependencies:
@@ -5876,13 +5876,13 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@capacitor/core@9.1.0':
+  '@capacitor/core@9.1.1':
     dependencies:
       tslib: 2.9.1
 
-  '@capacitor/local-notifications@9.0.0(@capacitor/core@9.1.0)':
+  '@capacitor/local-notifications@9.0.0(@capacitor/core@9.1.1)':
     dependencies:
-      '@capacitor/core': 9.1.0
+      '@capacitor/core': 9.1.1
 
   '@confio/ics23@0.6.8':
     dependencies:
@@ -6249,7 +6249,7 @@ snapshots:
 
   '@fontsource/jetbrains-mono@5.3.1': {}
 
-  '@google/genai@3.7.0(bufferutil@4.2.0)(utf-8-validate@6.0.6)':
+  '@google/genai@3.8.0(bufferutil@4.2.0)(utf-8-validate@6.0.6)':
     dependencies:
       google-auth-library: 10.9.1
       p-retry: 4.6.2
@@ -10368,7 +10368,7 @@ snapshots:
 
   lru-cache@9.1.2: {}
 
-  lucide-react@1.88.0(@types/react@19.3.3)(react@19.3.1):
+  lucide-react@1.89.0(@types/react@19.3.3)(react@19.3.1):
     dependencies:
       react: 19.3.1
     optionalDependencies:
