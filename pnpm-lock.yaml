@@ -233,8 +233,8 @@ importers:
         specifier: ^5.3.1
         version: 5.3.1
       '@google/genai':
-        specifier: ^3.11.1
-        version: 3.11.1(bufferutil@4.2.0)(utf-8-validate@6.1.0)
+        specifier: ^3.12.0
+        version: 3.12.0(bufferutil@4.2.0)(utf-8-validate@6.1.0)
       '@noble/curves':
         specifier: ^2.5.1
         version: 2.5.1
@@ -906,8 +906,8 @@ packages:
   '@fontsource/jetbrains-mono@5.3.1':
     resolution: {integrity: sha512-3OfoLKmS/+uhTMWUhJRlrzkw/1L0fFQ76nMa6KEa4XooF2vI1h8kFIf2G7LOt9GMiYnXWHBfFKwDjrpjqy/5bQ==}
 
-  '@google/genai@3.11.1':
-    resolution: {integrity: sha512-IhazjUofhgDthSIZ5ngWjjplLOKUnRO4O4yN6znAfyQiVA68EvssL0igPNWeYbkSdY06KbaTdcBfSIvJaiCfjA==}
+  '@google/genai@3.12.0':
+    resolution: {integrity: sha512-q3R6b2ROsL2NBT+JJkYwGdLPgrdozU9JX7qZXBfjwKWX6M6+zLI7P37etxrbR9EIHOo9UR0+kVyrIrPUq/virg==}
     engines: {node: '>=22.0.0'}
     peerDependencies:
       '@modelcontextprotocol/sdk': ^1.25.2
@@ -6234,7 +6234,7 @@ snapshots:
 
   '@fontsource/jetbrains-mono@5.3.1': {}
 
-  '@google/genai@3.11.1(bufferutil@4.2.0)(utf-8-validate@6.1.0)':
+  '@google/genai@3.12.0(bufferutil@4.2.0)(utf-8-validate@6.1.0)':
     dependencies:
       google-auth-library: 10.9.1
       p-retry: 4.6.2
