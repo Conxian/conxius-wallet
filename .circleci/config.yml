@@ -1,46 +1,26 @@
-# CircleCI lane: activates as soon as the project is set up in CircleCI.
+# CircleCI lane.
+#
+# Shared logic lives in the conxian/ci orb, so a toolchain pin or a JUnit change is made
+# once and reaches every repository. Source: platform/ci/orb/conxian-ci.yml in
+# conxius-platform.
+#
+# This repository declares only what genuinely differs here: pnpm, and the vitest runner.
 version: 2.1
-jobs:
-  verify:
-    docker:
-      - image: cimg/node:26.13.1
-    resource_class: medium
-    steps:
-      - checkout
-      - restore_cache:
-          keys:
-            - npm-{{ checksum "pnpm-lock.yaml" }}
-      - run:
-          name: install
-          command: sudo npm install -g pnpm@12.21.0 && pnpm install --frozen-lockfile --ignore-scripts
-      - save_cache:
-          key: npm-{{ checksum "pnpm-lock.yaml" }}
-          paths:
-            - node_modules
-      - run:
-          name: build
-          command: pnpm run build
-  tests:
-    docker:
-      - image: cimg/node:26.13.1
-    parallelism: 2
-    resource_class: medium
-    steps:
-      - checkout
-      - restore_cache:
-          keys:
-            - npm-{{ checksum "pnpm-lock.yaml" }}
-      - run:
-          name: install
-          command: sudo npm install -g pnpm@12.21.0 && pnpm install --frozen-lockfile --ignore-scripts
-      - run:
-          name: install the Smarter Testing CLI
-          command: |
-            curl -fLSs https://circle.ci/cli | sudo bash
-            circleci extension install testsuite
-      - run:
-          name: test (split by timing across nodes, results to the Tests tab)
-          command: circleci testsuite run "tests"
+
+orbs:
+  conxian: conxian/ci@0.1.1
+
 workflows:
   ci:
-    jobs: [verify, tests]
+    jobs:
+      - conxian/node-verify:
+          name: verify
+          package_manager: pnpm
+          lockfile: pnpm-lock.yaml
+          build_cmd: pnpm run build
+      - conxian/node-test:
+          name: tests
+          package_manager: pnpm
+          lockfile: pnpm-lock.yaml
+          runner: vitest
+          requires: [verify]
