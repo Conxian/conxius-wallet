@@ -58,6 +58,20 @@ of the underlying protocol is expected to decentralize progressively after mainn
 - `conxius-enclave-sdk` provides the hardware-attestation and signing primitives the wallet builds on.
 - `conxian-labs-site` is the public product and documentation surface.
 
+## Interop baseline
+
+If you are building a wallet and want to talk to these rails, read
+[docs/operations/INTEROP_BASELINE.md](docs/operations/INTEROP_BASELINE.md) first. It states, per BIP,
+what an external implementation can rely on today and what is only proven against our own artefacts.
+
+The short version: **BIP-174 (PSBT) and BIP-322 are `partial`.** PSBT handling is exercised by our own
+tests but does not consume the published BIP-174 vectors, and message verification in
+`lib-conxian-core` is structural only — it answers "unsupported" rather than "valid" until a script
+verifier exists. Derivation paths for BIP-84 and BIP-86 are correct in shape and untested against
+another wallet's output.
+
+Fork this repository only to see how the layers compose. To build a product, consume the layers.
+
 ## Security and privacy model
 
 - Zero Secret Egress via local privacy filtering before AI or network transmission
