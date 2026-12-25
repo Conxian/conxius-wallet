@@ -2,33 +2,57 @@
 
 ![CI](https://github.com/Conxian/conxius-wallet/actions/workflows/ci.yml/badge.svg) ![Security](https://img.shields.io/badge/Security-CXN%20Guardian-orange)
 
-Conxius is a local-first, non-custodial universal-chain wallet with Bitcoin L1 as its canonical trust/finality root. Read [capability truth](docs/operations/CAPABILITY_TRUTH.md) before interpreting protocol/manager catalogs as live support or production signing qualification.
+Conxius is a local-first, non-custodial universal-chain wallet with Bitcoin L1 as its canonical trust/finality root, published by Conxian Labs as the **Reference Client & Integration Blueprint** for the Conxian stack. Read [capability truth](docs/operations/CAPABILITY_TRUTH.md) before interpreting protocol/manager catalogs as live support or production signing qualification.
 
 ## Purpose
 
-Provide a non-custodial mobile wallet that unifies Bitcoin-native rails, Stacks, and emerging L2 ecosystems behind hardware-isolated signing and privacy-first defaults.
+Show, end to end, how an integrator wires the Conxian stack together: hardware-isolated signing
+(`conxius-enclave-sdk`), ISO 20022 translation and anchor publishing (`conxian-gateway`), and
+state-transition proof verification (`conxian-nexus`). The wallet is the working artefact that
+proves those layers compose. It is the reference implementation of that integration, not the
+commercial product Conxian sells.
 
 ## Status
 
-**Production (v1.9.5; artifact publication pending, see #1144).** This repository is the public wallet and reference client layer for the Conxian ecosystem.
+**Reference client, working software (v1.9.5; artifact publication pending, see #1144).** This
+repository is Conxian Labs' public reference surface: the wallet and integration blueprint external
+builders copy when connecting to Conxian rails. Commercial distribution of a consumer wallet — app
+store presence, end-user support operations, regional marketing — is an ecosystem responsibility,
+not this repository's mandate.
 
 ## Scope
 
-This repository contains wallet application code, signer UX, and reference client flows. It does not own canonical protocol logic, shared-core behavior, or infrastructure responsibilities that belong in lower layers of the stack.
+This repository contains wallet application code, signer UX, and reference client flows. It does not
+own canonical protocol logic, shared-core behavior, or infrastructure responsibilities that belong in
+lower layers of the stack. It is a consumer of those layers, never their owner: when a flow needs new
+protocol behaviour, the change lands in the owning repository and this client consumes it.
 
 ## Governance relation
 
-This repository is maintained by Conxian Labs as a public product surface for the Conxian ecosystem. Governance of the underlying protocol is expected to decentralize progressively after mainnet.
+This repository is maintained by Conxian Labs as a public reference surface for the Conxian
+ecosystem: the code, the integration blueprint, and the evidence that the stack composes. Governance
+of the underlying protocol is expected to decentralize progressively after mainnet.
 
 ## Audience
 
-- end users seeking a sovereignty-first, non-custodial wallet
+- protocol and integration developers building on Conxian rails, who need a working end-to-end
+  example rather than a specification
 - mobile and security engineers working on enclave-backed key management
-- protocol and integration developers connecting wallet flows to Conxian services
+- security reviewers auditing how signing, anchoring and proof verification fit together
+- end users who want a reference build of a sovereignty-first wallet, with the caveat below
+
+## What this repository is not
+
+- It is not Conxian Labs' primary commercial product.
+- It is not a protocol authority: canonical logic lives in `lib-conxian-core`, `conxian-nexus` and
+  `conxian-gateway`.
+- It is not a supported consumer distribution channel. Builds are published as a reference surface;
+  anyone shipping a consumer wallet is expected to fork, brand and support their own.
 
 ## Relationship to the Conxian stack
 
-- `Conxius Wallet` is the public wallet and reference client.
+- `Conxius Wallet` is the reference client and integration blueprint: one flow that demonstrates
+  `conxius-enclave-sdk` signing, `conxian-gateway` anchoring and `conxian-nexus` proof verification.
 - `lib-conxian-core` houses shared protocol primitives that live below the client layer.
 - `conxian-gateway` provides middleware and integration services.
 - `conxius-enclave-sdk` provides the hardware-attestation and signing primitives the wallet builds on.
