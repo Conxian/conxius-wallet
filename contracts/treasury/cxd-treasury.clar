@@ -41,7 +41,7 @@
 ;; ----------------------------------------------------------------------------
 ;; Data Maps
 ;; ----------------------------------------------------------------------------
-;; Track individual CXD positions: user → (collateral-deposited, cxd-minted)
+;; Track individual CXD positions: user -> (collateral-deposited, cxd-minted)
 (define-map cxd-positions
   principal
   { collateral: uint, minted: uint }
@@ -135,7 +135,7 @@
 )
 
 ;; ----------------------------------------------------------------------------
-;; CXD Stability — Minting (CON-1425)
+;; CXD Stability - Minting (CON-1425)
 ;; ----------------------------------------------------------------------------
 
 ;; @desc Mint CXD against deposited collateral.
@@ -182,7 +182,7 @@
 )
 
 ;; ----------------------------------------------------------------------------
-;; CXD Stability — Redemption (CON-1425)
+;; CXD Stability - Redemption (CON-1425)
 ;; ----------------------------------------------------------------------------
 
 ;; @desc Redeem CXD for underlying collateral.

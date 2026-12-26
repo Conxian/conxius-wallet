@@ -10,7 +10,7 @@ Provide a non-custodial mobile wallet that unifies Bitcoin-native rails, Stacks,
 
 ## Status
 
-**Production (v1.9.5; artifact publication pending, see #1144).** This repository is the public wallet and reference client layer for the Conxian ecosystem.
+**Active development (v1.9.5); production authorization and artifact publication are pending ([#1144](https://github.com/Conxian/conxius-wallet/issues/1144)).** This repository is the public wallet and reference client layer for the Conxian ecosystem.
 
 ## Scope
 

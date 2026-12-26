@@ -109,7 +109,7 @@ implementing new security-sensitive code paths.
 
 ## Protocol Coverage — SDK → Wallet Alignment
 
-The Conxius Enclave SDK (`conxius-enclave-sdk` v2.1.0) defines the canonical **42-chain AssetRegistry** and **43 protocol modules** (25 blockchain + 18 infrastructure). The wallet must provide user-facing protocol support for every chain where Conxian users hold or transact assets.
+The Conxius Enclave SDK (`conxius-enclave-sdk` v2.2.1) defines the canonical **42-chain AssetRegistry** and **43 protocol modules** (25 blockchain + 18 infrastructure). The wallet must provide user-facing protocol support for every chain where Conxian users hold or transact assets.
 
 > **Evidence boundary (2026-11-12, conxius-wallet#727):** a manager existing in the
 > tree is **not** proof of a qualified, production-ready operation. The status
