@@ -36,7 +36,7 @@
     "@capacitor/core": "^9.2.0",
     "@capacitor/local-notifications": "^9.0.1",
     "@conxian/market-sdk": "^0.2.4",
-    "@fontsource/inter": "^5.3.2",
+    "@fontsource/inter": "^6.0.0",
     "@fontsource/jetbrains-mono": "^5.3.1",
     "@google/genai": "^3.12.0",
     "@noble/curves": "^2.5.2",
