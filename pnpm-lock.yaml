@@ -212,17 +212,17 @@ importers:
   .:
     dependencies:
       '@capacitor/android':
-        specifier: ^9.2.0
-        version: 9.2.0(@capacitor/core@9.2.0)
+        specifier: ^9.2.1
+        version: 9.2.1(@capacitor/core@9.2.1)
       '@capacitor/browser':
         specifier: ^9.0.3
-        version: 9.0.3(@capacitor/core@9.2.0)
+        version: 9.0.3(@capacitor/core@9.2.1)
       '@capacitor/core':
-        specifier: ^9.2.0
-        version: 9.2.0
+        specifier: ^9.2.1
+        version: 9.2.1
       '@capacitor/local-notifications':
         specifier: ^9.0.1
-        version: 9.0.1(@capacitor/core@9.2.0)
+        version: 9.0.1(@capacitor/core@9.2.1)
       '@conxian/market-sdk':
         specifier: ^0.2.4
         version: 0.2.4
@@ -260,14 +260,14 @@ importers:
         specifier: ^0.12.0
         version: 0.12.0(ws@8.23.2(bufferutil@4.2.0)(utf-8-validate@6.1.0))
       '@wormhole-foundation/sdk':
-        specifier: ^6.2.0
-        version: 6.2.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(google-protobuf@3.21.4)(got@11.8.6)(utf-8-validate@6.1.0)(zod@4.6.7)
+        specifier: ^6.3.0
+        version: 6.3.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(google-protobuf@3.21.4)(got@11.8.6)(utf-8-validate@6.1.0)(zod@4.6.7)
       '@wormhole-foundation/sdk-evm':
-        specifier: ^6.2.0
-        version: 6.2.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
+        specifier: ^6.3.0
+        version: 6.3.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
       '@wormhole-foundation/sdk-solana':
-        specifier: ^6.2.0
-        version: 6.2.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
+        specifier: ^6.3.0
+        version: 6.3.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
       '@zxing/browser':
         specifier: ^0.2.1
         version: 0.2.1(@zxing/library@0.23.0)
@@ -308,8 +308,8 @@ importers:
         specifier: ^6.0.2-liquid.38
         version: 6.0.2-liquid.38
       lucide-react:
-        specifier: ^1.95.0
-        version: 1.95.0(@types/react@19.3.4)(react@19.3.1)
+        specifier: ^1.96.0
+        version: 1.96.0(@types/react@19.3.4)(react@19.3.1)
       node-fetch:
         specifier: ^3.3.2
         version: 3.3.2
@@ -578,8 +578,8 @@ packages:
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
 
-  '@capacitor/android@9.2.0':
-    resolution: {integrity: sha512-vhBUIK8FPp2fMJdCUMoaEKw6Rc775360Jvyn8rUaY8HlB+sEdToPu1WHThWjivF4Xne7MkQigsMoQU+cZD+53w==}
+  '@capacitor/android@9.2.1':
+    resolution: {integrity: sha512-6U/jg0N04i8FUIYlUOOp6020K4jQm5d57Vv+cq45bdNlMtQ9EbtXBJ2Jt3N+FKMnujU85z1zvo5OReLCApoXmQ==}
     peerDependencies:
       '@capacitor/core': ^9.2.0
 
@@ -593,8 +593,8 @@ packages:
     engines: {node: '>=24.0.0'}
     hasBin: true
 
-  '@capacitor/core@9.2.0':
-    resolution: {integrity: sha512-9vQsUqeDrHHhfZPcqbgcg2X/0QEy3rzIlt6UxL2ozgSnET3ELJBDxJedMl9bHyfeCrOnEmdYBLDyuGPgEVUiWA==}
+  '@capacitor/core@9.2.1':
+    resolution: {integrity: sha512-yckk7ImcP0zO3Ic9bK1SMx32YN8l86Hkfd69a5jBYtwPjfjjsEWrk37vukJLw/15jrUyKkbSvEZ5IHxbXPO8+w==}
 
   '@capacitor/local-notifications@9.0.1':
     resolution: {integrity: sha512-21n+SrtB7Oh19QYFgmQg3fIYhBlCqYyav2HnCNxqdpovIv4JYxAeEQK+OrXOXLLbcXuo8g2bFeZvxsAqFaY+5A==}
@@ -2638,59 +2638,62 @@ packages:
     resolution: {integrity: sha512-6Wr7aPB4tZmdp27hJzee2fy0Tfxoo+KpPkkccCSTfto7W7KqdotNZotZGKi55wHjYBNfkCOjRn2L4XLfOUIonA==}
     engines: {node: '>=18.0.0'}
 
-  '@wormhole-foundation/sdk-algorand-core@6.2.0':
-    resolution: {integrity: sha512-IHtqoyvDf7AoNBeznOx7FI9U3VfXIVoTtLfaTUD/ta4q8bkcYv2df5seaHn3g0yF1UZS9q/7BD+JjCAIfg0wfw==}
+  '@wormhole-foundation/sdk-algorand-core@6.3.0':
+    resolution: {integrity: sha512-pW0bbhKuxCCZ7OxP0Y1+N4AO9p9rwi6HMje2RopsW0Ckbs0wDHzkZJNtZsfGk853yPXuFN+ZClS27YdOwtaMbw==}
     engines: {node: '>=20.19'}
 
-  '@wormhole-foundation/sdk-algorand-tokenbridge@6.2.0':
-    resolution: {integrity: sha512-QGZDDd8yUyIpYWLvDWLhTeA6BLdZa4gOC4T5Kx5XlDpQsEeDP1ppXVySiH9gfyxXzmJgyKOURWpGcjCyVyHq6Q==}
+  '@wormhole-foundation/sdk-algorand-tokenbridge@6.3.0':
+    resolution: {integrity: sha512-3IIEtapseGa6GPlReifDX/Qv9qhFgWHLfUCeMNiPRUc1GBWBNpOwVCK3pj9rx6G2o466wh038MJ0W1nlfYNIoQ==}
     engines: {node: '>=20.19'}
 
-  '@wormhole-foundation/sdk-algorand@6.2.0':
-    resolution: {integrity: sha512-XiTT/r44ZWuBq+FmpXBu1g5Dw8zLmE8brGWFDWAk8l5byNuX3uMhC3YLSX7pSshtWbpFHeQsj211tlqCZhkHNA==}
+  '@wormhole-foundation/sdk-algorand@6.3.0':
+    resolution: {integrity: sha512-F2tBTCpuaOeAsrhcLFVZSUv7mZ4E3FYObDJRuYzZOHGYby7X8CxAoh93ifn5CMomP7HfT7qMh+azd5h1WYk3Rg==}
     engines: {node: '>=20.19'}
 
-  '@wormhole-foundation/sdk-aptos-cctp@6.2.0':
-    resolution: {integrity: sha512-4zCeTz505K570t7RoLpvvEcTfnfIki3YuqD4j0smAAMdT44yH0szFYvxQ5D7Q0X4kY+0NDzJpJgVa/Ks0XLpRw==}
+  '@wormhole-foundation/sdk-aptos-cctp@6.3.0':
+    resolution: {integrity: sha512-qNLcugsOZDW1bdWwHft5UL95Tiiqe8fi3dZTQeewF3drr3AE0sziLcBjqCag02JR2y452MndquHXssSErphaRw==}
     engines: {node: '>=20.19'}
 
-  '@wormhole-foundation/sdk-aptos-core@6.2.0':
-    resolution: {integrity: sha512-81qN6l3jVjw6zxH37ukCSOlsZ7WaKXGuaMW7YBLma42WzzsE7r+IOhV4dZgK4QvYbzDfZHsMD+3RS42Vw1Q4Ww==}
+  '@wormhole-foundation/sdk-aptos-core@6.3.0':
+    resolution: {integrity: sha512-1mTZ+a6wxIwOKa4ODmWOCOtp5agalRoJDi55t2swQ1P7kkOtx2QHELNUIwzf1yJMU4l/t0hrHzbd7ZKxLTNrIw==}
     engines: {node: '>=20.19'}
 
-  '@wormhole-foundation/sdk-aptos-tokenbridge@6.2.0':
-    resolution: {integrity: sha512-MTc3NMif9e9NV4Z5jBBL69yC8Go61NfDvj41KXCreBxsIwaaSX/HNJw012neArBoKqFfgG+XeD8kiGhz2F/Vew==}
+  '@wormhole-foundation/sdk-aptos-tokenbridge@6.3.0':
+    resolution: {integrity: sha512-u16/LHWC6+u2q+7g6ZL9BvgXDddkdINI6AX4fHdGQpNnfqXRXTJ5SVUfF6KwY9rXXrNX3QxYLbvY1+PW/vobew==}
     engines: {node: '>=20.19'}
 
-  '@wormhole-foundation/sdk-aptos@6.2.0':
-    resolution: {integrity: sha512-gWqziaHZ35s6XgLF/N/M6YmWXoICjfCwaena9fcYHnBALrAkYHIwTW/nZie5W0Rn/a78Q2tbbGxsNKAs9nhHHg==}
+  '@wormhole-foundation/sdk-aptos@6.3.0':
+    resolution: {integrity: sha512-3wcWBT4MGGK4OMEjRKsNyWyLcTgAYfS2RtBBCHxpGatcfzXr8rNPPCVpopQjHiQo4lk+pOs4JrC2o5khgvTXAg==}
     engines: {node: '>=20.19'}
 
   '@wormhole-foundation/sdk-base@6.2.0':
     resolution: {integrity: sha512-QLtMaEsTJI1Wc5fjiztMsVDM3ClgUxBS51xT1TjjGxYbyV7YJ+9wVBM1ewSt6Xbf3n33QTUd2M5qQRRaYUMZDw==}
 
-  '@wormhole-foundation/sdk-btc@6.2.0':
-    resolution: {integrity: sha512-te2dpZiD3rKYl6pbkcgMdvO8dulrpY1Ut2r0RKWrq1MPkKzcKbdGdBUvRvq3CWsUHnWLuzgh/+loL5xtNVTryw==}
+  '@wormhole-foundation/sdk-base@6.3.0':
+    resolution: {integrity: sha512-sguvpVFRWoTqJeI6uEbr02+6vgHWIbkS/Icxnfy3aadfThG50cefCFE3XuJOMtcWfriLjiGS7JYX5r/ZijhlTA==}
+
+  '@wormhole-foundation/sdk-btc@6.3.0':
+    resolution: {integrity: sha512-2u1oQJ3BY+hIzYMUGy7WxU8Ig+GVQkZFukNMWwtlCMrfQzYLHfmyD678Cb/semfgPgSJGVBaKASdO1oowYy8oQ==}
     engines: {node: '>=20.19'}
 
-  '@wormhole-foundation/sdk-connect@6.2.0':
-    resolution: {integrity: sha512-AjCIpnLctWk1AxqTB+tKvVtis36K0BYrdD1ewD+gHiVbAZaNFkQypsEF+/CAl6AUJo0RiBuxDAbfVlLSLdMWoQ==}
+  '@wormhole-foundation/sdk-connect@6.3.0':
+    resolution: {integrity: sha512-bEqspvNVLDlWk1yYADvf6fUk3T7L//Z1S8QerMO3BKEslX6xS2qrA/R9IJSUzct7AWU6pWUsXI5pb9zO2JgDww==}
     engines: {node: '>=20.19'}
 
-  '@wormhole-foundation/sdk-cosmwasm-core@6.2.0':
-    resolution: {integrity: sha512-lwCl89D2M3rw4Mc3R6UFH/ImNPxtyOrML3cND/dvwvkU09WCiqeBpunwd0ElAZq/b48KvzzZpdmLOJkROuE2JQ==}
+  '@wormhole-foundation/sdk-cosmwasm-core@6.3.0':
+    resolution: {integrity: sha512-mMyl8U7FCUBnRIV/D891FaZAd2khDz10uQO+VsO8u36tWqTm54CY8CAQ9oaHv111Lqq5DvA6rwDhRJkwVG/8pg==}
     engines: {node: '>=20.19'}
 
-  '@wormhole-foundation/sdk-cosmwasm-ibc@6.2.0':
-    resolution: {integrity: sha512-nHFZ/kL/VUIoe69kJ/4/xBqfTmR+c4u6zasMYPhFuD9bu9cmPiseoyH5eqbLc52rfUMoCLwVqN9bWDOWApJiOA==}
+  '@wormhole-foundation/sdk-cosmwasm-ibc@6.3.0':
+    resolution: {integrity: sha512-ZtQOVuGMcWl7C0xHOBGH+B7p0KYu39ra6NpaHTuzY6TptSWw7u3nitRJUVK7TKm5bpp+IoaTHCRiNpBzUYCdpg==}
     engines: {node: '>=20.19'}
 
-  '@wormhole-foundation/sdk-cosmwasm-tokenbridge@6.2.0':
-    resolution: {integrity: sha512-ZtcVt/Oc+cG7cvngQLo0Z8K4i7mUFvvQoE4QD+vo8BjrnagPOf/uGA8MWOrUC6KMXToGVuNRywEN/X9enXiM2g==}
+  '@wormhole-foundation/sdk-cosmwasm-tokenbridge@6.3.0':
+    resolution: {integrity: sha512-QYWTJxh/SFKbf4u/BwY0uIbQG6EV7aeY3v+g3x4YOVjVAR60bri87MUGSdM4FeByltPhBqsrVpWZwIH7nCI9lg==}
     engines: {node: '>=20.19'}
 
-  '@wormhole-foundation/sdk-cosmwasm@6.2.0':
-    resolution: {integrity: sha512-c1H2JLCJ1gaEPRd95xvC4tkHDABlqDSyKK92OhrlhgXl1vQiFQ7L+GLP78OyyFW2kjYVQU87UrF/PZGgezFdnw==}
+  '@wormhole-foundation/sdk-cosmwasm@6.3.0':
+    resolution: {integrity: sha512-GH1MwDh5SFN9GeXWZ/ueEqNShy9VONAoWjVms0ODDJjMBBxzOU2Yc5Bp34d60K38XPfHx7JsDVhJeeUek2JwsQ==}
     engines: {node: '>=20.19'}
 
   '@wormhole-foundation/sdk-definitions-ntt@8.1.0':
@@ -2702,80 +2705,83 @@ packages:
   '@wormhole-foundation/sdk-definitions@6.2.0':
     resolution: {integrity: sha512-E1+wwP357/3J5j7mh69MZtSYI8oYjzaP0I50knCIge5eOr7lhvEWZVOBd76smYxQXkh2E11atIM2dSreVVeq7A==}
 
-  '@wormhole-foundation/sdk-evm-cctp@6.2.0':
-    resolution: {integrity: sha512-opClD7GUwu2vnPFWaquSVwBMexFL+8Oa1vB76OhLrWHD70HvhjR2KXO8DFlVpmT3WK/ce8wt6/ngLGrZ5GUZcQ==}
+  '@wormhole-foundation/sdk-definitions@6.3.0':
+    resolution: {integrity: sha512-R+Cj9811hTV2/F3q0z9PwumTKzcWuQAyPst4oygwSgkPpQFaPlpCN667Y+/UhnprOLXxZdEqzczNaSQQutfl1w==}
+
+  '@wormhole-foundation/sdk-evm-cctp@6.3.0':
+    resolution: {integrity: sha512-BmmAbJa1q5theHcOBA/XHpzsGpBJ+LsfRwOHphP7iRnQCXJj/s1aNp77v9ZL7EEnP+bHHrRaZKPQkDQ/buMMaQ==}
     engines: {node: '>=20.19'}
 
-  '@wormhole-foundation/sdk-evm-core@6.2.0':
-    resolution: {integrity: sha512-EGIN+vmP3YNhuopRwUaDiNKBdBWTZc21ovlV4J9CDp0vbm+V76D3l2PmjTBXuY4wbOyfkP/QJi/bob4ffbtK8g==}
+  '@wormhole-foundation/sdk-evm-core@6.3.0':
+    resolution: {integrity: sha512-fNWU3XfWbLyzOA81jzsLDcc+lXJRHqArYjO0mcZlGSpCstiXQjFalD6EWF3ax1ztiExYqG2qlUyzSWCNsUiJRw==}
     engines: {node: '>=20.19'}
 
-  '@wormhole-foundation/sdk-evm-portico@6.2.0':
-    resolution: {integrity: sha512-cuOJmV/vzZU5vH0Y5RCmVxHex64V4R26Jtm6rVCGmNchZF39mgjv2n1rObxy2B18rHEEuJSp+iGIWux/PYTuOg==}
+  '@wormhole-foundation/sdk-evm-portico@6.3.0':
+    resolution: {integrity: sha512-6CS1bMGFiNMbAAsoa+s7V+ESaP+Gt7XppP9/vg8JdbI5TPoUOebso7qUd/SCLHdi6jWiV6fOIBXBlwEw2BxcIw==}
     engines: {node: '>=20.19'}
 
-  '@wormhole-foundation/sdk-evm-tbtc@6.2.0':
-    resolution: {integrity: sha512-bnqZ39dIJvruAVfMHTt3yhQytpP38YUWPfnKhydpt9mBpIi4eRB7kBvJL7v1e21KxaJPqPu4CgVnvikILsZPoA==}
+  '@wormhole-foundation/sdk-evm-tbtc@6.3.0':
+    resolution: {integrity: sha512-slFKKeP0ASCGFJO66lH0bbjhUR3EyiGhwDOcKuoIusyj8Jn3DFhwGL6tcKHNrvCRKtPVvTutihX0Lj3jznerCQ==}
     engines: {node: '>=20.19'}
 
-  '@wormhole-foundation/sdk-evm-tokenbridge@6.2.0':
-    resolution: {integrity: sha512-L2TrmW2fTwuSOU/w7b/T/cb9ABjs43YGf+LpWHKcAzM5JyzLrUiIXaPjrgG5xqWchiJcr+w4VyV5RGgmSYibrw==}
+  '@wormhole-foundation/sdk-evm-tokenbridge@6.3.0':
+    resolution: {integrity: sha512-f+0xYq380alLoJLUN1R2aOfQB9rzHZI/oT+H6WassOJ0fbVxb/rmhEbhu7bII9cCLQiR7dNUse003eZphmmBDg==}
     engines: {node: '>=20.19'}
 
-  '@wormhole-foundation/sdk-evm@6.2.0':
-    resolution: {integrity: sha512-n2lRR2SAme0givW5GeQ1Caz6a/hXKCi7PpJVeLvSww46H8fu649RFofA7ElU3YOQbo2BCn9+MG/c5D9nvXLBiQ==}
+  '@wormhole-foundation/sdk-evm@6.3.0':
+    resolution: {integrity: sha512-5k8ogZU13G5Khd5B14nKQUUKfwde3uf8xbXABn/BtRDSNxxDsgMH6rwHMemAjuqWmS0MPM0KqWSond+XnOALwg==}
     engines: {node: '>=20.19'}
 
-  '@wormhole-foundation/sdk-solana-cctp@6.2.0':
-    resolution: {integrity: sha512-pkNaw7TVrQeOayr9szWSRLJx0whWE+wv0igkBiU9QMkouridBYHshV+oqfEHnk1FxvDP358aal0NeE8nYnb5oQ==}
+  '@wormhole-foundation/sdk-solana-cctp@6.3.0':
+    resolution: {integrity: sha512-RoZKpF2fVFfLUtiiC2Tk7ydNwpt/5DJ19TKdZV0jUuWV0wJsEz6xg6rIK422p6MrSg0TI4btXdCuVxw0iiTxgg==}
     engines: {node: '>=20.19'}
 
-  '@wormhole-foundation/sdk-solana-core@6.2.0':
-    resolution: {integrity: sha512-y883WxZt3Tunal/Qv7QsIt08yVAvtM4mrLsOvPoYV6PLD+eHf9bZvxyouZvQD72YKcOBBZOYO7yTzWvudO8TTQ==}
+  '@wormhole-foundation/sdk-solana-core@6.3.0':
+    resolution: {integrity: sha512-udByPsdpwCJrWC1/V5dDEd5sll+gsg69idi22zhnRl2blB5r0cLRsWZWqn8aFlJFH+q7xUClJXUaYiesfS16Xw==}
     engines: {node: '>=20.19'}
 
-  '@wormhole-foundation/sdk-solana-tbtc@6.2.0':
-    resolution: {integrity: sha512-gJZuYfscpxIVQGdZUEGsR1ALkyfSfS5iOoVmlqVUVCDG9zewHDvx5pGt8eMovdga1RKAzC9oySbzBYBtQX+1LA==}
+  '@wormhole-foundation/sdk-solana-tbtc@6.3.0':
+    resolution: {integrity: sha512-4nqno76iT1bwmgiqqKpWzM5UjTji6pIyfVx47xRvKN/xOk7Saqf3WoDLJg2hY52nmxRU5Z80QdXwDoGiIVM7vg==}
     engines: {node: '>=20.19'}
 
-  '@wormhole-foundation/sdk-solana-tokenbridge@6.2.0':
-    resolution: {integrity: sha512-hpFC3cd7kK94a3pJ5u+yHA1RAETfokefE2/W88sppDzh5pOqJtKmEdI/cXQ7COrYLucAPvW1rO2XMDqMgMSK9A==}
+  '@wormhole-foundation/sdk-solana-tokenbridge@6.3.0':
+    resolution: {integrity: sha512-oiKL7iBO+N261goOSdhyEl65VytlXuoohdSq4LRCg7yjQEyy0i/xrtQl/k3AZghWF+G6XiR6m61aNPNGiem60w==}
     engines: {node: '>=20.19'}
 
-  '@wormhole-foundation/sdk-solana@6.2.0':
-    resolution: {integrity: sha512-mtGinxxVOHZ8DIwy1O9caTVZ37ODAZMuItKiGwzBtOWy7KcAYzUuCbaXmHdWvYNws1t7/A0cys7cuFMCZYBo8w==}
+  '@wormhole-foundation/sdk-solana@6.3.0':
+    resolution: {integrity: sha512-yEwunQV3cOK0rOd1T2TmSOWzfqp6e+xqoLkHJzWdv0HSS+Y4avAMF37U1rXEa/9jsviuiZYqHWzL30znfkff2w==}
     engines: {node: '>=20.19'}
 
-  '@wormhole-foundation/sdk-stacks-core@6.2.0':
-    resolution: {integrity: sha512-wmNw9hPVPdP4pTKJ9xRhBb2rpc5sP9Pyf3K63csUkWccR9Qb6dfJLihZdDpBS0FFuoLwPMQCGbzsqz0a/Thy2g==}
+  '@wormhole-foundation/sdk-stacks-core@6.3.0':
+    resolution: {integrity: sha512-tugsZWeP9oDvS8rpLq+pExX517dZ9xic7VTU44JXV9j9Ah0IVfrcjqiRvmavplFZavpjTll4+RcKHw59TPhtWg==}
     engines: {node: '>=20.19'}
 
-  '@wormhole-foundation/sdk-stacks@6.2.0':
-    resolution: {integrity: sha512-qcnLLuD757Sm1QL//ZLa/aV2l0uU1z5Qlht5wfv87T5/gMI1ax3Fdk4CL9b507Fls+F+fWUprCk8lQ5LVEFcNw==}
+  '@wormhole-foundation/sdk-stacks@6.3.0':
+    resolution: {integrity: sha512-2oS2faU03dirgvZvRFaQfwwOseuWo6RiIyiDv8skFXMaCnIHQPQDwLD41OAuR8+YSAVzjRw/+v3U9YSk7SxHxQ==}
     engines: {node: '>=20.19'}
 
-  '@wormhole-foundation/sdk-sui-cctp@6.2.0':
-    resolution: {integrity: sha512-ccfK5flbtmmtDtKzGjXAw1mCPkyI+8lzUuOcKjMpocRS7ydLMO3ae0bcUxE9JnLKb84OjSd/wfOMfxWC51DBvA==}
+  '@wormhole-foundation/sdk-sui-cctp@6.3.0':
+    resolution: {integrity: sha512-85Wllthe/a2AmkuIp8Ii7Kjq0Xxin9uGM1GtE9CVyD1rCe/wdpIfIONCZkZpcD4hB2hgdFafd8CrchZZzHDu8g==}
     engines: {node: '>=20.19'}
 
-  '@wormhole-foundation/sdk-sui-core@6.2.0':
-    resolution: {integrity: sha512-aISOtSte2vadwv2WyjgGekOmvZFo7cM44z9NTDYBZnTyzuz+slarlEOvrO+tk5Su1UdrjWO4ElB5bOWNVmlrFg==}
+  '@wormhole-foundation/sdk-sui-core@6.3.0':
+    resolution: {integrity: sha512-mO5gid0toyokvr0U1GSAw/M+vrx6txZOoOEOkViGGWaljjhBejWBhsRgVrgpFRA60oJkEbuij/nKcBL7KnTpPw==}
     engines: {node: '>=20.19'}
 
-  '@wormhole-foundation/sdk-sui-tokenbridge@6.2.0':
-    resolution: {integrity: sha512-R3sYdhVTukrZzTa+3R1gLHmV4HfI8hSfOiHusgtJUAinVwwUGl43YhCjOKL5h1VL5/G8SF00h+HQ9jOg3J2uFA==}
+  '@wormhole-foundation/sdk-sui-tokenbridge@6.3.0':
+    resolution: {integrity: sha512-7Sbi2Epd7lCH5fj0BVQUmS6Y3rTy1BhcIsUbEvvOLlpyVi4bujIPj0D4mAhGB+58kgzSjtGWpNpiQuKnIrhiVA==}
     engines: {node: '>=20.19'}
 
-  '@wormhole-foundation/sdk-sui@6.2.0':
-    resolution: {integrity: sha512-inHCpuOyRENQ+GMiOjfLTW1Vnal3i2MO7TnepOnPsTAu5Q4UKQ42kFFEsU8Sa/SkeVyD16TmaYC/UxDuBIxK5A==}
+  '@wormhole-foundation/sdk-sui@6.3.0':
+    resolution: {integrity: sha512-sHEK6GA2ghXEenRY3X1P+9Ky8GR9YgIt9T4VP6oH0JVHVh8KxFKJ9RgJK0HnPYvjZ9I1szB0lsvhj65bRxRjVA==}
     engines: {node: '>=20.19'}
 
-  '@wormhole-foundation/sdk-xrpl@6.2.0':
-    resolution: {integrity: sha512-NIBa/d5srnRqsXvBAETpOZWYoNVIe/v7QTvjNKs1Z80L+5SZbgNKEfczZSR9Vk21nUfWdfwDeCE2JCDILwpuBw==}
+  '@wormhole-foundation/sdk-xrpl@6.3.0':
+    resolution: {integrity: sha512-yoq0Hs/cIb4lTgYKwzEpLhHqDyPVzoeZs/fDYEKFItisljHlA6WNdR1KLWKVKQGoxGRuQ9QuVC+GPFUF7VLRMA==}
     engines: {node: '>=20.19'}
 
-  '@wormhole-foundation/sdk@6.2.0':
-    resolution: {integrity: sha512-NVkJ8HryFyMSCwyRVnQuhk8L2VNE0OYOpEq2Ual9SblsFy36DQR9ec0thLDpNH7urXi1kDvutZzHqO3q2RTpKA==}
+  '@wormhole-foundation/sdk@6.3.0':
+    resolution: {integrity: sha512-zpPh9QsoVec3zDkDNO/mIXyaPD8DVi3yln43FXB7hA57+mG8enNApVBh5PbOlWpbIEb/bIn++5Rd/mCDEWtnYw==}
     engines: {node: '>=20.19'}
 
   '@xmldom/xmldom@0.9.12':
@@ -4360,8 +4366,8 @@ packages:
     resolution: {integrity: sha512-ERJq3FOzJTxBbFjZ7iDs+NiK4VI9Wz+RdrrAB8dio1oV+YvdPzUEE4QNiT2VD51DkIbCYRUUzCRkssXCHqSnKQ==}
     engines: {node: 14 || >=16.14}
 
-  lucide-react@1.95.0:
-    resolution: {integrity: sha512-fPg1dm4dSJH0dxfjPSm08KfAXWxOm4p/uUJABiN4usg3fYueVD7pMkp7ndtHigv84aKGSTQFnpdN41f8cP0Bfg==}
+  lucide-react@1.96.0:
+    resolution: {integrity: sha512-ctA7nWIg+xWPGZZDZbvoQuwelmaE0jFLu4NDujKRCLvIH49gV7K/IC0ed+B45YeKo3Gxkd7cEnbups/9k07hhw==}
     peerDependencies:
       '@types/react': '*'
       react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
@@ -5828,13 +5834,13 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
-  '@capacitor/android@9.2.0(@capacitor/core@9.2.0)':
+  '@capacitor/android@9.2.1(@capacitor/core@9.2.1)':
     dependencies:
-      '@capacitor/core': 9.2.0
+      '@capacitor/core': 9.2.1
 
-  '@capacitor/browser@9.0.3(@capacitor/core@9.2.0)':
+  '@capacitor/browser@9.0.3(@capacitor/core@9.2.1)':
     dependencies:
-      '@capacitor/core': 9.2.0
+      '@capacitor/core': 9.2.1
 
   '@capacitor/cli@9.2.0':
     dependencies:
@@ -5860,13 +5866,13 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@capacitor/core@9.2.0':
+  '@capacitor/core@9.2.1':
     dependencies:
       tslib: 2.9.1
 
-  '@capacitor/local-notifications@9.0.1(@capacitor/core@9.2.0)':
+  '@capacitor/local-notifications@9.0.1(@capacitor/core@9.2.1)':
     dependencies:
-      '@capacitor/core': 9.2.0
+      '@capacitor/core': 9.2.1
 
   '@confio/ics23@0.6.8':
     dependencies:
@@ -8109,63 +8115,63 @@ snapshots:
       - supports-color
       - ws
 
-  '@wormhole-foundation/sdk-algorand-core@6.2.0(debug@4.4.3)':
+  '@wormhole-foundation/sdk-algorand-core@6.3.0(debug@4.4.3)':
     dependencies:
-      '@wormhole-foundation/sdk-algorand': 6.2.0(debug@4.4.3)
-      '@wormhole-foundation/sdk-connect': 6.2.0(debug@4.4.3)
+      '@wormhole-foundation/sdk-algorand': 6.3.0(debug@4.4.3)
+      '@wormhole-foundation/sdk-connect': 6.3.0(debug@4.4.3)
     transitivePeerDependencies:
       - debug
       - supports-color
 
-  '@wormhole-foundation/sdk-algorand-tokenbridge@6.2.0(debug@4.4.3)':
+  '@wormhole-foundation/sdk-algorand-tokenbridge@6.3.0(debug@4.4.3)':
     dependencies:
-      '@wormhole-foundation/sdk-algorand': 6.2.0(debug@4.4.3)
-      '@wormhole-foundation/sdk-algorand-core': 6.2.0(debug@4.4.3)
-      '@wormhole-foundation/sdk-connect': 6.2.0(debug@4.4.3)
+      '@wormhole-foundation/sdk-algorand': 6.3.0(debug@4.4.3)
+      '@wormhole-foundation/sdk-algorand-core': 6.3.0(debug@4.4.3)
+      '@wormhole-foundation/sdk-connect': 6.3.0(debug@4.4.3)
     transitivePeerDependencies:
       - debug
       - supports-color
 
-  '@wormhole-foundation/sdk-algorand@6.2.0(debug@4.4.3)':
+  '@wormhole-foundation/sdk-algorand@6.3.0(debug@4.4.3)':
     dependencies:
-      '@wormhole-foundation/sdk-connect': 6.2.0(debug@4.4.3)
+      '@wormhole-foundation/sdk-connect': 6.3.0(debug@4.4.3)
       algosdk: 2.7.0
     transitivePeerDependencies:
       - debug
       - supports-color
 
-  '@wormhole-foundation/sdk-aptos-cctp@6.2.0(debug@4.4.3)(got@11.8.6)':
+  '@wormhole-foundation/sdk-aptos-cctp@6.3.0(debug@4.4.3)(got@11.8.6)':
     dependencies:
       '@aptos-labs/ts-sdk': 2.0.1(got@11.8.6)
-      '@wormhole-foundation/sdk-aptos': 6.2.0(debug@4.4.3)(got@11.8.6)
-      '@wormhole-foundation/sdk-connect': 6.2.0(debug@4.4.3)
+      '@wormhole-foundation/sdk-aptos': 6.3.0(debug@4.4.3)(got@11.8.6)
+      '@wormhole-foundation/sdk-connect': 6.3.0(debug@4.4.3)
     transitivePeerDependencies:
       - debug
       - got
       - supports-color
 
-  '@wormhole-foundation/sdk-aptos-core@6.2.0(debug@4.4.3)(got@11.8.6)':
+  '@wormhole-foundation/sdk-aptos-core@6.3.0(debug@4.4.3)(got@11.8.6)':
     dependencies:
-      '@wormhole-foundation/sdk-aptos': 6.2.0(debug@4.4.3)(got@11.8.6)
-      '@wormhole-foundation/sdk-connect': 6.2.0(debug@4.4.3)
+      '@wormhole-foundation/sdk-aptos': 6.3.0(debug@4.4.3)(got@11.8.6)
+      '@wormhole-foundation/sdk-connect': 6.3.0(debug@4.4.3)
     transitivePeerDependencies:
       - debug
       - got
       - supports-color
 
-  '@wormhole-foundation/sdk-aptos-tokenbridge@6.2.0(debug@4.4.3)(got@11.8.6)':
+  '@wormhole-foundation/sdk-aptos-tokenbridge@6.3.0(debug@4.4.3)(got@11.8.6)':
     dependencies:
-      '@wormhole-foundation/sdk-aptos': 6.2.0(debug@4.4.3)(got@11.8.6)
-      '@wormhole-foundation/sdk-connect': 6.2.0(debug@4.4.3)
+      '@wormhole-foundation/sdk-aptos': 6.3.0(debug@4.4.3)(got@11.8.6)
+      '@wormhole-foundation/sdk-connect': 6.3.0(debug@4.4.3)
     transitivePeerDependencies:
       - debug
       - got
       - supports-color
 
-  '@wormhole-foundation/sdk-aptos@6.2.0(debug@4.4.3)(got@11.8.6)':
+  '@wormhole-foundation/sdk-aptos@6.3.0(debug@4.4.3)(got@11.8.6)':
     dependencies:
       '@aptos-labs/ts-sdk': 2.0.1(got@11.8.6)
-      '@wormhole-foundation/sdk-connect': 6.2.0(debug@4.4.3)
+      '@wormhole-foundation/sdk-connect': 6.3.0(debug@4.4.3)
     transitivePeerDependencies:
       - debug
       - got
@@ -8176,29 +8182,34 @@ snapshots:
       '@scure/base': 1.2.6
       binary-layout: 1.3.2
 
-  '@wormhole-foundation/sdk-btc@6.2.0(debug@4.4.3)':
+  '@wormhole-foundation/sdk-base@6.3.0':
     dependencies:
-      '@wormhole-foundation/sdk-connect': 6.2.0(debug@4.4.3)
+      '@scure/base': 1.2.6
+      binary-layout: 1.3.2
+
+  '@wormhole-foundation/sdk-btc@6.3.0(debug@4.4.3)':
+    dependencies:
+      '@wormhole-foundation/sdk-connect': 6.3.0(debug@4.4.3)
     transitivePeerDependencies:
       - debug
       - supports-color
 
-  '@wormhole-foundation/sdk-connect@6.2.0(debug@4.4.3)':
+  '@wormhole-foundation/sdk-connect@6.3.0(debug@4.4.3)':
     dependencies:
-      '@wormhole-foundation/sdk-base': 6.2.0
-      '@wormhole-foundation/sdk-definitions': 6.2.0
+      '@wormhole-foundation/sdk-base': 6.3.0
+      '@wormhole-foundation/sdk-definitions': 6.3.0
       axios: 1.22.0(debug@4.4.3)
     transitivePeerDependencies:
       - debug
       - supports-color
 
-  '@wormhole-foundation/sdk-cosmwasm-core@6.2.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(google-protobuf@3.21.4)(utf-8-validate@6.1.0)(zod@4.6.7)':
+  '@wormhole-foundation/sdk-cosmwasm-core@6.3.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(google-protobuf@3.21.4)(utf-8-validate@6.1.0)(zod@4.6.7)':
     dependencies:
       '@cosmjs/cosmwasm-stargate': 0.32.4(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
       '@cosmjs/stargate': 0.32.4(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
       '@injectivelabs/sdk-ts': 1.21.6(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(google-protobuf@3.21.4)(utf-8-validate@6.1.0)(zod@4.6.7)
-      '@wormhole-foundation/sdk-connect': 6.2.0(debug@4.4.3)
-      '@wormhole-foundation/sdk-cosmwasm': 6.2.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(google-protobuf@3.21.4)(utf-8-validate@6.1.0)(zod@4.6.7)
+      '@wormhole-foundation/sdk-connect': 6.3.0(debug@4.4.3)
+      '@wormhole-foundation/sdk-cosmwasm': 6.3.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(google-protobuf@3.21.4)(utf-8-validate@6.1.0)(zod@4.6.7)
     transitivePeerDependencies:
       - bufferutil
       - debug
@@ -8210,14 +8221,14 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@wormhole-foundation/sdk-cosmwasm-ibc@6.2.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(google-protobuf@3.21.4)(utf-8-validate@6.1.0)(zod@4.6.7)':
+  '@wormhole-foundation/sdk-cosmwasm-ibc@6.3.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(google-protobuf@3.21.4)(utf-8-validate@6.1.0)(zod@4.6.7)':
     dependencies:
       '@cosmjs/cosmwasm-stargate': 0.32.4(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
       '@cosmjs/stargate': 0.32.4(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
       '@injectivelabs/sdk-ts': 1.21.6(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(google-protobuf@3.21.4)(utf-8-validate@6.1.0)(zod@4.6.7)
-      '@wormhole-foundation/sdk-connect': 6.2.0(debug@4.4.3)
-      '@wormhole-foundation/sdk-cosmwasm': 6.2.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(google-protobuf@3.21.4)(utf-8-validate@6.1.0)(zod@4.6.7)
-      '@wormhole-foundation/sdk-cosmwasm-core': 6.2.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(google-protobuf@3.21.4)(utf-8-validate@6.1.0)(zod@4.6.7)
+      '@wormhole-foundation/sdk-connect': 6.3.0(debug@4.4.3)
+      '@wormhole-foundation/sdk-cosmwasm': 6.3.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(google-protobuf@3.21.4)(utf-8-validate@6.1.0)(zod@4.6.7)
+      '@wormhole-foundation/sdk-cosmwasm-core': 6.3.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(google-protobuf@3.21.4)(utf-8-validate@6.1.0)(zod@4.6.7)
       cosmjs-types: 0.9.0
     transitivePeerDependencies:
       - bufferutil
@@ -8230,12 +8241,12 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@wormhole-foundation/sdk-cosmwasm-tokenbridge@6.2.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(google-protobuf@3.21.4)(utf-8-validate@6.1.0)(zod@4.6.7)':
+  '@wormhole-foundation/sdk-cosmwasm-tokenbridge@6.3.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(google-protobuf@3.21.4)(utf-8-validate@6.1.0)(zod@4.6.7)':
     dependencies:
       '@cosmjs/cosmwasm-stargate': 0.32.4(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
       '@injectivelabs/sdk-ts': 1.21.6(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(google-protobuf@3.21.4)(utf-8-validate@6.1.0)(zod@4.6.7)
-      '@wormhole-foundation/sdk-connect': 6.2.0(debug@4.4.3)
-      '@wormhole-foundation/sdk-cosmwasm': 6.2.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(google-protobuf@3.21.4)(utf-8-validate@6.1.0)(zod@4.6.7)
+      '@wormhole-foundation/sdk-connect': 6.3.0(debug@4.4.3)
+      '@wormhole-foundation/sdk-cosmwasm': 6.3.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(google-protobuf@3.21.4)(utf-8-validate@6.1.0)(zod@4.6.7)
     transitivePeerDependencies:
       - bufferutil
       - debug
@@ -8247,13 +8258,13 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@wormhole-foundation/sdk-cosmwasm@6.2.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(google-protobuf@3.21.4)(utf-8-validate@6.1.0)(zod@4.6.7)':
+  '@wormhole-foundation/sdk-cosmwasm@6.3.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(google-protobuf@3.21.4)(utf-8-validate@6.1.0)(zod@4.6.7)':
     dependencies:
       '@cosmjs/cosmwasm-stargate': 0.32.4(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
       '@cosmjs/proto-signing': 0.32.4
       '@cosmjs/stargate': 0.32.4(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
       '@injectivelabs/sdk-ts': 1.21.6(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(google-protobuf@3.21.4)(utf-8-validate@6.1.0)(zod@4.6.7)
-      '@wormhole-foundation/sdk-connect': 6.2.0(debug@4.4.3)
+      '@wormhole-foundation/sdk-connect': 6.3.0(debug@4.4.3)
       cosmjs-types: 0.9.0
     transitivePeerDependencies:
       - bufferutil
@@ -8277,11 +8288,17 @@ snapshots:
       '@noble/hashes': 1.8.2
       '@wormhole-foundation/sdk-base': 6.2.0
 
-  '@wormhole-foundation/sdk-evm-cctp@6.2.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)':
+  '@wormhole-foundation/sdk-definitions@6.3.0':
     dependencies:
-      '@wormhole-foundation/sdk-connect': 6.2.0(debug@4.4.3)
-      '@wormhole-foundation/sdk-evm': 6.2.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
-      '@wormhole-foundation/sdk-evm-core': 6.2.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
+      '@noble/curves': 1.9.7
+      '@noble/hashes': 1.8.2
+      '@wormhole-foundation/sdk-base': 6.3.0
+
+  '@wormhole-foundation/sdk-evm-cctp@6.3.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)':
+    dependencies:
+      '@wormhole-foundation/sdk-connect': 6.3.0(debug@4.4.3)
+      '@wormhole-foundation/sdk-evm': 6.3.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
+      '@wormhole-foundation/sdk-evm-core': 6.3.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
       ethers: 6.17.0(bufferutil@4.2.0)(utf-8-validate@6.1.0)
     transitivePeerDependencies:
       - bufferutil
@@ -8289,10 +8306,10 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@wormhole-foundation/sdk-evm-core@6.2.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)':
+  '@wormhole-foundation/sdk-evm-core@6.3.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)':
     dependencies:
-      '@wormhole-foundation/sdk-connect': 6.2.0(debug@4.4.3)
-      '@wormhole-foundation/sdk-evm': 6.2.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
+      '@wormhole-foundation/sdk-connect': 6.3.0(debug@4.4.3)
+      '@wormhole-foundation/sdk-evm': 6.3.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
       ethers: 6.17.0(bufferutil@4.2.0)(utf-8-validate@6.1.0)
     transitivePeerDependencies:
       - bufferutil
@@ -8300,12 +8317,12 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@wormhole-foundation/sdk-evm-portico@6.2.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)':
+  '@wormhole-foundation/sdk-evm-portico@6.3.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)':
     dependencies:
-      '@wormhole-foundation/sdk-connect': 6.2.0(debug@4.4.3)
-      '@wormhole-foundation/sdk-evm': 6.2.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
-      '@wormhole-foundation/sdk-evm-core': 6.2.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
-      '@wormhole-foundation/sdk-evm-tokenbridge': 6.2.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
+      '@wormhole-foundation/sdk-connect': 6.3.0(debug@4.4.3)
+      '@wormhole-foundation/sdk-evm': 6.3.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
+      '@wormhole-foundation/sdk-evm-core': 6.3.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
+      '@wormhole-foundation/sdk-evm-tokenbridge': 6.3.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
       ethers: 6.17.0(bufferutil@4.2.0)(utf-8-validate@6.1.0)
     transitivePeerDependencies:
       - bufferutil
@@ -8313,11 +8330,11 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@wormhole-foundation/sdk-evm-tbtc@6.2.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)':
+  '@wormhole-foundation/sdk-evm-tbtc@6.3.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)':
     dependencies:
-      '@wormhole-foundation/sdk-connect': 6.2.0(debug@4.4.3)
-      '@wormhole-foundation/sdk-evm': 6.2.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
-      '@wormhole-foundation/sdk-evm-core': 6.2.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
+      '@wormhole-foundation/sdk-connect': 6.3.0(debug@4.4.3)
+      '@wormhole-foundation/sdk-evm': 6.3.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
+      '@wormhole-foundation/sdk-evm-core': 6.3.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
       ethers: 6.17.0(bufferutil@4.2.0)(utf-8-validate@6.1.0)
     transitivePeerDependencies:
       - bufferutil
@@ -8325,11 +8342,11 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@wormhole-foundation/sdk-evm-tokenbridge@6.2.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)':
+  '@wormhole-foundation/sdk-evm-tokenbridge@6.3.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)':
     dependencies:
-      '@wormhole-foundation/sdk-connect': 6.2.0(debug@4.4.3)
-      '@wormhole-foundation/sdk-evm': 6.2.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
-      '@wormhole-foundation/sdk-evm-core': 6.2.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
+      '@wormhole-foundation/sdk-connect': 6.3.0(debug@4.4.3)
+      '@wormhole-foundation/sdk-evm': 6.3.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
+      '@wormhole-foundation/sdk-evm-core': 6.3.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
       ethers: 6.17.0(bufferutil@4.2.0)(utf-8-validate@6.1.0)
     transitivePeerDependencies:
       - bufferutil
@@ -8337,9 +8354,9 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@wormhole-foundation/sdk-evm@6.2.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)':
+  '@wormhole-foundation/sdk-evm@6.3.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)':
     dependencies:
-      '@wormhole-foundation/sdk-connect': 6.2.0(debug@4.4.3)
+      '@wormhole-foundation/sdk-connect': 6.3.0(debug@4.4.3)
       ethers: 6.17.0(bufferutil@4.2.0)(utf-8-validate@6.1.0)
     transitivePeerDependencies:
       - bufferutil
@@ -8347,13 +8364,13 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@wormhole-foundation/sdk-solana-cctp@6.2.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)':
+  '@wormhole-foundation/sdk-solana-cctp@6.3.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)':
     dependencies:
       '@coral-xyz/anchor': 0.29.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@6.1.0)
       '@solana/spl-token': 0.3.9(@solana/web3.js@1.99.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@6.1.0))(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@6.1.0)
       '@solana/web3.js': 1.99.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@6.1.0)
-      '@wormhole-foundation/sdk-connect': 6.2.0(debug@4.4.3)
-      '@wormhole-foundation/sdk-solana': 6.2.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
+      '@wormhole-foundation/sdk-connect': 6.3.0(debug@4.4.3)
+      '@wormhole-foundation/sdk-solana': 6.3.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
     transitivePeerDependencies:
       - bufferutil
       - debug
@@ -8362,13 +8379,13 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@wormhole-foundation/sdk-solana-core@6.2.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)':
+  '@wormhole-foundation/sdk-solana-core@6.3.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)':
     dependencies:
       '@coral-xyz/anchor': 0.29.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@6.1.0)
       '@coral-xyz/borsh': 0.29.0(@solana/web3.js@1.99.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@6.1.0))
       '@solana/web3.js': 1.99.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@6.1.0)
-      '@wormhole-foundation/sdk-connect': 6.2.0(debug@4.4.3)
-      '@wormhole-foundation/sdk-solana': 6.2.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
+      '@wormhole-foundation/sdk-connect': 6.3.0(debug@4.4.3)
+      '@wormhole-foundation/sdk-solana': 6.3.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
     transitivePeerDependencies:
       - bufferutil
       - debug
@@ -8377,15 +8394,15 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@wormhole-foundation/sdk-solana-tbtc@6.2.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)':
+  '@wormhole-foundation/sdk-solana-tbtc@6.3.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)':
     dependencies:
       '@coral-xyz/anchor': 0.29.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@6.1.0)
       '@solana/spl-token': 0.3.9(@solana/web3.js@1.99.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@6.1.0))(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@6.1.0)
       '@solana/web3.js': 1.99.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@6.1.0)
-      '@wormhole-foundation/sdk-connect': 6.2.0(debug@4.4.3)
-      '@wormhole-foundation/sdk-solana': 6.2.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
-      '@wormhole-foundation/sdk-solana-core': 6.2.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
-      '@wormhole-foundation/sdk-solana-tokenbridge': 6.2.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
+      '@wormhole-foundation/sdk-connect': 6.3.0(debug@4.4.3)
+      '@wormhole-foundation/sdk-solana': 6.3.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
+      '@wormhole-foundation/sdk-solana-core': 6.3.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
+      '@wormhole-foundation/sdk-solana-tokenbridge': 6.3.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
     transitivePeerDependencies:
       - bufferutil
       - debug
@@ -8394,14 +8411,14 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@wormhole-foundation/sdk-solana-tokenbridge@6.2.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)':
+  '@wormhole-foundation/sdk-solana-tokenbridge@6.3.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)':
     dependencies:
       '@coral-xyz/anchor': 0.29.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@6.1.0)
       '@solana/spl-token': 0.3.9(@solana/web3.js@1.99.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@6.1.0))(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@6.1.0)
       '@solana/web3.js': 1.99.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@6.1.0)
-      '@wormhole-foundation/sdk-connect': 6.2.0(debug@4.4.3)
-      '@wormhole-foundation/sdk-solana': 6.2.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
-      '@wormhole-foundation/sdk-solana-core': 6.2.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
+      '@wormhole-foundation/sdk-connect': 6.3.0(debug@4.4.3)
+      '@wormhole-foundation/sdk-solana': 6.3.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
+      '@wormhole-foundation/sdk-solana-core': 6.3.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
     transitivePeerDependencies:
       - bufferutil
       - debug
@@ -8410,13 +8427,13 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@wormhole-foundation/sdk-solana@6.2.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)':
+  '@wormhole-foundation/sdk-solana@6.3.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)':
     dependencies:
       '@coral-xyz/anchor': 0.29.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@6.1.0)
       '@coral-xyz/borsh': 0.29.0(@solana/web3.js@1.99.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@6.1.0))
       '@solana/spl-token': 0.3.9(@solana/web3.js@1.99.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@6.1.0))(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@6.1.0)
       '@solana/web3.js': 1.99.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(utf-8-validate@6.1.0)
-      '@wormhole-foundation/sdk-connect': 6.2.0(debug@4.4.3)
+      '@wormhole-foundation/sdk-connect': 6.3.0(debug@4.4.3)
       rpc-websockets: 7.11.2
     transitivePeerDependencies:
       - bufferutil
@@ -8426,28 +8443,28 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  '@wormhole-foundation/sdk-stacks-core@6.2.0(debug@4.4.3)':
+  '@wormhole-foundation/sdk-stacks-core@6.3.0(debug@4.4.3)':
     dependencies:
-      '@wormhole-foundation/sdk-connect': 6.2.0(debug@4.4.3)
-      '@wormhole-foundation/sdk-stacks': 6.2.0(debug@4.4.3)
+      '@wormhole-foundation/sdk-connect': 6.3.0(debug@4.4.3)
+      '@wormhole-foundation/sdk-stacks': 6.3.0(debug@4.4.3)
     transitivePeerDependencies:
       - debug
       - supports-color
 
-  '@wormhole-foundation/sdk-stacks@6.2.0(debug@4.4.3)':
+  '@wormhole-foundation/sdk-stacks@6.3.0(debug@4.4.3)':
     dependencies:
       '@stacks/network': 7.8.0
       '@stacks/transactions': 7.8.0
-      '@wormhole-foundation/sdk-connect': 6.2.0(debug@4.4.3)
+      '@wormhole-foundation/sdk-connect': 6.3.0(debug@4.4.3)
     transitivePeerDependencies:
       - debug
       - supports-color
 
-  '@wormhole-foundation/sdk-sui-cctp@6.2.0(@typescript/typescript6@6.0.2)(debug@4.4.3)':
+  '@wormhole-foundation/sdk-sui-cctp@6.3.0(@typescript/typescript6@6.0.2)(debug@4.4.3)':
     dependencies:
       '@mysten/sui': 2.39.1(@typescript/typescript6@6.0.2)
-      '@wormhole-foundation/sdk-connect': 6.2.0(debug@4.4.3)
-      '@wormhole-foundation/sdk-sui': 6.2.0(@typescript/typescript6@6.0.2)(debug@4.4.3)
+      '@wormhole-foundation/sdk-connect': 6.3.0(debug@4.4.3)
+      '@wormhole-foundation/sdk-sui': 6.3.0(@typescript/typescript6@6.0.2)(debug@4.4.3)
     transitivePeerDependencies:
       - '@gql.tada/svelte-support'
       - '@gql.tada/vue-support'
@@ -8455,11 +8472,11 @@ snapshots:
       - supports-color
       - typescript
 
-  '@wormhole-foundation/sdk-sui-core@6.2.0(@typescript/typescript6@6.0.2)(debug@4.4.3)':
+  '@wormhole-foundation/sdk-sui-core@6.3.0(@typescript/typescript6@6.0.2)(debug@4.4.3)':
     dependencies:
       '@mysten/sui': 2.39.1(@typescript/typescript6@6.0.2)
-      '@wormhole-foundation/sdk-connect': 6.2.0(debug@4.4.3)
-      '@wormhole-foundation/sdk-sui': 6.2.0(@typescript/typescript6@6.0.2)(debug@4.4.3)
+      '@wormhole-foundation/sdk-connect': 6.3.0(debug@4.4.3)
+      '@wormhole-foundation/sdk-sui': 6.3.0(@typescript/typescript6@6.0.2)(debug@4.4.3)
     transitivePeerDependencies:
       - '@gql.tada/svelte-support'
       - '@gql.tada/vue-support'
@@ -8467,12 +8484,12 @@ snapshots:
       - supports-color
       - typescript
 
-  '@wormhole-foundation/sdk-sui-tokenbridge@6.2.0(@typescript/typescript6@6.0.2)(debug@4.4.3)':
+  '@wormhole-foundation/sdk-sui-tokenbridge@6.3.0(@typescript/typescript6@6.0.2)(debug@4.4.3)':
     dependencies:
       '@mysten/sui': 2.39.1(@typescript/typescript6@6.0.2)
-      '@wormhole-foundation/sdk-connect': 6.2.0(debug@4.4.3)
-      '@wormhole-foundation/sdk-sui': 6.2.0(@typescript/typescript6@6.0.2)(debug@4.4.3)
-      '@wormhole-foundation/sdk-sui-core': 6.2.0(@typescript/typescript6@6.0.2)(debug@4.4.3)
+      '@wormhole-foundation/sdk-connect': 6.3.0(debug@4.4.3)
+      '@wormhole-foundation/sdk-sui': 6.3.0(@typescript/typescript6@6.0.2)(debug@4.4.3)
+      '@wormhole-foundation/sdk-sui-core': 6.3.0(@typescript/typescript6@6.0.2)(debug@4.4.3)
     transitivePeerDependencies:
       - '@gql.tada/svelte-support'
       - '@gql.tada/vue-support'
@@ -8480,10 +8497,10 @@ snapshots:
       - supports-color
       - typescript
 
-  '@wormhole-foundation/sdk-sui@6.2.0(@typescript/typescript6@6.0.2)(debug@4.4.3)':
+  '@wormhole-foundation/sdk-sui@6.3.0(@typescript/typescript6@6.0.2)(debug@4.4.3)':
     dependencies:
       '@mysten/sui': 2.39.1(@typescript/typescript6@6.0.2)
-      '@wormhole-foundation/sdk-connect': 6.2.0(debug@4.4.3)
+      '@wormhole-foundation/sdk-connect': 6.3.0(debug@4.4.3)
     transitivePeerDependencies:
       - '@gql.tada/svelte-support'
       - '@gql.tada/vue-support'
@@ -8491,9 +8508,9 @@ snapshots:
       - supports-color
       - typescript
 
-  '@wormhole-foundation/sdk-xrpl@6.2.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)':
+  '@wormhole-foundation/sdk-xrpl@6.3.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)':
     dependencies:
-      '@wormhole-foundation/sdk-connect': 6.2.0(debug@4.4.3)
+      '@wormhole-foundation/sdk-connect': 6.3.0(debug@4.4.3)
       xrpl: 4.7.0(bufferutil@4.2.0)(utf-8-validate@6.1.0)
     transitivePeerDependencies:
       - bufferutil
@@ -8501,41 +8518,41 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@wormhole-foundation/sdk@6.2.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(google-protobuf@3.21.4)(got@11.8.6)(utf-8-validate@6.1.0)(zod@4.6.7)':
+  '@wormhole-foundation/sdk@6.3.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(google-protobuf@3.21.4)(got@11.8.6)(utf-8-validate@6.1.0)(zod@4.6.7)':
     dependencies:
-      '@wormhole-foundation/sdk-algorand': 6.2.0(debug@4.4.3)
-      '@wormhole-foundation/sdk-algorand-core': 6.2.0(debug@4.4.3)
-      '@wormhole-foundation/sdk-algorand-tokenbridge': 6.2.0(debug@4.4.3)
-      '@wormhole-foundation/sdk-aptos': 6.2.0(debug@4.4.3)(got@11.8.6)
-      '@wormhole-foundation/sdk-aptos-cctp': 6.2.0(debug@4.4.3)(got@11.8.6)
-      '@wormhole-foundation/sdk-aptos-core': 6.2.0(debug@4.4.3)(got@11.8.6)
-      '@wormhole-foundation/sdk-aptos-tokenbridge': 6.2.0(debug@4.4.3)(got@11.8.6)
-      '@wormhole-foundation/sdk-base': 6.2.0
-      '@wormhole-foundation/sdk-btc': 6.2.0(debug@4.4.3)
-      '@wormhole-foundation/sdk-connect': 6.2.0(debug@4.4.3)
-      '@wormhole-foundation/sdk-cosmwasm': 6.2.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(google-protobuf@3.21.4)(utf-8-validate@6.1.0)(zod@4.6.7)
-      '@wormhole-foundation/sdk-cosmwasm-core': 6.2.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(google-protobuf@3.21.4)(utf-8-validate@6.1.0)(zod@4.6.7)
-      '@wormhole-foundation/sdk-cosmwasm-ibc': 6.2.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(google-protobuf@3.21.4)(utf-8-validate@6.1.0)(zod@4.6.7)
-      '@wormhole-foundation/sdk-cosmwasm-tokenbridge': 6.2.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(google-protobuf@3.21.4)(utf-8-validate@6.1.0)(zod@4.6.7)
-      '@wormhole-foundation/sdk-definitions': 6.2.0
-      '@wormhole-foundation/sdk-evm': 6.2.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
-      '@wormhole-foundation/sdk-evm-cctp': 6.2.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
-      '@wormhole-foundation/sdk-evm-core': 6.2.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
-      '@wormhole-foundation/sdk-evm-portico': 6.2.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
-      '@wormhole-foundation/sdk-evm-tbtc': 6.2.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
-      '@wormhole-foundation/sdk-evm-tokenbridge': 6.2.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
-      '@wormhole-foundation/sdk-solana': 6.2.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
-      '@wormhole-foundation/sdk-solana-cctp': 6.2.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
-      '@wormhole-foundation/sdk-solana-core': 6.2.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
-      '@wormhole-foundation/sdk-solana-tbtc': 6.2.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
-      '@wormhole-foundation/sdk-solana-tokenbridge': 6.2.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
-      '@wormhole-foundation/sdk-stacks': 6.2.0(debug@4.4.3)
-      '@wormhole-foundation/sdk-stacks-core': 6.2.0(debug@4.4.3)
-      '@wormhole-foundation/sdk-sui': 6.2.0(@typescript/typescript6@6.0.2)(debug@4.4.3)
-      '@wormhole-foundation/sdk-sui-cctp': 6.2.0(@typescript/typescript6@6.0.2)(debug@4.4.3)
-      '@wormhole-foundation/sdk-sui-core': 6.2.0(@typescript/typescript6@6.0.2)(debug@4.4.3)
-      '@wormhole-foundation/sdk-sui-tokenbridge': 6.2.0(@typescript/typescript6@6.0.2)(debug@4.4.3)
-      '@wormhole-foundation/sdk-xrpl': 6.2.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
+      '@wormhole-foundation/sdk-algorand': 6.3.0(debug@4.4.3)
+      '@wormhole-foundation/sdk-algorand-core': 6.3.0(debug@4.4.3)
+      '@wormhole-foundation/sdk-algorand-tokenbridge': 6.3.0(debug@4.4.3)
+      '@wormhole-foundation/sdk-aptos': 6.3.0(debug@4.4.3)(got@11.8.6)
+      '@wormhole-foundation/sdk-aptos-cctp': 6.3.0(debug@4.4.3)(got@11.8.6)
+      '@wormhole-foundation/sdk-aptos-core': 6.3.0(debug@4.4.3)(got@11.8.6)
+      '@wormhole-foundation/sdk-aptos-tokenbridge': 6.3.0(debug@4.4.3)(got@11.8.6)
+      '@wormhole-foundation/sdk-base': 6.3.0
+      '@wormhole-foundation/sdk-btc': 6.3.0(debug@4.4.3)
+      '@wormhole-foundation/sdk-connect': 6.3.0(debug@4.4.3)
+      '@wormhole-foundation/sdk-cosmwasm': 6.3.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(google-protobuf@3.21.4)(utf-8-validate@6.1.0)(zod@4.6.7)
+      '@wormhole-foundation/sdk-cosmwasm-core': 6.3.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(google-protobuf@3.21.4)(utf-8-validate@6.1.0)(zod@4.6.7)
+      '@wormhole-foundation/sdk-cosmwasm-ibc': 6.3.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(google-protobuf@3.21.4)(utf-8-validate@6.1.0)(zod@4.6.7)
+      '@wormhole-foundation/sdk-cosmwasm-tokenbridge': 6.3.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(google-protobuf@3.21.4)(utf-8-validate@6.1.0)(zod@4.6.7)
+      '@wormhole-foundation/sdk-definitions': 6.3.0
+      '@wormhole-foundation/sdk-evm': 6.3.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
+      '@wormhole-foundation/sdk-evm-cctp': 6.3.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
+      '@wormhole-foundation/sdk-evm-core': 6.3.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
+      '@wormhole-foundation/sdk-evm-portico': 6.3.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
+      '@wormhole-foundation/sdk-evm-tbtc': 6.3.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
+      '@wormhole-foundation/sdk-evm-tokenbridge': 6.3.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
+      '@wormhole-foundation/sdk-solana': 6.3.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
+      '@wormhole-foundation/sdk-solana-cctp': 6.3.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
+      '@wormhole-foundation/sdk-solana-core': 6.3.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
+      '@wormhole-foundation/sdk-solana-tbtc': 6.3.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
+      '@wormhole-foundation/sdk-solana-tokenbridge': 6.3.0(@typescript/typescript6@6.0.2)(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
+      '@wormhole-foundation/sdk-stacks': 6.3.0(debug@4.4.3)
+      '@wormhole-foundation/sdk-stacks-core': 6.3.0(debug@4.4.3)
+      '@wormhole-foundation/sdk-sui': 6.3.0(@typescript/typescript6@6.0.2)(debug@4.4.3)
+      '@wormhole-foundation/sdk-sui-cctp': 6.3.0(@typescript/typescript6@6.0.2)(debug@4.4.3)
+      '@wormhole-foundation/sdk-sui-core': 6.3.0(@typescript/typescript6@6.0.2)(debug@4.4.3)
+      '@wormhole-foundation/sdk-sui-tokenbridge': 6.3.0(@typescript/typescript6@6.0.2)(debug@4.4.3)
+      '@wormhole-foundation/sdk-xrpl': 6.3.0(bufferutil@4.2.0)(debug@4.4.3)(utf-8-validate@6.1.0)
     transitivePeerDependencies:
       - '@gql.tada/svelte-support'
       - '@gql.tada/vue-support'
@@ -10351,7 +10368,7 @@ snapshots:
 
   lru-cache@9.1.2: {}
 
-  lucide-react@1.95.0(@types/react@19.3.4)(react@19.3.1):
+  lucide-react@1.96.0(@types/react@19.3.4)(react@19.3.1):
     dependencies:
       react: 19.3.1
     optionalDependencies:
